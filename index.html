@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Filmdle – Daily Bollywood Movie Game</title>
-  <meta name="description" content="Guess the Bollywood movie of the day in 6 tries. A new film every midnight, India time.">
+  <title>Filmdle – Bollywood Movie Guessing Game</title>
+  <meta name="description" content="Guess Bollywood movies from emoji and clues. Quick games, Survival and Party mode for friends.">
   <meta name="theme-color" content="#e6007e">
   <!-- The favicon is just an emoji drawn inside an SVG, so we need no image file -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
@@ -332,6 +332,54 @@
 
     footer { text-align: center; padding-bottom: 32px; }
 
+    /* Start screen: four big game buttons, then options as "chips" */
+    .home-title { text-align: center; color: var(--pink); margin: 4px 0 14px; }
+    .mode-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .mode-card {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 16px 10px; border-radius: 20px; text-align: center;
+      border: 3px solid var(--border); background: var(--card); color: var(--text);
+      box-shadow: var(--shadow);
+    }
+    .mode-card .mode-icon { font-size: 2.2rem; line-height: 1.1; }
+    .mode-card .mode-name { font-weight: 800; font-size: 1.1rem; color: var(--purple); }
+    .mode-card .mode-desc { font-size: .8rem; color: var(--muted); }
+    .mode-card .mode-best { font-size: .78rem; font-weight: 800; color: var(--pink); }
+    .mode-card.selected { border-color: var(--pink); }
+    .option-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 10px 0; font-weight: 800; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border: 2px solid var(--purple); color: var(--purple); background: transparent;
+      border-radius: 999px; padding: 4px 14px; font-weight: 800;
+    }
+    .chip.on { background: var(--purple); color: #fff; }
+    .party-setup { text-align: center; }
+    .big-btn { font-size: 1.15rem; padding: 12px 28px; margin-top: 6px; }
+    #libraryNote { text-align: center; }
+
+    /* Play screen extras */
+    .score-label { font-weight: 800; color: var(--pink); }
+    .guess-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+    .guess-meta #guessCount { margin: 0; }
+    .small-btn { font-size: .8rem; padding: 4px 12px; }
+    .party-board { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 12px; }
+    .player-chip {
+      padding: 6px 14px; border-radius: 999px; font-weight: 800;
+      background: var(--card); border: 2px solid var(--border);
+    }
+    .player-chip.turn { border-color: var(--pink); background: color-mix(in srgb, var(--pink) 15%, var(--card)); }
+    .points-earned { font-size: 1.3rem; font-weight: 800; color: var(--hit); margin: 4px 0; }
+    .points-earned.zero { color: var(--muted); }
+    .lives { letter-spacing: 2px; }
+
+    /* Game over */
+    .final-score { font-size: 3rem; font-weight: 800; color: var(--purple); line-height: 1; margin: 6px 0; }
+    .new-best { color: var(--pink); font-weight: 800; }
+    .round-squares { font-size: 1.4rem; letter-spacing: 2px; margin: 8px 0; }
+    .ranking { list-style: none; padding: 0; margin: 10px auto; max-width: 340px; text-align: left; display: grid; gap: 6px; }
+    .ranking li { display: flex; justify-content: space-between; padding: 8px 14px; border-radius: 14px; background: color-mix(in srgb, var(--gold) 20%, var(--card)); font-weight: 800; }
+    .ranking li:first-child { background: color-mix(in srgb, var(--gold) 55%, var(--card)); }
+
     /* Emoji plot explained on the result card */
     .decoded { text-align: left; margin: 12px 0; }
     .decoded ol { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
@@ -350,7 +398,8 @@
         gap: 0 24px;
         align-items: start;
       }
-      .mode-bar, #loadError { grid-column: 1 / -1; }
+      .mode-bar, #loadError, .home, .party-board, .over { grid-column: 1 / -1; }
+      .mode-cards { grid-template-columns: repeat(4, 1fr); }
       /* Without this, a grid column grows to fit the long letter row and the page scrolls sideways */
       .col-left, .col-right { min-width: 0; }
       .top-bar, footer { max-width: 1100px; }
@@ -394,14 +443,33 @@
   <main>
     <p id="loadError" class="card" hidden></p>
 
-    <!-- Which mode we're in (Daily #N or Practice) + the switch button -->
-    <div class="mode-bar">
-      <span id="modeLabel"></span>
-      <button id="modeBtn" class="pill"></button>
+    <!-- ========== START SCREEN: choose a game ========== -->
+    <section id="homeScreen" class="home" hidden>
+      <h2 class="home-title" data-i18n="chooseGame"></h2>
+      <div id="modeCards" class="mode-cards"></div>
+
+      <!-- Only shown after picking "Party" -->
+      <div id="partySetup" class="card party-setup" hidden>
+        <div class="option-row"><span data-i18n="players"></span><div id="playerCountRow" class="chip-row"></div></div>
+        <div class="option-row"><span data-i18n="moviesEach"></span><div id="roundsRow" class="chip-row"></div></div>
+        <button id="startPartyBtn" class="btn primary big-btn" data-i18n="startParty"></button>
+      </div>
+
+      <div class="option-row era-row"><span data-i18n="moviesFrom"></span><div id="eraRow" class="chip-row"></div></div>
+      <p id="libraryNote" class="muted"></p>
+    </section>
+
+    <!-- ========== PLAY SCREEN ========== -->
+    <!-- Score, round and lives (or whose turn it is) + a button back to the start screen -->
+    <div id="scoreBar" class="mode-bar" hidden>
+      <span id="roundLabel"></span>
+      <span id="scoreLabel" class="score-label"></span>
+      <button id="homeBtn" class="pill" data-i18n="quit"></button>
     </div>
+    <div id="partyBoard" class="party-board" hidden></div>
 
     <!-- On a phone these two columns sit on top of each other; on a TV or laptop they sit side by side -->
-    <div class="col-left">
+    <div class="col-left" id="cluesCol" hidden>
     <!-- The six clues. They are filled in by JavaScript. -->
     <section class="card" aria-live="polite">
       <h2 data-i18n="clues"></h2>
@@ -409,8 +477,8 @@
     </section>
     </div>
 
-    <div class="col-right">
-    <!-- Shown when the game is over -->
+    <div class="col-right" id="playCol" hidden>
+    <!-- Shown after each movie: the answer, points earned and the "Next" button -->
     <section id="result" class="card result" hidden></section>
 
     <!-- The search box with autocomplete -->
@@ -424,7 +492,10 @@
         </div>
         <button id="guessBtn" class="btn primary" data-i18n="guess"></button>
       </div>
-      <p id="guessCount" class="muted"></p>
+      <div class="guess-meta">
+        <p id="guessCount" class="muted"></p>
+        <button id="giveUpBtn" class="btn ghost small-btn" data-i18n="giveUp"></button>
+      </div>
 
       <!-- No-typing picker for TV remotes: pick a letter, then a movie -->
       <button id="browseBtn" class="btn ghost browse-toggle" aria-expanded="false" aria-controls="browsePanel"></button>
@@ -437,6 +508,9 @@
     <!-- Earlier guesses with their comparison tiles -->
     <section id="history"></section>
     </div>
+
+    <!-- ========== GAME OVER SCREEN ========== -->
+    <section id="overScreen" class="card result over" hidden></section>
   </main>
 
   <footer class="muted" data-i18n="footer"></footer>
@@ -465,11 +539,21 @@
    1. SETTINGS
    ===================================================================== */
 const MAX_GUESSES = 6;
-const DAY_MS = 24 * 60 * 60 * 1000;
-// India is always UTC+5:30 (no daylight saving), so a fixed offset is enough.
-const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
-// Day number of "Filmdle #1": 31 October 2026. (JavaScript months start at 0, so 9 = October.)
-const LAUNCH_DAY = Date.UTC(2026, 9, 31) / DAY_MS;
+
+// Points for solving a movie on guess 1, 2, ... 6. Fewer clues = more points.
+const POINTS = [100, 80, 60, 40, 25, 10];
+// Bonus for solving several movies in a row: +10 for the 2nd, +20 for the 3rd ... up to +50
+const STREAK_BONUS = streak => Math.min(50, 10 * (streak - 1));
+
+// The game types on the start screen. "movies" = how many movies one game has (null = until you're out of lives).
+const MODES = {
+  quick:    { icon: "🎬", movies: 5 },
+  full:     { icon: "🏆", movies: 10 },
+  survival: { icon: "❤️", movies: null, lives: 3 },
+  party:    { icon: "👥" }
+};
+const ERAS = { all: [2000, 2099], "2000s": [2000, 2009], "2010s": [2010, 2019], "2020s": [2020, 2099] };
+const PLAYER_ICONS = ["🦁", "🐯", "🐼", "🦊"];
 
 /* =====================================================================
    2. TRANSLATIONS
@@ -478,17 +562,44 @@ const LAUNCH_DAY = Date.UTC(2026, 9, 31) / DAY_MS;
    ===================================================================== */
 const TEXT = {
   en: {
-    tagline: "Guess the Bollywood movie of the day",
+    tagline: "Guess Bollywood movies from emoji and clues",
+    chooseGame: "Choose a game",
+    modeNames: { quick: "Quick game", full: "Full game", survival: "Survival", party: "Party" },
+    modeDescs: { quick: "5 movies", full: "10 movies", survival: "Until you miss 3", party: "2–4 friends take turns" },
+    bestScore: "Best: {n}",
+    players: "Players:", moviesEach: "Movies each:", startParty: "▶ Start party",
+    moviesFrom: "Movies from:",
+    eraNames: { all: "All", "2000s": "2000s", "2010s": "2010s", "2020s": "2020s" },
+    library: "{n} movies to guess",
+    quit: "🏠 Menu",
+    movieOf: "Movie {n} of {total}",
+    movieN: "Movie {n}",
+    points: "{n} pts",
+    turnOf: "{name}'s turn",
+    playerName: "Player {n}",
+    giveUp: "🏳️ Give up",
+    pointsEarned: "+{n} points",
+    streakBonus: "🔥 {n} in a row: +{b} bonus",
+    noPoints: "No points this time",
+    livesLeft: "Lives left: {hearts}",
+    next: "Next movie ▶",
+    nextPlayer: "Next: {name} ▶",
+    seeResults: "See results 🏁",
+    gameOver: "Game over! 🎬",
+    partyOver: "Party results 🎉",
+    finalScore: "Your score",
+    solvedOf: "Solved {s} of {n} movies",
+    newBest: "🌟 New best score!",
+    winner: "🏆 {name} wins!",
+    tie: "🤝 It's a tie!",
+    playAgain: "▶ Play again",
+    menu: "🏠 Menu",
     clues: "Clues",
     clueNames: ["Emoji plot", "Genre", "Release year", "Director", "Lead actors' initials", "Famous song"],
     locked: "Unlocks after a wrong guess",
     placeholder: "Type a movie name…",
     guess: "Guess",
     guessCount: "Guess {n} of {max}",
-    daily: "Daily #{n}",
-    practiceLabel: "🎲 Practice (not counted)",
-    toPractice: "🎲 Practice",
-    toDaily: "📅 Daily",
     year: "Year", director: "Director", actor: "Lead", genre: "Genre",
     later: "The movie is later", earlier: "The movie is earlier",
     noShared: "None shared",
@@ -501,26 +612,28 @@ const TEXT = {
     lose: "So close! 🎭",
     answerWas: "The movie was",
     cast: "Cast", song: "Song", funFact: "Fun fact",
-    share: "📋 Copy result",
+    share: "📋 Copy score",
     whatsapp: "💬 WhatsApp",
     copied: "Copied! Paste it in WhatsApp 🎬",
     copyManual: "Select the text below and copy it",
-    nextMovie: "Next movie in",
-    newPractice: "🎲 New practice movie",
     notInList: "Pick a movie from the list",
     already: "You already guessed that one",
     loadError: "Couldn't load movies.json. If you opened index.html directly from your computer, start a small local server instead (see README).",
     howToPlay: "How to play",
     letsPlay: "Let's play!",
     statistics: "Statistics",
-    played: "Played", winPct: "Win %", streak: "Current streak", best: "Best streak",
-    distribution: "Guess distribution",
-    statsNote: "Practice games are not counted.",
+    played: "Games played", solvedPct: "Movies solved", moviesPlayed: "Movies played", bestStreak: "Best run",
+    bestScores: "Best scores",
+    distribution: "Solved on guess…",
+    statsNote: "Party games count towards movies played, not best scores.",
     footer: "A fan-made game. All clues and facts are written by us – no posters, stills, dialogue or lyrics.",
     help: `
-      <p>Guess today's Bollywood movie in <b>6 tries</b>.</p>
+      <p>Pick a game on the start screen and guess Bollywood movies one after another.</p>
       <ul>
-        <li>You start with <b>one clue</b>. Every wrong guess unlocks another.</li>
+        <li>Each movie gives you <b>6 tries</b>. You start with <b>one clue</b>; every wrong guess unlocks another.</li>
+        <li><b>Points:</b> 100 on the first guess, then 80, 60, 40, 25, 10. Solve movies in a row for a 🔥 bonus.</li>
+        <li><b>Survival:</b> keep going until you miss 3 movies. <b>Party:</b> friends take turns on one screen.</li>
+        <li>You won't see the same movie again until you've played them all.</li>
         <li>Type a title and pick it from the list. Press <b>Enter</b> to guess (arrow keys move through the list).</li>
         <li>Each wrong guess shows how close you were:</li>
       </ul>
@@ -531,21 +644,47 @@ const TEXT = {
       </div>
       <p><b>Year:</b> ⬆️ the movie came out later, ⬇️ earlier, 🟨 within 3 years.<br>
          <b>Genre:</b> 🟨 means some genres overlap.</p>
-      <p>A new movie arrives every midnight (India time). Want more? Try <b>Practice</b> mode.</p>
       <p>📺 <b>On a TV:</b> no need to type. Use <b>Choose from a list</b>: pick a letter, then press a movie <b>twice</b> to guess it. 🔊 turns the sounds on or off.</p>`
   },
   hi: {
-    tagline: "आज की बॉलीवुड फ़िल्म पहचानिए",
+    tagline: "इमोजी और सुरागों से बॉलीवुड फ़िल्में पहचानिए",
+    chooseGame: "खेल चुनें",
+    modeNames: { quick: "छोटा खेल", full: "पूरा खेल", survival: "सर्वाइवल", party: "पार्टी" },
+    modeDescs: { quick: "5 फ़िल्में", full: "10 फ़िल्में", survival: "3 चूक तक", party: "2–4 दोस्त बारी-बारी से" },
+    bestScore: "सबसे अच्छा: {n}",
+    players: "खिलाड़ी:", moviesEach: "हर किसी की फ़िल्में:", startParty: "▶ पार्टी शुरू करें",
+    moviesFrom: "फ़िल्में:",
+    eraNames: { all: "सभी", "2000s": "2000 का दशक", "2010s": "2010 का दशक", "2020s": "2020 का दशक" },
+    library: "पहचानने के लिए {n} फ़िल्में",
+    quit: "🏠 मेन्यू",
+    movieOf: "फ़िल्म {n} / {total}",
+    movieN: "फ़िल्म {n}",
+    points: "{n} अंक",
+    turnOf: "{name} की बारी",
+    playerName: "खिलाड़ी {n}",
+    giveUp: "🏳️ हार मानें",
+    pointsEarned: "+{n} अंक",
+    streakBonus: "🔥 लगातार {n}: +{b} बोनस",
+    noPoints: "इस बार कोई अंक नहीं",
+    livesLeft: "बची जानें: {hearts}",
+    next: "अगली फ़िल्म ▶",
+    nextPlayer: "अगला: {name} ▶",
+    seeResults: "नतीजे देखें 🏁",
+    gameOver: "खेल ख़त्म! 🎬",
+    partyOver: "पार्टी के नतीजे 🎉",
+    finalScore: "आपका स्कोर",
+    solvedOf: "{n} में से {s} फ़िल्में पहचानीं",
+    newBest: "🌟 नया सबसे अच्छा स्कोर!",
+    winner: "🏆 {name} जीते!",
+    tie: "🤝 बराबरी!",
+    playAgain: "▶ फिर खेलें",
+    menu: "🏠 मेन्यू",
     clues: "सुराग",
     clueNames: ["इमोजी कहानी", "शैली", "रिलीज़ वर्ष", "निर्देशक", "मुख्य कलाकारों के आद्याक्षर", "मशहूर गाना"],
     locked: "ग़लत अंदाज़े के बाद खुलेगा",
     placeholder: "फ़िल्म का नाम लिखें…",
     guess: "अंदाज़ा",
     guessCount: "अंदाज़ा {n} / {max}",
-    daily: "आज की फ़िल्म #{n}",
-    practiceLabel: "🎲 अभ्यास (गिना नहीं जाएगा)",
-    toPractice: "🎲 अभ्यास",
-    toDaily: "📅 आज की",
     year: "वर्ष", director: "निर्देशक", actor: "कलाकार", genre: "शैली",
     later: "फ़िल्म बाद की है", earlier: "फ़िल्म पहले की है",
     noShared: "कोई साझा नहीं",
@@ -558,26 +697,28 @@ const TEXT = {
     lose: "बस थोड़ा सा चूक गए! 🎭",
     answerWas: "फ़िल्म थी",
     cast: "कलाकार", song: "गाना", funFact: "मज़ेदार तथ्य",
-    share: "📋 नतीजा कॉपी करें",
+    share: "📋 स्कोर कॉपी करें",
     whatsapp: "💬 WhatsApp",
     copied: "कॉपी हो गया! WhatsApp में पेस्ट करें 🎬",
     copyManual: "नीचे का टेक्स्ट चुनकर कॉपी करें",
-    nextMovie: "अगली फ़िल्म",
-    newPractice: "🎲 नई अभ्यास फ़िल्म",
     notInList: "सूची में से कोई फ़िल्म चुनें",
     already: "यह फ़िल्म आप पहले ही चुन चुके हैं",
     loadError: "movies.json लोड नहीं हो सका। अगर आपने index.html सीधे कंप्यूटर से खोली है, तो एक लोकल सर्वर चलाएँ (README देखें)।",
     howToPlay: "कैसे खेलें",
     letsPlay: "चलो खेलें!",
     statistics: "आँकड़े",
-    played: "खेले", winPct: "जीत %", streak: "मौजूदा सिलसिला", best: "सबसे लंबा सिलसिला",
-    distribution: "अंदाज़ों का वितरण",
-    statsNote: "अभ्यास वाले खेल गिने नहीं जाते।",
+    played: "खेले गए खेल", solvedPct: "पहचानी गई फ़िल्में", moviesPlayed: "खेली गई फ़िल्में", bestStreak: "सबसे लंबा सिलसिला",
+    bestScores: "सबसे अच्छे स्कोर",
+    distribution: "कितने अंदाज़ों में पहचानी…",
+    statsNote: "पार्टी वाले खेल खेली गई फ़िल्मों में गिने जाते हैं, सबसे अच्छे स्कोर में नहीं।",
     footer: "प्रशंसकों का बनाया खेल। सारे सुराग और तथ्य हमने ख़ुद लिखे हैं – कोई पोस्टर, तस्वीर, डायलॉग या गीत के बोल नहीं।",
     help: `
-      <p>आज की बॉलीवुड फ़िल्म <b>6 कोशिशों</b> में पहचानिए।</p>
+      <p>शुरुआती स्क्रीन पर एक खेल चुनें और एक के बाद एक बॉलीवुड फ़िल्में पहचानें।</p>
       <ul>
-        <li>शुरुआत में <b>एक सुराग</b> मिलता है। हर ग़लत अंदाज़े पर एक नया सुराग खुलता है।</li>
+        <li>हर फ़िल्म के लिए <b>6 कोशिशें</b>। शुरुआत में <b>एक सुराग</b>; हर ग़लत अंदाज़े पर एक नया सुराग खुलता है।</li>
+        <li><b>अंक:</b> पहले अंदाज़े पर 100, फिर 80, 60, 40, 25, 10। लगातार फ़िल्में पहचानने पर 🔥 बोनस।</li>
+        <li><b>सर्वाइवल:</b> 3 फ़िल्में चूकने तक खेलते रहें। <b>पार्टी:</b> दोस्त एक ही स्क्रीन पर बारी-बारी से खेलें।</li>
+        <li>सारी फ़िल्में खेलने से पहले कोई फ़िल्म दोबारा नहीं आएगी।</li>
         <li>फ़िल्म का नाम लिखें और सूची से चुनें। अंदाज़ा लगाने के लिए <b>Enter</b> दबाएँ (तीर वाली कुंजियों से सूची में चलें)।</li>
         <li>हर ग़लत अंदाज़ा बताता है कि आप कितने क़रीब थे:</li>
       </ul>
@@ -588,7 +729,6 @@ const TEXT = {
       </div>
       <p><b>वर्ष:</b> ⬆️ फ़िल्म बाद में आई, ⬇️ पहले आई, 🟨 तीन साल के अंदर।<br>
          <b>शैली:</b> 🟨 का मतलब कुछ शैलियाँ मिलती हैं।</p>
-      <p>हर रात 12 बजे (भारतीय समय) नई फ़िल्म आती है। और खेलना है? <b>अभ्यास</b> मोड आज़माएँ।</p>
       <p>📺 <b>टीवी पर:</b> टाइप करने की ज़रूरत नहीं। <b>सूची से चुनें</b> दबाएँ: एक अक्षर चुनें, फिर अंदाज़े के लिए फ़िल्म को <b>दो बार</b> दबाएँ। 🔊 से आवाज़ चालू या बंद करें।</p>`
   }
 };
@@ -660,57 +800,30 @@ function toast(message) {
 }
 
 /* =====================================================================
-   4. PICKING THE MOVIE OF THE DAY
+   4. PICKING THE NEXT MOVIE (never repeat until all are played)
    ===================================================================== */
 
-// Today's day number in India time (counts whole days since 1 Jan 1970)
-function istDayNumber() {
-  return Math.floor((Date.now() + IST_OFFSET_MS) / DAY_MS);
-}
-// 0 on launch day, 1 the next day, and so on
-function todayIndex() {
-  return Math.max(0, istDayNumber() - LAUNCH_DAY);
-}
-// Milliseconds until the next midnight in India
-function msUntilNextMovie() {
-  return DAY_MS - ((Date.now() + IST_OFFSET_MS) % DAY_MS);
+// Movies in the chosen era ("all", "2000s", ...)
+function moviesInEra(era) {
+  const [from, to] = ERAS[era] || ERAS.all;
+  return movies.filter(m => m.year >= from && m.year <= to);
 }
 
-// A tiny "seeded" random number generator (mulberry32).
-// The same seed always gives the same sequence of numbers, which is how
-// every player gets the same movie without any server.
-function seededRandom(seed) {
-  return function () {
-    seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
-    let x = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
-    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-// The order in which movies appear during one "cycle" through the list.
-// Fisher–Yates shuffle, driven by the seeded random numbers.
-function cycleOrder(cycle) {
-  const ids = movies.map(m => m.id).sort(); // sort first so file order doesn't matter
-  const random = seededRandom(cycle * 7919 + 1);
-  for (let i = ids.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [ids[i], ids[j]] = [ids[j], ids[i]];
+// Like pulling names from a bag: the ids you've already had are remembered on this device,
+// so a movie only comes back after you've played every movie in that era.
+function drawMovie(era) {
+  const pool = moviesInEra(era);
+  let seen = store.get("filmdle-seen", []);
+  let fresh = pool.filter(m => !seen.includes(m.id));
+  if (fresh.length === 0) {
+    // Bag is empty: put this era's movies back (but not the one just played)
+    const poolIds = pool.map(m => m.id);
+    seen = seen.filter(id => !poolIds.includes(id));
+    fresh = pool.filter(m => !game || m !== game.answer);
   }
-  return ids;
-}
-
-// Day 0..59 walks through cycle 0, day 60..119 through cycle 1 (a new shuffle), etc.
-// So no movie repeats until every movie has been used once.
-function dailyMovie(dayIndex) {
-  const n = movies.length;
-  const cycle = Math.floor(dayIndex / n);
-  const order = cycleOrder(cycle);
-  // Avoid the same film two days in a row where one cycle ends and the next begins
-  if (cycle > 0 && order[0] === cycleOrder(cycle - 1)[n - 1]) {
-    [order[0], order[1]] = [order[1], order[0]];
-  }
-  return movieById[order[dayIndex % n]];
+  const movie = fresh[Math.floor(Math.random() * fresh.length)];
+  store.set("filmdle-seen", [...seen, movie.id]);
+  return movie;
 }
 
 /* =====================================================================
@@ -719,62 +832,75 @@ function dailyMovie(dayIndex) {
 let movies = [];          // everything from movies.json
 let movieById = {};       // quick lookup: id -> movie
 let lang = store.get("filmdle-lang", "en") === "hi" ? "hi" : "en";
-let mode = "daily";       // "daily" or "practice"
-let game = null;          // { answer, guesses: [movie, ...], status: "playing" | "won" | "lost" }
+let screen = "home";      // "home", "play" or "over"
+let session = null;       // the whole game: mode, players, scores, round (see startSession)
+let game = null;          // the current movie: { answer, guesses: [movie, ...], status: "playing" | "won" | "lost", points }
 let cluesShownBefore = 0; // used to animate a clue the moment it unlocks
+
+// Choices on the start screen (remembered for next time)
+let chosenEra = ERAS[store.get("filmdle-era", "all")] ? store.get("filmdle-era", "all") : "all";
+let partyPlayers = store.get("filmdle-party-players", 2);
+let partyRounds = store.get("filmdle-party-rounds", 3);
 
 // Matches shown in the autocomplete list, and which one is highlighted
 let matches = [];
 let activeIndex = -1;
 let picked = null;        // the movie chosen from the list
 
-function startDaily() {
-  mode = "daily";
-  const day = todayIndex();
-  const answer = dailyMovie(day);
-  // Restore today's progress if the player already started (e.g. reloaded the page)
-  const saved = store.get("filmdle-daily", null);
-  let guesses = [];
-  let status = "playing";
-  // Only restore if it's the same day AND the same movie (the list may have changed since)
-  if (saved && saved.day === day && saved.answerId === answer.id) {
-    guesses = saved.guesses.map(id => movieById[id]).filter(Boolean);
-    status = saved.status;
-  }
-  game = { answer, guesses, status };
-  cluesShownBefore = cluesShown();
-  renderAll();
+// Start a new game of the chosen type
+function startSession(mode) {
+  const playerCount = mode === "party" ? partyPlayers : 1;
+  session = {
+    mode,
+    era: chosenEra,
+    // Party: every player plays `partyRounds` movies. Other modes: one player.
+    totalMovies: mode === "party" ? playerCount * partyRounds : MODES[mode].movies,
+    lives: MODES[mode].lives || null,
+    players: Array.from({ length: playerCount }, (_, i) => ({
+      name: playerCount > 1 ? `${PLAYER_ICONS[i]} ${t("playerName", { n: i + 1 })}` : "",
+      score: 0, solved: 0, streak: 0, bestRun: 0
+    })),
+    turn: 0,        // whose turn it is (index into players)
+    played: 0,      // movies finished so far
+    results: []     // one entry per finished movie: { player, solved, guesses }
+  };
+  game = null;
+  nextMovie();
 }
 
-function startPractice() {
-  mode = "practice";
-  // Never repeat: pick from movies you haven't had in practice yet (and never today's daily movie).
-  // Once you've seen them all, the list starts over.
-  const today = dailyMovie(todayIndex());
-  let seen = store.get("filmdle-practice-seen", []);
-  let fresh = movies.filter(m => m !== today && !seen.includes(m.id));
-  if (fresh.length === 0) {
-    seen = [];
-    fresh = movies.filter(m => m !== today && m !== (game && game.answer));
-  }
-  const answer = fresh[Math.floor(Math.random() * fresh.length)];
-  store.set("filmdle-practice-seen", [...seen, answer.id]);
-  game = { answer, guesses: [], status: "playing" };
+// Load the next movie of the current game
+function nextMovie() {
+  game = { answer: drawMovie(session.era), guesses: [], status: "playing", points: 0, bonus: 0 };
   cluesShownBefore = 1;
+  picked = null;
+  screen = "play";
   renderAll();
-  document.getElementById("guessInput").focus();
+  window.scrollTo(0, 0);
+  playSound("start");
+  if (IS_TV && browseOpen) focusActiveLetter();
 }
 
-function saveDaily() {
-  store.set("filmdle-daily", {
-    day: todayIndex(),
-    answerId: game.answer.id,
-    guesses: game.guesses.map(m => m.id),
-    status: game.status
-  });
+// After a movie: who plays next, or is the game over?
+function sessionFinished() {
+  if (session.lives !== null) return session.lives <= 0;  // survival
+  return session.played >= session.totalMovies;
 }
 
-// One clue at the start, one more per wrong guess, all of them once the game is over
+function goNext() {
+  if (sessionFinished()) { showGameOver(); return; }
+  if (session.players.length > 1) session.turn = (session.turn + 1) % session.players.length;
+  nextMovie();
+}
+
+function showHome() {
+  screen = "home";
+  session = null;
+  renderAll();
+  window.scrollTo(0, 0);
+  if (IS_TV) document.querySelector(".mode-card")?.focus();
+}
+
+// One clue at the start, one more per wrong guess, all of them once the movie is over
 function cluesShown() {
   if (game.status !== "playing") return 6;
   return Math.min(6, 1 + game.guesses.length);
@@ -795,28 +921,48 @@ function submitGuess() {
   const fromList = browseOpen && Boolean(document.activeElement && document.activeElement.closest("#browsePanel"));
 
   game.guesses.push(movie);
-  if (movie === game.answer) game.status = "won";
-  else if (game.guesses.length >= MAX_GUESSES) game.status = "lost";
-
-  if (mode === "daily") {
-    saveDaily();
-    if (game.status !== "playing") recordStats(game.status === "won", game.guesses.length);
-  }
-
   input.value = "";
   picked = null;
   closeSuggestions();
-  renderAll();
 
-  if (game.status === "won") { confetti(); playSound("win"); }
-  else if (game.status === "lost") playSound("lose");
+  if (movie === game.answer) finishMovie(true);
+  else if (game.guesses.length >= MAX_GUESSES) finishMovie(false);
   else {
+    renderAll();
     playSound("wrong");
     if (fromList) focusActiveLetter(); // back to the letters, ready for the next pick
   }
-  if (game.status !== "playing") {
-    document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// "Give up" button: reveal the answer, no points (in Survival it costs a life)
+function giveUp() {
+  if (game && game.status === "playing") finishMovie(false);
+}
+
+// The movie is over: work out the points, update the player, show the answer
+function finishMovie(solved) {
+  const player = session.players[session.turn];
+  game.status = solved ? "won" : "lost";
+  if (solved) {
+    player.streak += 1;
+    player.bestRun = Math.max(player.bestRun, player.streak);
+    game.points = POINTS[game.guesses.length - 1];
+    game.bonus = STREAK_BONUS(player.streak);
+    player.score += game.points + game.bonus;
+    player.solved += 1;
+  } else {
+    player.streak = 0;
+    if (session.lives !== null) session.lives -= 1;
   }
+  session.played += 1;
+  session.results.push({ player: session.turn, solved, guesses: game.guesses.length });
+  recordMovieStats(solved, game.guesses.length);
+
+  renderAll();
+  if (solved) { confetti(); playSound("win"); } else playSound("lose");
+  const result = document.getElementById("result");
+  result.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.getElementById("nextBtn")?.focus(); // the remote's OK goes straight to the next movie
 }
 
 // Turn whatever is in the search box into a movie (or null).
@@ -869,12 +1015,23 @@ function compare(guess, answer) {
    ===================================================================== */
 function renderAll() {
   renderStaticText();
-  renderModeBar();
-  renderClues();
-  renderGuessArea();
-  renderBrowse();
-  renderHistory();
-  renderResult();
+  // Show only the parts of the page that belong to the current screen
+  const playing = screen === "play";
+  document.getElementById("homeScreen").hidden = screen !== "home";
+  ["scoreBar", "cluesCol", "playCol"].forEach(id => (document.getElementById(id).hidden = !playing));
+  document.getElementById("partyBoard").hidden = !playing || session.players.length < 2;
+  document.getElementById("overScreen").hidden = screen !== "over";
+
+  if (screen === "home") renderHome();
+  if (playing) {
+    renderScoreBar();
+    renderClues();
+    renderGuessArea();
+    renderBrowse();
+    renderHistory();
+    renderResult();
+  }
+  if (screen === "over") renderGameOver();
 }
 
 // Text that never changes except when the language changes
@@ -889,10 +1046,67 @@ function renderStaticText() {
   renderSoundButton();
 }
 
-function renderModeBar() {
-  document.getElementById("modeLabel").textContent =
-    mode === "daily" ? `🎬 ${t("daily", { n: todayIndex() + 1 })}` : t("practiceLabel");
-  document.getElementById("modeBtn").textContent = mode === "daily" ? t("toPractice") : t("toDaily");
+// The start screen: four game types, party options and the era filter
+function renderHome() {
+  const best = loadStats().best;
+  const cards = document.getElementById("modeCards");
+  cards.innerHTML = "";
+  Object.keys(MODES).forEach(mode => {
+    const card = el("button", "mode-card" + (mode === "party" && !document.getElementById("partySetup").hidden ? " selected" : ""));
+    card.dataset.mode = mode;
+    card.append(
+      el("span", "mode-icon", MODES[mode].icon),
+      el("span", "mode-name", t("modeNames")[mode]),
+      el("span", "mode-desc", t("modeDescs")[mode])
+    );
+    if (best[mode]) card.append(el("span", "mode-best", t("bestScore", { n: best[mode] })));
+    card.addEventListener("click", () => {
+      if (mode !== "party") { startSession(mode); return; }
+      // Party: show the player options first
+      const setup = document.getElementById("partySetup");
+      setup.hidden = false;
+      renderHome();
+      document.getElementById("startPartyBtn").focus();
+    });
+    cards.append(card);
+  });
+
+  // A row of "chip" buttons; the chosen one is highlighted
+  const chips = (rowId, values, current, label, onPick) => {
+    const row = document.getElementById(rowId);
+    row.innerHTML = "";
+    values.forEach(v => {
+      const chip = el("button", "chip" + (v === current ? " on" : ""), label(v));
+      chip.addEventListener("click", () => { onPick(v); renderHome(); row.querySelector(".chip.on")?.focus(); });
+      row.append(chip);
+    });
+  };
+  chips("playerCountRow", [2, 3, 4], partyPlayers, String, v => store.set("filmdle-party-players", (partyPlayers = v)));
+  chips("roundsRow", [3, 5], partyRounds, String, v => store.set("filmdle-party-rounds", (partyRounds = v)));
+  chips("eraRow", Object.keys(ERAS), chosenEra, era => t("eraNames")[era], v => store.set("filmdle-era", (chosenEra = v)));
+  document.getElementById("libraryNote").textContent = t("library", { n: moviesInEra(chosenEra).length });
+}
+
+// Top of the play screen: which movie, the score, lives or whose turn
+function renderScoreBar() {
+  const player = session.players[session.turn];
+  const round = session.played + (game.status === "playing" ? 1 : 0);
+  let label = session.totalMovies
+    ? t("movieOf", { n: round, total: session.totalMovies })
+    : t("movieN", { n: round });
+  if (session.lives !== null) label += "  " + "❤️".repeat(Math.max(0, session.lives)) + "🖤".repeat(MODES.survival.lives - Math.max(0, session.lives));
+  document.getElementById("roundLabel").textContent = label;
+  document.getElementById("scoreLabel").textContent =
+    session.players.length > 1 ? t("turnOf", { name: player.name }) : t("points", { n: player.score });
+
+  // Party: everyone's score, the current player highlighted
+  const board = document.getElementById("partyBoard");
+  board.innerHTML = "";
+  if (session.players.length > 1) {
+    session.players.forEach((p, i) => {
+      board.append(el("span", "player-chip" + (i === session.turn ? " turn" : ""), `${p.name}: ${p.score}`));
+    });
+  }
 }
 
 function clueValues(m) {
@@ -967,6 +1181,22 @@ function renderResult() {
   else box.append(el("p", "muted", t("answerWas")));
   box.append(el("p", "answer-title", m.title));
 
+  // Points for this movie (+ streak bonus), or lives left in Survival
+  box.append(el("p", "points-earned" + (won ? "" : " zero"), won ? t("pointsEarned", { n: game.points }) : t("noPoints")));
+  if (game.bonus) box.append(el("p", "points-earned", t("streakBonus", { n: session.players[session.turn].streak, b: game.bonus })));
+  if (session.lives !== null && !won) {
+    box.append(el("p", "lives", t("livesLeft", { hearts: "❤️".repeat(session.lives) || "0" })));
+  }
+
+  // Big "Next" button straight away, so you can keep playing without scrolling
+  const next = el("button", "btn primary big-btn");
+  next.id = "nextBtn";
+  if (sessionFinished()) next.textContent = t("seeResults");
+  else if (session.players.length > 1) next.textContent = t("nextPlayer", { name: session.players[(session.turn + 1) % session.players.length].name });
+  else next.textContent = t("next");
+  next.addEventListener("click", goNext);
+  box.append(next);
+
   const facts = el("div", "facts");
   [[t("year"), m.year], [t("director"), m.director], [t("cast"), m.leadActors.join(", ")], [t("song"), "🎵 " + m.song]]
     .forEach(([label, value]) => {
@@ -991,21 +1221,50 @@ function renderResult() {
   const fact = el("div", "fun-fact");
   fact.append(el("b", "", "💡 " + t("funFact") + ": "), document.createTextNode(m.funFact));
   box.append(fact);
+}
+
+// The end of a game: final score (or party ranking), best score, share buttons
+function renderGameOver() {
+  const box = document.getElementById("overScreen");
+  box.innerHTML = "";
+  const party = session.players.length > 1;
+  box.append(el("h2", "", party ? t("partyOver") : t("gameOver")));
+
+  if (party) {
+    // Highest score first
+    const ranked = [...session.players].sort((a, b) => b.score - a.score);
+    const tie = ranked[0].score === ranked[1].score;
+    box.append(el("p", "new-best", tie ? t("tie") : t("winner", { name: ranked[0].name })));
+    const list = el("ol", "ranking");
+    ranked.forEach(p => {
+      const li = el("li");
+      li.append(el("span", "", p.name), el("span", "", t("points", { n: p.score })));
+      list.append(li);
+    });
+    box.append(list);
+  } else {
+    const p = session.players[0];
+    box.append(el("p", "muted", t("finalScore")));
+    box.append(el("p", "final-score", String(p.score)));
+    box.append(el("p", "", t("solvedOf", { s: p.solved, n: session.played })));
+    if (session.newBest) box.append(el("p", "new-best", t("newBest")));
+  }
+  box.append(el("p", "round-squares", session.results.map(r => (r.solved ? "🟩" : "🟥")).join("")));
 
   const buttons = el("div", "result-buttons");
-  if (mode === "daily") {
-    const shareBtn = el("button", "btn primary", t("share"));
-    shareBtn.addEventListener("click", shareResult);
-    // WhatsApp's official "click to chat" link opens the app with the text ready
-    const wa = el("a", "btn gold", t("whatsapp"));
-    wa.href = "https://wa.me/?text=" + encodeURIComponent(shareText());
-    wa.target = "_blank";
-    wa.rel = "noopener";
-    buttons.append(shareBtn, wa);
-  }
-  const practiceBtn = el("button", "btn ghost", t("newPractice"));
-  practiceBtn.addEventListener("click", startPractice);
-  buttons.append(practiceBtn);
+  const again = el("button", "btn primary big-btn", t("playAgain"));
+  again.id = "againBtn";
+  again.addEventListener("click", () => startSession(session.mode));
+  const menu = el("button", "btn ghost", t("menu"));
+  menu.addEventListener("click", showHome);
+  const shareBtn = el("button", "btn ghost", t("share"));
+  shareBtn.addEventListener("click", shareResult);
+  // WhatsApp's official "click to chat" link opens the app with the text ready
+  const wa = el("a", "btn gold", t("whatsapp"));
+  wa.href = "https://wa.me/?text=" + encodeURIComponent(shareText());
+  wa.target = "_blank";
+  wa.rel = "noopener";
+  buttons.append(again, menu, shareBtn, wa);
   box.append(buttons);
 
   // Hidden textarea used only if automatic copying is not allowed
@@ -1015,14 +1274,17 @@ function renderResult() {
   shareBox.readOnly = true;
   shareBox.hidden = true;
   box.append(shareBox);
+}
 
-  if (mode === "daily") {
-    const cd = el("div", "countdown");
-    cd.append(document.createTextNode(t("nextMovie")), el("strong", "", ""));
-    cd.lastChild.id = "countdown";
-    box.append(cd);
-    updateCountdown();
-  }
+function showGameOver() {
+  // Remember the best score per game type (party games don't count)
+  if (session.players.length === 1) session.newBest = recordBestScore(session.mode, session.players[0]);
+  screen = "over";
+  renderAll();
+  window.scrollTo(0, 0);
+  if (session.newBest || session.players.length > 1) confetti();
+  playSound("win");
+  document.getElementById("againBtn")?.focus();
 }
 
 /* =====================================================================
@@ -1219,10 +1481,15 @@ function focusActiveLetter() {
    9. SHARING
    ===================================================================== */
 function shareText() {
-  const score = game.status === "won" ? game.guesses.length : "X";
-  const squares = game.guesses.map(g => (g === game.answer ? "🟩" : "🟥")).join("");
+  const squares = session.results.map(r => (r.solved ? "🟩" : "🟥")).join("");
   const link = location.href.split(/[?#]/)[0];
-  return `Filmdle #${todayIndex() + 1} 🎬 ${score}/${MAX_GUESSES}\n${squares}\n${link}`;
+  if (session.players.length > 1) {
+    const ranked = [...session.players].sort((a, b) => b.score - a.score);
+    return `Filmdle party 🎉\n${ranked.map(p => `${p.name}: ${p.score}`).join("\n")}\n${link}`;
+  }
+  const p = session.players[0];
+  return `Filmdle 🎬 ${t("modeNames")[session.mode]}: ${p.score} points\n` +
+    `${squares} (${p.solved}/${session.played})\nCan you beat me? ${link}`;
 }
 
 async function shareResult() {
@@ -1248,55 +1515,70 @@ async function shareResult() {
 }
 
 /* =====================================================================
-   10. STATS (daily games only)
+   10. STATS (saved on this device)
    ===================================================================== */
-const EMPTY_STATS = { played: 0, wins: 0, streak: 0, best: 0, dist: [0, 0, 0, 0, 0, 0], lastWinDay: null };
+const EMPTY_STATS = {
+  games: 0, moviesPlayed: 0, moviesSolved: 0, bestRun: 0,
+  dist: [0, 0, 0, 0, 0, 0],                // how many movies were solved on guess 1, 2, ... 6
+  best: { quick: 0, full: 0, survival: 0 } // best score per game type
+};
 
 function loadStats() {
-  return { ...EMPTY_STATS, ...store.get("filmdle-stats", {}) };
+  const saved = store.get("filmdle-stats2", {});
+  return { ...EMPTY_STATS, ...saved, best: { ...EMPTY_STATS.best, ...saved.best } };
 }
 
-function recordStats(won, guessCount) {
+// Called after every movie (all game types, party included)
+function recordMovieStats(solved, guessCount) {
   const s = loadStats();
-  const day = todayIndex();
-  s.played += 1;
-  if (won) {
-    s.wins += 1;
+  s.moviesPlayed += 1;
+  if (solved) {
+    s.moviesSolved += 1;
     s.dist[guessCount - 1] += 1;
-    // The streak continues only if yesterday was also a win
-    s.streak = s.lastWinDay === day - 1 ? s.streak + 1 : 1;
-    s.lastWinDay = day;
-    s.best = Math.max(s.best, s.streak);
-  } else {
-    s.streak = 0;
   }
-  store.set("filmdle-stats", s);
+  s.bestRun = Math.max(s.bestRun, ...session.players.map(p => p.bestRun));
+  store.set("filmdle-stats2", s);
+}
+
+// Called at the end of a solo game; returns true for a new best score
+function recordBestScore(mode, player) {
+  const s = loadStats();
+  s.games += 1;
+  const isBest = player.score > 0 && player.score > s.best[mode];
+  if (isBest) s.best[mode] = player.score;
+  store.set("filmdle-stats2", s);
+  return isBest;
 }
 
 function renderStats() {
   const s = loadStats();
-  const day = todayIndex();
-  // If the last win was before yesterday, the streak is already broken
-  const streak = s.lastWinDay !== null && s.lastWinDay >= day - 1 ? s.streak : 0;
-  const winPct = s.played ? Math.round((s.wins / s.played) * 100) : 0;
+  const solvedPct = s.moviesPlayed ? Math.round((s.moviesSolved / s.moviesPlayed) * 100) : 0;
 
   const body = document.getElementById("statsBody");
   body.innerHTML = "";
   const grid = el("div", "stat-grid");
-  [[s.played, t("played")], [winPct, t("winPct")], [streak, t("streak")], [s.best, t("best")]].forEach(([n, label]) => {
-    const cell = el("div");
-    cell.append(el("strong", "", String(n)), el("span", "", label));
-    grid.append(cell);
-  });
+  [[s.games, t("played")], [s.moviesPlayed, t("moviesPlayed")], [solvedPct + "%", t("solvedPct")], [s.bestRun, t("bestStreak")]]
+    .forEach(([n, label]) => {
+      const cell = el("div");
+      cell.append(el("strong", "", String(n)), el("span", "", label));
+      grid.append(cell);
+    });
   body.append(grid);
+
+  body.append(el("h3", "", t("bestScores")));
+  const bests = el("div", "stat-grid");
+  ["quick", "full", "survival"].forEach(mode => {
+    const cell = el("div");
+    cell.append(el("strong", "", String(s.best[mode])), el("span", "", MODES[mode].icon + " " + t("modeNames")[mode]));
+    bests.append(cell);
+  });
+  body.append(bests);
 
   body.append(el("h3", "", t("distribution")));
   const max = Math.max(1, ...s.dist);
-  // Highlight today's bar if today's daily game was won
-  const todayWin = mode === "daily" && game && game.status === "won" ? game.guesses.length : null;
   s.dist.forEach((count, i) => {
     const row = el("div", "dist-row");
-    const bar = el("div", "bar" + (todayWin === i + 1 ? " today" : ""), String(count));
+    const bar = el("div", "bar", String(count));
     bar.style.width = Math.max(8, (count / max) * 100) + "%";
     row.append(el("span", "n", String(i + 1)), bar);
     body.append(row);
@@ -1371,6 +1653,11 @@ const SOUNDS = {
       .forEach((f, i) => note(f, 0.9 + i * 0.11, 0.18, { type: "square", volume: 0.08 }));
     [523, 659, 784, 1047].forEach(f => note(f, 1.6, 0.9, { type: "triangle", volume: 0.1 }));
   },
+  // Quick rising "ta-da-DUM" when a new movie starts
+  start() {
+    drum(0, false); drum(0.12, false);
+    [392, 523, 659].forEach((f, i) => note(f, 0.18 + i * 0.09, 0.16, { type: "triangle", volume: 0.09 }));
+  },
   // Sad trombone for a loss: "wah... wah... wah... waaaah"
   lose() {
     [[294, 0], [277, 0.4], [262, 0.8]]
@@ -1392,27 +1679,8 @@ function renderSoundButton() {
 }
 
 /* =====================================================================
-   12. COUNTDOWN, CONFETTI
+   12. CONFETTI
    ===================================================================== */
-function updateCountdown() {
-  const ms = msUntilNextMovie();
-  const box = document.getElementById("countdown");
-  if (box) {
-    const h = Math.floor(ms / 3600000);
-    const m = Math.floor((ms % 3600000) / 60000);
-    const s = Math.floor((ms % 60000) / 1000);
-    box.textContent = [h, m, s].map(x => String(x).padStart(2, "0")).join(":");
-  }
-}
-
-// When midnight passes in India while the page is open, load the new movie
-let currentDay = null;
-function tick() {
-  updateCountdown();
-  if (currentDay !== null && todayIndex() !== currentDay && mode === "daily") startDaily();
-  currentDay = todayIndex();
-}
-
 function confetti() {
   const pieces = ["🎬", "✨", "🌟", "🎉", "💃", "🍿"];
   for (let i = 0; i < 24; i++) {
@@ -1505,14 +1773,14 @@ function setUpEvents() {
     if (moveFocus(e.key)) e.preventDefault();
   });
 
-  document.getElementById("modeBtn").addEventListener("click", () => {
-    mode === "daily" ? startPractice() : startDaily();
-  });
+  document.getElementById("homeBtn").addEventListener("click", showHome);
+  document.getElementById("giveUpBtn").addEventListener("click", giveUp);
+  document.getElementById("startPartyBtn").addEventListener("click", () => startSession("party"));
 
   document.getElementById("langBtn").addEventListener("click", () => {
     lang = lang === "en" ? "hi" : "en";
     store.set("filmdle-lang", lang);
-    cluesShownBefore = cluesShown(); // don't re-animate clues on a language switch
+    if (game) cluesShownBefore = cluesShown(); // don't re-animate clues on a language switch
     renderAll();
     if (document.getElementById("statsModal").open) renderStats();
   });
@@ -1528,9 +1796,15 @@ function setUpEvents() {
       if (e.target === dialog || e.target.hasAttribute("data-close")) dialog.close();
     });
   });
-
-  setInterval(tick, 1000);
 }
+
+// Called by the Fire TV app when the remote's Back button is pressed.
+// Returns true if the game handled it (so the app stays open).
+window.filmdleBack = function () {
+  if (screen === "home") return false;
+  showHome();
+  return true;
+};
 
 // Some devices (like Fire TV Sticks) have no emoji of their own, so the page downloads an
 // emoji font. Until it has arrived, the CSS class "emoji-loading" hides the emoji clue.
@@ -1560,9 +1834,7 @@ async function init() {
   }
   movies.forEach(m => (movieById[m.id] = m));
   waitForEmojiFont();
-  startDaily();
-  // On a TV, start on the letter picker so the remote works straight away (no keyboard pops up)
-  if (IS_TV && browseOpen && game.status === "playing") focusActiveLetter();
+  showHome();
 
   // Show "How to play" automatically on the very first visit
   if (!store.get("filmdle-seen-help", false)) {

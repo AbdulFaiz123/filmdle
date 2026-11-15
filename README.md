@@ -1,11 +1,17 @@
 # 🎬 Filmdle
 
-A daily Bollywood movie guessing game. Like Wordle, but you guess the movie of the day.
+A Bollywood movie guessing game. Start a game whenever you like and guess movies
+one after another from emoji and clues.
 
-- One secret movie per day, the same for everyone, changing at midnight India time.
-- 6 guesses. Each wrong guess unlocks a new clue and shows comparison tiles.
-- 133 well-known Hindi films from 2000 to 2025. Practice mode never repeats a film until you have seen them all.
-- Stats, streaks, a share button for WhatsApp, a practice mode, and English / हिंदी.
+- **Game types:** 🎬 Quick game (5 movies), 🏆 Full game (10), ❤️ Survival (until you
+  miss 3) and 👥 Party (2–4 friends take turns on one screen, with a scoreboard).
+- **Era filter:** all movies, or only the 2000s, 2010s or 2020s.
+- 6 guesses per movie. Each wrong guess unlocks a new clue and shows comparison tiles.
+- **Points:** 100 for the first guess, then 80, 60, 40, 25, 10, plus a 🔥 bonus for
+  solving movies in a row. Best score per game type is saved.
+- 190 well-known Hindi films from 2000 to 2025. A movie never comes back until you
+  have played every movie in that era.
+- Stats, a share button for WhatsApp, and English / हिंदी.
 - Funny filmi sound effects (made in code, with a mute button) and TV-remote controls.
 
 It is just two files, with no build step and no server code:
@@ -73,9 +79,7 @@ dialogue quotes, no song lyrics. Only song titles, and facts written by us.
 **Check before you publish:** paste the file into <https://jsonlint.com> to catch
 a missing comma, and double-check the year, director and cast.
 
-**Good to know:** the daily order is a shuffle of the whole list, so adding
-movies reshuffles which movie falls on which day. Publish new movies just
-after midnight India time, so nobody's game changes halfway through their day.
+New movies show up in games straight away, no other change needed.
 
 ## Play on a Fire TV
 
@@ -105,8 +109,10 @@ Replace the IP with your TV's. On macOS 15+, if `adb connect` says "No route to 
 allow your terminal app in **System Settings → Privacy & Security → Local Network** and
 restart it. Filmdle then appears under **Apps** on the Fire TV home screen.
 
-How to play with the remote: arrows to a letter, **OK** (jumps to its movies), arrows to
-a movie, then **OK twice** (once to choose, once to guess).
+How to play with the remote: pick a game on the start screen with the arrows and **OK**.
+Then arrows to a letter, **OK** (jumps to its movies), arrows to a movie, then **OK twice**
+(once to choose, once to guess). After each movie, **OK** goes to the next one.
+**Back** returns to the start screen; from there, Back leaves the app.
 
 ### Without installing: the Silk Browser
 
@@ -154,12 +160,15 @@ redeploys by itself.
 
 ## How it works (short version)
 
-- **Same movie for everyone, no server:** the game counts days since launch in
-  India time. It shuffles the movie list with a *seeded* random generator, so
-  everyone's browser produces the same shuffle, and day N gets movie N of that
-  shuffle. After all the movies, it moves on to a new shuffle, so nothing repeats
-  until the whole list has been played.
-- **Saving:** your progress for today, your stats and your language are stored
-  in your browser's `localStorage`. Nothing is sent anywhere.
-- **Change the launch date:** `LAUNCH_DAY` near the top of the `<script>` in
-  `index.html` sets which day is Filmdle #1.
+- **Three screens:** the start screen, the play screen and the game-over screen.
+  The `screen` variable says which one is showing, and `renderAll()` draws it.
+- **A game ("session")** remembers the game type, the players and their scores,
+  how many movies were played and the lives left. After each movie, `finishMovie()`
+  adds up the points and `goNext()` starts the next movie or ends the game.
+- **No repeats:** every movie you get is added to a "seen" list on your device.
+  New movies are drawn only from ones you haven't seen; when a whole era is used
+  up, that era starts over (`drawMovie()` in section 4).
+- **Points and the 🔥 bonus** are set by `POINTS` and `STREAK_BONUS` near the top
+  of the script, so they're easy to tweak.
+- **Saving:** stats, best scores, the "seen" list and your settings are stored in
+  your browser's `localStorage`. Nothing is sent anywhere.

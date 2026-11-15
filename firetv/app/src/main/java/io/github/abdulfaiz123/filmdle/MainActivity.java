@@ -75,12 +75,14 @@ public class MainActivity extends Activity {
         web.loadDataWithBaseURL(GAME_URL, html, "text/html", "utf-8", null);
     }
 
-    // The remote's Back button: close an open popup first; only leave the app when nothing is open
+    // The remote's Back button: close an open popup, or go from a game back to the menu.
+    // Only leave the app when already on the menu with nothing open.
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_BACK) {
             web.evaluateJavascript(
-                    "(function(){var d=document.querySelector('dialog[open]');if(d){d.close();return true;}return false;})()",
+                    "(function(){var d=document.querySelector('dialog[open]');if(d){d.close();return true;}"
+                            + "return window.filmdleBack ? window.filmdleBack() : false;})()",
                     closed -> { if (!"true".equals(closed)) finish(); });
             return true;
         }

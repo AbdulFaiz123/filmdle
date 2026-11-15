@@ -1,5 +1,22 @@
 [
   {
+    "id": "dhadkan",
+    "title": "Dhadkan",
+    "altTitles": [],
+    "year": 2000,
+    "director": "Dharmesh Darshan",
+    "leadActors": ["Akshay Kumar", "Shilpa Shetty", "Suniel Shetty"],
+    "genres": ["Romance", "Drama"],
+    "emojiPlot": [
+      ["❤️", "a girl loves a poor young man"],
+      ["💍", "her family marries her to a rich, gentle man"],
+      ["🙏", "she slowly learns to love her husband"],
+      ["😠", "years later her old love returns, rich and angry"]
+    ],
+    "song": "Tum Dil Ki Dhadkan Mein",
+    "funFact": "Its love triangle and hit soundtrack made it one of the most popular romantic films of 2000."
+  },
+  {
     "id": "hera-pheri",
     "title": "Hera Pheri",
     "altTitles": [],
@@ -15,6 +32,23 @@
     ],
     "song": "Denewala Jab Bhi Deta",
     "funFact": "It is a remake of the Malayalam comedy 'Ramji Rao Speaking', and its landlord Baburao later became a meme legend."
+  },
+  {
+    "id": "josh",
+    "title": "Josh",
+    "altTitles": [],
+    "year": 2000,
+    "director": "Mansoor Khan",
+    "leadActors": ["Shah Rukh Khan", "Aishwarya Rai", "Chandrachur Singh"],
+    "genres": ["Action", "Romance"],
+    "emojiPlot": [
+      ["🏝️", "two rival gangs in Goa"],
+      ["👫", "a gang leader and his twin sister"],
+      ["❤️", "she falls for a boy from the other gang"],
+      ["🎸", "bikes, fights and guitars"]
+    ],
+    "song": "Apun Bola",
+    "funFact": "Shah Rukh Khan sang 'Apun Bola' himself, and Aishwarya Rai plays his twin sister."
   },
   {
     "id": "kaho-naa-pyaar-hai",
@@ -50,6 +84,40 @@
     ],
     "song": "Aankhein Khuli",
     "funFact": "Amitabh Bachchan won the Filmfare Best Supporting Actor award for playing the strict headmaster."
+  },
+  {
+    "id": "ajnabee",
+    "title": "Ajnabee",
+    "altTitles": ["Ajnabi"],
+    "year": 2001,
+    "director": "Abbas–Mustan",
+    "leadActors": ["Akshay Kumar", "Bobby Deol", "Kareena Kapoor", "Bipasha Basu"],
+    "genres": ["Thriller"],
+    "emojiPlot": [
+      ["💑", "a young couple moves to Switzerland"],
+      ["🏠", "they befriend their charming neighbours"],
+      ["🔄", "a swap of partners is suggested"],
+      ["🔪", "a murder and a deadly trap"]
+    ],
+    "song": "Mehbooba Mehbooba",
+    "funFact": "It was Bipasha Basu's first film, and Akshay Kumar won a Filmfare award for playing the villain."
+  },
+  {
+    "id": "chori-chori-chupke-chupke",
+    "title": "Chori Chori Chupke Chupke",
+    "altTitles": ["CCCC"],
+    "year": 2001,
+    "director": "Abbas–Mustan",
+    "leadActors": ["Salman Khan", "Rani Mukerji", "Preity Zinta"],
+    "genres": ["Romance", "Drama", "Family"],
+    "emojiPlot": [
+      ["💑", "a happily married couple"],
+      ["👶", "cannot have a baby"],
+      ["💃", "they hire a young woman to carry their child"],
+      ["🤫", "and hide the plan from the family"]
+    ],
+    "song": "Dekhne Waalon Ne",
+    "funFact": "It was one of the first Hindi films built around surrogacy."
   },
   {
     "id": "dil-chahta-hai",
@@ -124,6 +192,40 @@
     "funFact": "It was nominated for the Academy Award for Best Foreign Language Film."
   },
   {
+    "id": "rehnaa-hai-terre-dil-mein",
+    "title": "Rehnaa Hai Terre Dil Mein",
+    "altTitles": ["RHTDM", "Rehna Hai Tere Dil Mein"],
+    "year": 2001,
+    "director": "Gautham Vasudev Menon",
+    "leadActors": ["R. Madhavan", "Dia Mirza", "Saif Ali Khan"],
+    "genres": ["Romance"],
+    "emojiPlot": [
+      ["😎", "a cocky young engineer"],
+      ["❤️", "falls for a girl at first sight"],
+      ["🎭", "pretends to be her fiancé from America"],
+      ["💔", "the real fiancé arrives"]
+    ],
+    "song": "Zara Zara",
+    "funFact": "It was Dia Mirza's first film, and the director remade his own Tamil hit 'Minnale'."
+  },
+  {
+    "id": "company",
+    "title": "Company",
+    "altTitles": [],
+    "year": 2002,
+    "director": "Ram Gopal Varma",
+    "leadActors": ["Ajay Devgn", "Vivek Oberoi", "Manisha Koirala"],
+    "genres": ["Crime", "Drama"],
+    "emojiPlot": [
+      ["🕴️", "a Mumbai gang boss"],
+      ["👦", "takes a fearless young man under his wing"],
+      ["🤝", "they build a crime empire together"],
+      ["💔", "then turn against each other"]
+    ],
+    "song": "Khallas",
+    "funFact": "It was Vivek Oberoi's first film, and it won him a Filmfare award for Best Debut."
+  },
+  {
     "id": "devdas",
     "title": "Devdas",
     "altTitles": [],
@@ -140,6 +242,57 @@
     ],
     "song": "Dola Re Dola",
     "funFact": "Based on Sarat Chandra Chattopadhyay's classic novel, it was screened at the Cannes Film Festival."
+  },
+  {
+    "id": "saathiya",
+    "title": "Saathiya",
+    "altTitles": ["Sathiya"],
+    "year": 2002,
+    "director": "Shaad Ali",
+    "leadActors": ["Vivek Oberoi", "Rani Mukerji"],
+    "genres": ["Romance", "Drama"],
+    "emojiPlot": [
+      ["🚂", "two students meet on Mumbai's local trains"],
+      ["💍", "they marry in secret"],
+      ["🏠", "married life is harder than they expected"],
+      ["🏥", "an accident tests their love"]
+    ],
+    "song": "Saathiya",
+    "funFact": "It is a remake of Mani Ratnam's Tamil film 'Alaipayuthey', and Mani Ratnam wrote it."
+  },
+  {
+    "id": "baghban",
+    "title": "Baghban",
+    "altTitles": ["Baghbaan"],
+    "year": 2003,
+    "director": "Ravi Chopra",
+    "leadActors": ["Amitabh Bachchan", "Hema Malini"],
+    "genres": ["Family", "Drama"],
+    "emojiPlot": [
+      ["👴", "a retired father"],
+      ["👵", "and his loving wife"],
+      ["👨‍👨‍👦‍👦", "their sons split them up between houses"],
+      ["📖", "he writes a book about it"]
+    ],
+    "song": "Holi Khele Raghuveera",
+    "funFact": "Amitabh Bachchan sang its Holi song, which became a festival favourite."
+  },
+  {
+    "id": "chalte-chalte",
+    "title": "Chalte Chalte",
+    "altTitles": [],
+    "year": 2003,
+    "director": "Aziz Mirza",
+    "leadActors": ["Shah Rukh Khan", "Rani Mukerji"],
+    "genres": ["Romance", "Drama"],
+    "emojiPlot": [
+      ["🚚", "a cheerful truck owner"],
+      ["❤️", "falls for a fashion designer"],
+      ["💍", "they marry quickly"],
+      ["💸", "money troubles and fights follow"]
+    ],
+    "song": "Suno Na Suno Na",
+    "funFact": "It was co-produced by Shah Rukh Khan's own film company."
   },
   {
     "id": "kal-ho-naa-ho",
@@ -265,6 +418,23 @@
     "funFact": "Akshay Kumar plays a prankster who does everything he can to sabotage the hero's romance."
   },
   {
+    "id": "murder",
+    "title": "Murder",
+    "altTitles": ["Murder 2004"],
+    "year": 2004,
+    "director": "Anurag Basu",
+    "leadActors": ["Mallika Sherawat", "Emraan Hashmi", "Ashmit Patel"],
+    "genres": ["Thriller", "Romance"],
+    "emojiPlot": [
+      ["😔", "a lonely wife in Bangkok"],
+      ["❤️", "meets her old boyfriend again"],
+      ["🕵️", "her husband starts to suspect"],
+      ["🔪", "someone goes missing"]
+    ],
+    "song": "Bheege Honth Tere",
+    "funFact": "It was a surprise hit that launched Emraan Hashmi as a star."
+  },
+  {
     "id": "swades",
     "title": "Swades",
     "altTitles": ["Swades: We, the People"],
@@ -297,6 +467,23 @@
     ],
     "song": "Tere Liye",
     "funFact": "Its songs were built from unused tunes left behind by the late composer Madan Mohan."
+  },
+  {
+    "id": "bluffmaster",
+    "title": "Bluffmaster!",
+    "altTitles": ["Bluffmaster"],
+    "year": 2005,
+    "director": "Rohan Sippy",
+    "leadActors": ["Abhishek Bachchan", "Priyanka Chopra", "Riteish Deshmukh"],
+    "genres": ["Comedy", "Crime"],
+    "emojiPlot": [
+      ["🎭", "a smooth con man"],
+      ["💔", "his fiancée leaves when she learns the truth"],
+      ["🩺", "he hears he has little time left"],
+      ["🤝", "he teams up with a young conman"]
+    ],
+    "song": "Right Here Right Now",
+    "funFact": "Abhishek Bachchan plays a con man who can talk his way out of anything."
   },
   {
     "id": "bunty-aur-babli",
@@ -332,6 +519,23 @@
     ],
     "song": "Piyu Bole",
     "funFact": "It was Vidya Balan's first Hindi film."
+  },
+  {
+    "id": "salaam-namaste",
+    "title": "Salaam Namaste",
+    "altTitles": ["Salam Namaste"],
+    "year": 2005,
+    "director": "Siddharth Anand",
+    "leadActors": ["Saif Ali Khan", "Preity Zinta"],
+    "genres": ["Romance", "Comedy"],
+    "emojiPlot": [
+      ["🇦🇺", "two young Indians in Melbourne"],
+      ["📻", "a radio host and a chef"],
+      ["🏠", "they move in together"],
+      ["🤰", "an unexpected pregnancy"]
+    ],
+    "song": "My Dil Goes Mmmm",
+    "funFact": "It was shot almost entirely in Australia."
   },
   {
     "id": "dhoom-2",
@@ -472,6 +676,23 @@
     "funFact": "Besides being India's official Oscar entry, it was nominated for a BAFTA award."
   },
   {
+    "id": "vivah",
+    "title": "Vivah",
+    "altTitles": ["Vivaah"],
+    "year": 2006,
+    "director": "Sooraj Barjatya",
+    "leadActors": ["Shahid Kapoor", "Amrita Rao"],
+    "genres": ["Romance", "Family"],
+    "emojiPlot": [
+      ["💍", "an arranged marriage"],
+      ["💌", "the couple fall in love during their engagement"],
+      ["🔥", "a fire before the wedding"],
+      ["🏥", "he stands by her no matter what"]
+    ],
+    "song": "Mujhe Haq Hai",
+    "funFact": "Sooraj Barjatya's gentle family film follows a couple from engagement to wedding day."
+  },
+  {
     "id": "bhool-bhulaiyaa",
     "title": "Bhool Bhulaiyaa",
     "altTitles": ["Bhool Bhulaiya"],
@@ -525,6 +746,23 @@
     "funFact": "Its rags-to-riches story is said to be loosely inspired by businessman Dhirubhai Ambani."
   },
   {
+    "id": "heyy-babyy",
+    "title": "Heyy Babyy",
+    "altTitles": ["Hey Baby"],
+    "year": 2007,
+    "director": "Sajid Khan",
+    "leadActors": ["Akshay Kumar", "Riteish Deshmukh", "Fardeen Khan", "Vidya Balan"],
+    "genres": ["Comedy", "Family"],
+    "emojiPlot": [
+      ["👨‍👨‍👦", "three carefree bachelors"],
+      ["🚪", "find a baby girl at their door"],
+      ["🍼", "they try to raise her"],
+      ["❤️", "and find the mother"]
+    ],
+    "song": "Heyy Babyy",
+    "funFact": "It was Sajid Khan's first film as a director."
+  },
+  {
     "id": "jab-we-met",
     "title": "Jab We Met",
     "altTitles": [],
@@ -541,6 +779,23 @@
     ],
     "song": "Mauja Hi Mauja",
     "funFact": "Kareena Kapoor won the Filmfare Best Actress award for playing the chatty, carefree Geet."
+  },
+  {
+    "id": "life-in-a-metro",
+    "title": "Life in a... Metro",
+    "altTitles": ["Life in a Metro"],
+    "year": 2007,
+    "director": "Anurag Basu",
+    "leadActors": ["Konkona Sen Sharma", "Irrfan Khan", "Shilpa Shetty", "Sharman Joshi"],
+    "genres": ["Drama", "Romance"],
+    "emojiPlot": [
+      ["🏙️", "busy lives in Mumbai"],
+      ["🔑", "a young man lends his flat to his boss"],
+      ["💔", "lonely people look for love"],
+      ["🎸", "a band sings between the stories"]
+    ],
+    "song": "In Dino",
+    "funFact": "Its band of singers appears between the stories, singing the songs on screen."
   },
   {
     "id": "namastey-london",
@@ -576,6 +831,23 @@
     ],
     "song": "Dard-e-Disco",
     "funFact": "It was Deepika Padukone's first Hindi film, and about thirty stars appear together in one of its songs."
+  },
+  {
+    "id": "partner",
+    "title": "Partner",
+    "altTitles": ["Partner 2007"],
+    "year": 2007,
+    "director": "David Dhawan",
+    "leadActors": ["Salman Khan", "Govinda", "Katrina Kaif", "Lara Dutta"],
+    "genres": ["Comedy", "Romance"],
+    "emojiPlot": [
+      ["💘", "a smooth love guru"],
+      ["🤓", "helps a clumsy man win his boss"],
+      ["🎭", "the guru falls in love too"],
+      ["😂", "both plans get tangled"]
+    ],
+    "song": "Soni De Nakhre",
+    "funFact": "It is inspired by the Hollywood comedy 'Hitch'."
   },
   {
     "id": "taare-zameen-par",
@@ -614,6 +886,40 @@
     "funFact": "Anil Kapoor's gangster Majnu and his dreadful paintings became a favourite of meme makers years later."
   },
   {
+    "id": "bachna-ae-haseeno",
+    "title": "Bachna Ae Haseeno",
+    "altTitles": [],
+    "year": 2008,
+    "director": "Siddharth Anand",
+    "leadActors": ["Ranbir Kapoor", "Deepika Padukone", "Bipasha Basu", "Minissha Lamba"],
+    "genres": ["Romance", "Comedy"],
+    "emojiPlot": [
+      ["😎", "a charming player"],
+      ["💔", "breaks three women's hearts"],
+      ["🌍", "years later he travels to say sorry"],
+      ["❤️", "to each of them"]
+    ],
+    "song": "Khuda Jaane",
+    "funFact": "Ranbir Kapoor plays a heartbreaker who travels the world to apologise to his old girlfriends."
+  },
+  {
+    "id": "dostana",
+    "title": "Dostana",
+    "altTitles": ["Dostana 2008"],
+    "year": 2008,
+    "director": "Tarun Mansukhani",
+    "leadActors": ["Abhishek Bachchan", "John Abraham", "Priyanka Chopra"],
+    "genres": ["Comedy", "Romance"],
+    "emojiPlot": [
+      ["🏖️", "two men in Miami"],
+      ["🏠", "want the same flat"],
+      ["🎭", "pretend to be a couple to get it"],
+      ["💃", "both fall for their flatmate"]
+    ],
+    "song": "Desi Girl",
+    "funFact": "It was filmed in Miami."
+  },
+  {
     "id": "fashion",
     "title": "Fashion",
     "altTitles": [],
@@ -649,6 +955,23 @@
     "funFact": "Director A.R. Murugadoss remade his own Tamil hit, and it is often called the first Hindi film to earn ₹100 crore in India."
   },
   {
+    "id": "jaane-tu-ya-jaane-na",
+    "title": "Jaane Tu... Ya Jaane Na",
+    "altTitles": ["Jaane Tu Ya Jaane Na", "JTYJN"],
+    "year": 2008,
+    "director": "Abbas Tyrewala",
+    "leadActors": ["Imran Khan", "Genelia D'Souza"],
+    "genres": ["Romance", "Comedy"],
+    "emojiPlot": [
+      ["👫", "two best friends"],
+      ["🙅", "everyone thinks they're a couple"],
+      ["💑", "they each find someone else"],
+      ["✈️", "a race to the airport"]
+    ],
+    "song": "Pappu Can't Dance",
+    "funFact": "It was Imran Khan's first lead role, produced by his uncle Aamir Khan."
+  },
+  {
     "id": "jodhaa-akbar",
     "title": "Jodhaa Akbar",
     "altTitles": ["Jodha Akbar"],
@@ -681,6 +1004,23 @@
     ],
     "song": "Haule Haule",
     "funFact": "It was Anushka Sharma's first film."
+  },
+  {
+    "id": "race",
+    "title": "Race",
+    "altTitles": ["Race 2008"],
+    "year": 2008,
+    "director": "Abbas–Mustan",
+    "leadActors": ["Saif Ali Khan", "Akshaye Khanna", "Bipasha Basu", "Katrina Kaif"],
+    "genres": ["Thriller", "Action"],
+    "emojiPlot": [
+      ["🐎", "two brothers who own racehorses"],
+      ["💰", "a huge insurance policy"],
+      ["🚗", "fast cars and double-crosses"],
+      ["🤯", "twist after twist"]
+    ],
+    "song": "Pehli Nazar Mein",
+    "funFact": "It was set in South Africa's horse-racing world and began the Race series."
   },
   {
     "id": "rock-on",
@@ -803,6 +1143,23 @@
     "funFact": "It tells two love stories side by side, one modern and one from decades earlier, with Saif Ali Khan in both."
   },
   {
+    "id": "new-york",
+    "title": "New York",
+    "altTitles": [],
+    "year": 2009,
+    "director": "Kabir Khan",
+    "leadActors": ["John Abraham", "Katrina Kaif", "Neil Nitin Mukesh"],
+    "genres": ["Drama", "Thriller"],
+    "emojiPlot": [
+      ["🎓", "three friends at a New York university"],
+      ["🏙️", "their lives change after 9/11"],
+      ["⛓️", "one is wrongly arrested"],
+      ["🕵️", "the FBI wants a spy among them"]
+    ],
+    "song": "Tune Jo Na Kaha",
+    "funFact": "It looks at how innocent people's lives changed after the 9/11 attacks."
+  },
+  {
     "id": "wake-up-sid",
     "title": "Wake Up Sid",
     "altTitles": [],
@@ -818,6 +1175,23 @@
     ],
     "song": "Iktara",
     "funFact": "It was Ayan Mukerji's first film as a director."
+  },
+  {
+    "id": "wanted",
+    "title": "Wanted",
+    "altTitles": ["Wanted 2009"],
+    "year": 2009,
+    "director": "Prabhu Deva",
+    "leadActors": ["Salman Khan", "Ayesha Takia"],
+    "genres": ["Action"],
+    "emojiPlot": [
+      ["🔫", "a tough hitman"],
+      ["❤️", "falls for a sweet girl"],
+      ["😈", "a gangster wants her too"],
+      ["🤯", "the hitman hides a big secret"]
+    ],
+    "song": "Jalwa",
+    "funFact": "Dancer-choreographer Prabhu Deva directed this remake of the Telugu hit 'Pokiri'."
   },
   {
     "id": "band-baaja-baaraat",
@@ -855,6 +1229,40 @@
     "funFact": "It was Sonakshi Sinha's first film, and its swaggering cop Chulbul Pandey went on to lead a whole franchise."
   },
   {
+    "id": "housefull",
+    "title": "Housefull",
+    "altTitles": ["Housefull 2010"],
+    "year": 2010,
+    "director": "Sajid Khan",
+    "leadActors": ["Akshay Kumar", "Deepika Padukone", "Riteish Deshmukh", "Lara Dutta"],
+    "genres": ["Comedy"],
+    "emojiPlot": [
+      ["😩", "the unluckiest man alive"],
+      ["💍", "is looking for a wife"],
+      ["🇬🇧", "a trip to London"],
+      ["😂", "a house full of lies"]
+    ],
+    "song": "Papa Jag Jayega",
+    "funFact": "It started the Housefull comedy series."
+  },
+  {
+    "id": "ishqiya",
+    "title": "Ishqiya",
+    "altTitles": ["Ishqiyaa"],
+    "year": 2010,
+    "director": "Abhishek Chaubey",
+    "leadActors": ["Vidya Balan", "Naseeruddin Shah", "Arshad Warsi"],
+    "genres": ["Crime", "Comedy"],
+    "emojiPlot": [
+      ["🏃", "two small-time crooks on the run"],
+      ["🏚️", "hide at a widow's house"],
+      ["❤️", "both fall for her"],
+      ["🎯", "she has a plan of her own"]
+    ],
+    "song": "Dil To Bachcha Hai Ji",
+    "funFact": "Its songs were written by Gulzar and composed by Vishal Bhardwaj."
+  },
+  {
     "id": "my-name-is-khan",
     "title": "My Name Is Khan",
     "altTitles": ["MNIK"],
@@ -870,6 +1278,40 @@
     ],
     "song": "Sajda",
     "funFact": "Shah Rukh Khan plays a man with Asperger's syndrome on a journey across America."
+  },
+  {
+    "id": "once-upon-a-time-in-mumbaai",
+    "title": "Once Upon a Time in Mumbaai",
+    "altTitles": ["OUATIM", "Once Upon a Time in Mumbai"],
+    "year": 2010,
+    "director": "Milan Luthria",
+    "leadActors": ["Ajay Devgn", "Emraan Hashmi", "Kangana Ranaut"],
+    "genres": ["Crime", "Drama"],
+    "emojiPlot": [
+      ["🚢", "a smuggler in 1970s Mumbai"],
+      ["🤝", "with rules he never breaks"],
+      ["👦", "a hungry young man joins him"],
+      ["🔪", "ambition turns him against his boss"]
+    ],
+    "song": "Pee Loon",
+    "funFact": "It is set among Mumbai's smugglers in the 1970s."
+  },
+  {
+    "id": "raajneeti",
+    "title": "Raajneeti",
+    "altTitles": ["Rajneeti"],
+    "year": 2010,
+    "director": "Prakash Jha",
+    "leadActors": ["Ranbir Kapoor", "Ajay Devgn", "Katrina Kaif", "Arjun Rampal", "Nana Patekar"],
+    "genres": ["Drama", "Crime"],
+    "emojiPlot": [
+      ["🗳️", "a powerful political family"],
+      ["🎓", "the younger son returns from America"],
+      ["⚔️", "cousins fight for the party"],
+      ["💔", "love and betrayal"]
+    ],
+    "song": "Mora Piya",
+    "funFact": "Its story borrows ideas from the Mahabharata."
   },
   {
     "id": "bodyguard",
@@ -907,6 +1349,40 @@
     "funFact": "Produced by Aamir Khan, it was made mostly in English, which was rare for a big Bollywood release."
   },
   {
+    "id": "mere-brother-ki-dulhan",
+    "title": "Mere Brother Ki Dulhan",
+    "altTitles": ["MBKD"],
+    "year": 2011,
+    "director": "Ali Abbas Zafar",
+    "leadActors": ["Imran Khan", "Katrina Kaif", "Ali Zafar"],
+    "genres": ["Romance", "Comedy"],
+    "emojiPlot": [
+      ["👦", "a young man"],
+      ["🔍", "finds a bride for his brother"],
+      ["❤️", "then falls for her himself"],
+      ["💒", "before the wedding"]
+    ],
+    "song": "Dhunki",
+    "funFact": "It was Ali Abbas Zafar's first film as a director."
+  },
+  {
+    "id": "ready",
+    "title": "Ready",
+    "altTitles": ["Ready 2011"],
+    "year": 2011,
+    "director": "Anees Bazmee",
+    "leadActors": ["Salman Khan", "Asin"],
+    "genres": ["Comedy", "Action"],
+    "emojiPlot": [
+      ["👨‍👩‍👧‍👦", "a big joint family"],
+      ["👰", "a runaway bride"],
+      ["🏠", "he hides her in his house"],
+      ["🎭", "and fools her greedy uncles"]
+    ],
+    "song": "Character Dheela",
+    "funFact": "It is a remake of a Telugu film of the same name."
+  },
+  {
     "id": "rockstar",
     "title": "Rockstar",
     "altTitles": [],
@@ -922,6 +1398,23 @@
     ],
     "song": "Sadda Haq",
     "funFact": "A.R. Rahman composed the music, and it was Nargis Fakhri's first film."
+  },
+  {
+    "id": "singham",
+    "title": "Singham",
+    "altTitles": ["Singam"],
+    "year": 2011,
+    "director": "Rohit Shetty",
+    "leadActors": ["Ajay Devgn", "Kajal Aggarwal", "Prakash Raj"],
+    "genres": ["Action"],
+    "emojiPlot": [
+      ["🦁", "an honest village cop"],
+      ["😈", "angers a powerful politician"],
+      ["🏙️", "is transferred to Goa"],
+      ["👊", "he fights back"]
+    ],
+    "song": "Singham",
+    "funFact": "It was the first film in Rohit Shetty's cop universe."
   },
   {
     "id": "the-dirty-picture",
@@ -959,6 +1452,23 @@
     "funFact": "The friends' trip includes Spain's famous La Tomatina tomato-throwing festival."
   },
   {
+    "id": "agneepath",
+    "title": "Agneepath",
+    "altTitles": ["Agneepath 2012"],
+    "year": 2012,
+    "director": "Karan Malhotra",
+    "leadActors": ["Hrithik Roshan", "Sanjay Dutt", "Priyanka Chopra", "Rishi Kapoor"],
+    "genres": ["Action", "Crime"],
+    "emojiPlot": [
+      ["🏝️", "a village on an island"],
+      ["👨", "a boy's teacher father is killed"],
+      ["🏙️", "he grows up in Mumbai's underworld"],
+      ["⚔️", "to take revenge"]
+    ],
+    "song": "Chikni Chameli",
+    "funFact": "It remakes the 1990 Amitabh Bachchan film of the same name, with Sanjay Dutt as the villain."
+  },
+  {
     "id": "barfi",
     "title": "Barfi!",
     "altTitles": ["Barfi"],
@@ -974,6 +1484,40 @@
     ],
     "song": "Ala Barfi",
     "funFact": "Ranbir Kapoor plays a deaf and mute man, and the film was India's Oscar entry."
+  },
+  {
+    "id": "bol-bachchan",
+    "title": "Bol Bachchan",
+    "altTitles": [],
+    "year": 2012,
+    "director": "Rohit Shetty",
+    "leadActors": ["Ajay Devgn", "Abhishek Bachchan"],
+    "genres": ["Comedy"],
+    "emojiPlot": [
+      ["🕌", "a young man hides his name"],
+      ["😤", "from a boss who hates lies"],
+      ["🎭", "he invents a twin brother"],
+      ["😂", "the lies pile up"]
+    ],
+    "song": "Bol Bachchan",
+    "funFact": "It borrows its idea from the 1979 comedy 'Golmaal'."
+  },
+  {
+    "id": "cocktail",
+    "title": "Cocktail",
+    "altTitles": ["Cocktail 2012"],
+    "year": 2012,
+    "director": "Homi Adajania",
+    "leadActors": ["Saif Ali Khan", "Deepika Padukone", "Diana Penty"],
+    "genres": ["Romance", "Comedy", "Drama"],
+    "emojiPlot": [
+      ["🇬🇧", "three young Indians in London"],
+      ["🎉", "a party girl"],
+      ["😇", "and a shy girl share a flat"],
+      ["💔", "a flirt falls for both"]
+    ],
+    "song": "Tumhi Ho Bandhu",
+    "funFact": "It was Diana Penty's first film."
   },
   {
     "id": "ek-tha-tiger",
@@ -1063,6 +1607,23 @@
     "funFact": "Many street scenes were filmed among real Durga Puja crowds in Kolkata."
   },
   {
+    "id": "omg-oh-my-god",
+    "title": "OMG – Oh My God!",
+    "altTitles": ["OMG", "Oh My God"],
+    "year": 2012,
+    "director": "Umesh Shukla",
+    "leadActors": ["Paresh Rawal", "Akshay Kumar", "Mithun Chakraborty"],
+    "genres": ["Comedy", "Satire"],
+    "emojiPlot": [
+      ["🗿", "a shop owner who doesn't believe in God"],
+      ["🌍", "an earthquake destroys his shop"],
+      ["⚖️", "so he takes God to court"],
+      ["😇", "a mysterious helper appears"]
+    ],
+    "song": "Go Go Govinda",
+    "funFact": "A shopkeeper sues God after an earthquake ruins him and the insurance won't pay."
+  },
+  {
     "id": "student-of-the-year",
     "title": "Student of the Year",
     "altTitles": ["SOTY"],
@@ -1096,6 +1657,23 @@
     ],
     "song": "Pani Da Rang",
     "funFact": "It was Ayushmann Khurrana's first film, and he also sang one of its most popular songs."
+  },
+  {
+    "id": "aashiqui-2",
+    "title": "Aashiqui 2",
+    "altTitles": ["Aashiqui"],
+    "year": 2013,
+    "director": "Mohit Suri",
+    "leadActors": ["Aditya Roy Kapur", "Shraddha Kapoor"],
+    "genres": ["Romance", "Musical"],
+    "emojiPlot": [
+      ["🎤", "a fading singer"],
+      ["🎶", "discovers a young singer in a bar"],
+      ["⭐", "he makes her a star"],
+      ["🍾", "while he sinks into drink"]
+    ],
+    "song": "Tum Hi Ho",
+    "funFact": "Its music was a huge hit, especially 'Tum Hi Ho'."
   },
   {
     "id": "bhaag-milkha-bhaag",
@@ -1132,6 +1710,23 @@
     "funFact": "Its 'Lungi Dance' song was a tribute to superstar Rajinikanth."
   },
   {
+    "id": "ram-leela",
+    "title": "Goliyon Ki Raasleela Ram-Leela",
+    "altTitles": ["Ram Leela", "Ram-Leela", "Goliyon Ki Rasleela Ram Leela"],
+    "year": 2013,
+    "director": "Sanjay Leela Bhansali",
+    "leadActors": ["Ranveer Singh", "Deepika Padukone"],
+    "genres": ["Romance", "Drama"],
+    "emojiPlot": [
+      ["🔫", "two feuding clans in Gujarat"],
+      ["❤️", "a boy and girl from each side"],
+      ["🎉", "meet at a festival"],
+      ["💔", "and their families go to war"]
+    ],
+    "song": "Nagada Sang Dhol",
+    "funFact": "It is a colourful retelling of 'Romeo and Juliet' set in Gujarat."
+  },
+  {
     "id": "kai-po-che",
     "title": "Kai Po Che!",
     "altTitles": ["Kai Po Che"],
@@ -1147,6 +1742,23 @@
     ],
     "song": "Manjha",
     "funFact": "It is based on Chetan Bhagat's novel 'The 3 Mistakes of My Life' and was Sushant Singh Rajput's first film."
+  },
+  {
+    "id": "special-26",
+    "title": "Special 26",
+    "altTitles": ["Special Chabbis"],
+    "year": 2013,
+    "director": "Neeraj Pandey",
+    "leadActors": ["Akshay Kumar", "Anupam Kher", "Manoj Bajpayee", "Jimmy Shergill"],
+    "genres": ["Crime", "Thriller"],
+    "emojiPlot": [
+      ["🕵️", "a gang of fake tax officers"],
+      ["💰", "raids the rich"],
+      ["👮", "a real cop is on their trail"],
+      ["💎", "for one last big raid"]
+    ],
+    "song": "Mujh Mein Tu",
+    "funFact": "It was inspired by a real fake-raid heist in Mumbai in 1987."
   },
   {
     "id": "yeh-jawaani-hai-deewani",
@@ -1219,6 +1831,23 @@
     "funFact": "Much of it was filmed on the road across several north Indian states."
   },
   {
+    "id": "humpty-sharma-ki-dulhania",
+    "title": "Humpty Sharma Ki Dulhania",
+    "altTitles": ["HSKD"],
+    "year": 2014,
+    "director": "Shashank Khaitan",
+    "leadActors": ["Varun Dhawan", "Alia Bhatt"],
+    "genres": ["Romance", "Comedy"],
+    "emojiPlot": [
+      ["🛍️", "a girl comes to Delhi to shop for her wedding"],
+      ["😜", "meets a fun-loving boy"],
+      ["❤️", "they fall in love"],
+      ["💪", "he must win over her strict father"]
+    ],
+    "song": "Saturday Saturday",
+    "funFact": "It started the 'Dulhania' film series."
+  },
+  {
     "id": "kick",
     "title": "Kick",
     "altTitles": [],
@@ -1289,6 +1918,23 @@
     "funFact": "Kangana Ranaut won the National Award for Best Actress for playing the jilted bride."
   },
   {
+    "id": "baby",
+    "title": "Baby",
+    "altTitles": ["Baby 2015"],
+    "year": 2015,
+    "director": "Neeraj Pandey",
+    "leadActors": ["Akshay Kumar", "Taapsee Pannu", "Rana Daggubati"],
+    "genres": ["Spy", "Thriller", "Action"],
+    "emojiPlot": [
+      ["🕵️", "a secret anti-terror unit"],
+      ["🗺️", "tracks a terrorist"],
+      ["🇸🇦", "to the Middle East"],
+      ["⏱️", "a race against time"]
+    ],
+    "song": "Main Tujhse Pyaar Nahin Karta",
+    "funFact": "It follows a secret Indian anti-terror unit on an overseas mission."
+  },
+  {
     "id": "bajirao-mastani",
     "title": "Bajirao Mastani",
     "altTitles": [],
@@ -1339,6 +1985,23 @@
     ],
     "song": "Gallan Goodiyaan",
     "funFact": "Most of the story happens on a cruise ship, and the family dog narrates it in Aamir Khan's voice."
+  },
+  {
+    "id": "drishyam",
+    "title": "Drishyam",
+    "altTitles": ["Drishyam 2015"],
+    "year": 2015,
+    "director": "Nishikant Kamat",
+    "leadActors": ["Ajay Devgn", "Tabu", "Shriya Saran"],
+    "genres": ["Thriller", "Crime"],
+    "emojiPlot": [
+      ["📺", "a cable TV operator who loves films"],
+      ["👨‍👩‍👧‍👧", "protects his family"],
+      ["👮", "from a powerful police chief"],
+      ["🎬", "using tricks learned from movies"]
+    ],
+    "song": "Carbon Copy",
+    "funFact": "It is a remake of the Malayalam hit 'Drishyam'."
   },
   {
     "id": "dum-laga-ke-haisha",
@@ -1427,6 +2090,23 @@
     "funFact": "It was the last film Karan Johar directed before Rocky Aur Rani Kii Prem Kahaani."
   },
   {
+    "id": "airlift",
+    "title": "Airlift",
+    "altTitles": [],
+    "year": 2016,
+    "director": "Raja Krishna Menon",
+    "leadActors": ["Akshay Kumar", "Nimrat Kaur"],
+    "genres": ["Thriller", "Drama"],
+    "emojiPlot": [
+      ["💼", "a rich businessman in Kuwait"],
+      ["💥", "war breaks out in 1990"],
+      ["👨‍👩‍👧‍👦", "he helps thousands of Indians"],
+      ["✈️", "get home"]
+    ],
+    "song": "Soch Na Sake",
+    "funFact": "It is inspired by the evacuation of Indians from Kuwait in 1990."
+  },
+  {
     "id": "dangal",
     "title": "Dangal",
     "altTitles": [],
@@ -1442,6 +2122,23 @@
     ],
     "song": "Dhaakad",
     "funFact": "Based on wrestler Mahavir Singh Phogat and his daughters, it also became a massive hit in China."
+  },
+  {
+    "id": "dear-zindagi",
+    "title": "Dear Zindagi",
+    "altTitles": [],
+    "year": 2016,
+    "director": "Gauri Shinde",
+    "leadActors": ["Alia Bhatt", "Shah Rukh Khan"],
+    "genres": ["Drama"],
+    "emojiPlot": [
+      ["🎥", "a young cinematographer"],
+      ["😣", "can't sleep and keeps pushing people away"],
+      ["🏖️", "goes home to Goa"],
+      ["🧠", "an unusual therapist helps her"]
+    ],
+    "song": "Love You Zindagi",
+    "funFact": "Shah Rukh Khan plays a relaxed therapist who helps Alia Bhatt's character."
   },
   {
     "id": "kapoor-and-sons",
@@ -1529,6 +2226,23 @@
     "funFact": "Salman Khan plays an ageing wrestler who makes a comeback in mixed martial arts."
   },
   {
+    "id": "udta-punjab",
+    "title": "Udta Punjab",
+    "altTitles": [],
+    "year": 2016,
+    "director": "Abhishek Chaubey",
+    "leadActors": ["Shahid Kapoor", "Alia Bhatt", "Kareena Kapoor", "Diljit Dosanjh"],
+    "genres": ["Crime", "Drama"],
+    "emojiPlot": [
+      ["🎤", "a rock star"],
+      ["👩‍🌾", "a migrant farm worker"],
+      ["👮", "a cop and a doctor"],
+      ["💊", "fight Punjab's drug problem"]
+    ],
+    "song": "Ik Kudi",
+    "funFact": "Shahid Kapoor plays a drug-addicted pop star."
+  },
+  {
     "id": "badrinath-ki-dulhania",
     "title": "Badrinath Ki Dulhania",
     "altTitles": [],
@@ -1578,6 +2292,40 @@
     ],
     "song": "Suit Suit",
     "funFact": "This comedy pokes fun at how desperately city parents chase admission to English-medium schools."
+  },
+  {
+    "id": "jolly-llb-2",
+    "title": "Jolly LLB 2",
+    "altTitles": ["Jolly LLB"],
+    "year": 2017,
+    "director": "Subhash Kapoor",
+    "leadActors": ["Akshay Kumar", "Huma Qureshi", "Annu Kapoor"],
+    "genres": ["Comedy", "Drama"],
+    "emojiPlot": [
+      ["⚖️", "a small-time Lucknow lawyer"],
+      ["😔", "makes a terrible mistake"],
+      ["👮", "fights a fake police encounter case"],
+      ["🏛️", "against a famous lawyer"]
+    ],
+    "song": "Go Pagal",
+    "funFact": "It is the sequel to 'Jolly LLB' (2013), with Akshay Kumar as a new Jolly."
+  },
+  {
+    "id": "secret-superstar",
+    "title": "Secret Superstar",
+    "altTitles": [],
+    "year": 2017,
+    "director": "Advait Chandan",
+    "leadActors": ["Zaira Wasim", "Aamir Khan", "Meher Vij"],
+    "genres": ["Drama", "Musical"],
+    "emojiPlot": [
+      ["🎸", "a schoolgirl who loves singing"],
+      ["😠", "has a strict father"],
+      ["🧕", "she sings online in a burqa"],
+      ["🌟", "a famous music director spots her"]
+    ],
+    "song": "Main Kaun Hoon",
+    "funFact": "It became one of the biggest Indian films ever in China."
   },
   {
     "id": "toilet-ek-prem-katha",
@@ -1630,6 +2378,40 @@
     ],
     "song": "Morni Banke",
     "funFact": "Surekha Sikri won a National Award for playing the sharp-tongued grandmother."
+  },
+  {
+    "id": "hichki",
+    "title": "Hichki",
+    "altTitles": [],
+    "year": 2018,
+    "director": "Siddharth P. Malhotra",
+    "leadActors": ["Rani Mukerji"],
+    "genres": ["Drama"],
+    "emojiPlot": [
+      ["👩‍🏫", "a teacher with Tourette syndrome"],
+      ["🏫", "gets a job at a top school"],
+      ["😈", "teaching the most unruly class"],
+      ["🏆", "she wins them over"]
+    ],
+    "song": "Oye Hichki",
+    "funFact": "Rani Mukerji plays a teacher with Tourette syndrome."
+  },
+  {
+    "id": "pad-man",
+    "title": "Pad Man",
+    "altTitles": ["Padman"],
+    "year": 2018,
+    "director": "R. Balki",
+    "leadActors": ["Akshay Kumar", "Sonam Kapoor", "Radhika Apte"],
+    "genres": ["Biography", "Comedy", "Drama"],
+    "emojiPlot": [
+      ["👨", "a village husband"],
+      ["🩸", "worries about his wife's health"],
+      ["🛠️", "invents a cheap sanitary pad machine"],
+      ["🌍", "and helps women everywhere"]
+    ],
+    "song": "Aaj Se Teri",
+    "funFact": "It is inspired by inventor Arunachalam Muruganantham."
   },
   {
     "id": "padmaavat",
@@ -1821,6 +2603,57 @@
     "funFact": "It is a Hindi remake of the Telugu hit 'Arjun Reddy', made by the same director."
   },
   {
+    "id": "kesari",
+    "title": "Kesari",
+    "altTitles": ["Kesari 2019"],
+    "year": 2019,
+    "director": "Anurag Singh",
+    "leadActors": ["Akshay Kumar", "Parineeti Chopra"],
+    "genres": ["War", "Historical"],
+    "emojiPlot": [
+      ["🪖", "21 Sikh soldiers"],
+      ["🏰", "guard a small fort"],
+      ["⚔️", "against thousands of attackers"],
+      ["🚩", "and refuse to give up"]
+    ],
+    "song": "Teri Mitti",
+    "funFact": "It tells the story of the Battle of Saragarhi in 1897."
+  },
+  {
+    "id": "luka-chuppi",
+    "title": "Luka Chuppi",
+    "altTitles": ["Luka Chhupi"],
+    "year": 2019,
+    "director": "Laxman Utekar",
+    "leadActors": ["Kartik Aaryan", "Kriti Sanon"],
+    "genres": ["Comedy", "Romance"],
+    "emojiPlot": [
+      ["📺", "a local TV reporter"],
+      ["❤️", "falls for a new intern"],
+      ["🏠", "they try living together first"],
+      ["🤥", "their families think they're married"]
+    ],
+    "song": "Poster Lagwa Do",
+    "funFact": "It pokes fun at small-town attitudes to couples living together."
+  },
+  {
+    "id": "mission-mangal",
+    "title": "Mission Mangal",
+    "altTitles": [],
+    "year": 2019,
+    "director": "Jagan Shakti",
+    "leadActors": ["Akshay Kumar", "Vidya Balan", "Taapsee Pannu", "Sonakshi Sinha"],
+    "genres": ["Drama"],
+    "emojiPlot": [
+      ["🚀", "a team of scientists"],
+      ["🍳", "a cooking trick gives them an idea"],
+      ["💰", "on a tiny budget"],
+      ["🔴", "they send a craft to Mars"]
+    ],
+    "song": "Shabaashiyan",
+    "funFact": "It is inspired by India's Mars Orbiter Mission."
+  },
+  {
     "id": "super-30",
     "title": "Super 30",
     "altTitles": [],
@@ -1871,6 +2704,23 @@
     ],
     "song": "Jai Jai Shivshankar",
     "funFact": "It is part of the YRF Spy Universe and pits Hrithik Roshan against Tiger Shroff."
+  },
+  {
+    "id": "ludo",
+    "title": "Ludo",
+    "altTitles": [],
+    "year": 2020,
+    "director": "Anurag Basu",
+    "leadActors": ["Abhishek Bachchan", "Rajkummar Rao", "Aditya Roy Kapur", "Sanya Malhotra", "Pankaj Tripathi"],
+    "genres": ["Comedy", "Crime"],
+    "emojiPlot": [
+      ["🎲", "four stories like four ludo colours"],
+      ["🔫", "a gangster"],
+      ["💰", "a bag of money"],
+      ["🔀", "everyone's lives cross"]
+    ],
+    "song": "Aabaad Barbaad",
+    "funFact": "Its four stories are linked like the colours of a ludo board."
   },
   {
     "id": "tanhaji",
@@ -1925,6 +2775,23 @@
     "funFact": "It recreates India's 1983 Cricket World Cup win, with Ranveer Singh as captain Kapil Dev."
   },
   {
+    "id": "atrangi-re",
+    "title": "Atrangi Re",
+    "altTitles": [],
+    "year": 2021,
+    "director": "Aanand L. Rai",
+    "leadActors": ["Akshay Kumar", "Sara Ali Khan", "Dhanush"],
+    "genres": ["Romance", "Drama"],
+    "emojiPlot": [
+      ["💍", "a girl is forced to marry a stranger"],
+      ["🎩", "she loves a magician"],
+      ["❤️", "the husband falls for her"],
+      ["🧠", "the truth is surprising"]
+    ],
+    "song": "Chaka Chak",
+    "funFact": "A.R. Rahman composed the music."
+  },
+  {
     "id": "mimi",
     "title": "Mimi",
     "altTitles": [],
@@ -1974,6 +2841,23 @@
     ],
     "song": "Tip Tip Barsa Paani",
     "funFact": "Its release was delayed by more than a year because of the pandemic."
+  },
+  {
+    "id": "bhediya",
+    "title": "Bhediya",
+    "altTitles": ["Bhediyaa"],
+    "year": 2022,
+    "director": "Amar Kaushik",
+    "leadActors": ["Varun Dhawan", "Kriti Sanon", "Abhishek Banerjee"],
+    "genres": ["Horror", "Comedy"],
+    "emojiPlot": [
+      ["🛣️", "a road builder in Arunachal Pradesh"],
+      ["🐺", "is bitten by a wolf"],
+      ["🌕", "he turns into a werewolf at night"],
+      ["🌲", "the forest fights back"]
+    ],
+    "song": "Apna Bana Le",
+    "funFact": "It is part of the same horror-comedy universe as Stree."
   },
   {
     "id": "bhool-bhulaiyaa-2",
@@ -2026,6 +2910,23 @@
     ],
     "song": "Dholida",
     "funFact": "Alia Bhatt won the National Award for Best Actress for the title role."
+  },
+  {
+    "id": "jugjugg-jeeyo",
+    "title": "Jugjugg Jeeyo",
+    "altTitles": ["Jug Jug Jeeyo"],
+    "year": 2022,
+    "director": "Raj Mehta",
+    "leadActors": ["Varun Dhawan", "Kiara Advani", "Anil Kapoor", "Neetu Kapoor"],
+    "genres": ["Comedy", "Family"],
+    "emojiPlot": [
+      ["💔", "a couple plans to divorce"],
+      ["💒", "at a family wedding"],
+      ["👴", "his father wants a divorce too"],
+      ["😂", "a chaotic family drama"]
+    ],
+    "song": "Nach Punjaban",
+    "funFact": "It was Neetu Kapoor's first film in about nine years."
   },
   {
     "id": "12th-fail",
@@ -2149,6 +3050,23 @@
     "funFact": "It was Karan Johar's return to directing a feature film after a gap of seven years."
   },
   {
+    "id": "satyaprem-ki-katha",
+    "title": "SatyaPrem Ki Katha",
+    "altTitles": ["Satyaprem Ki Katha"],
+    "year": 2023,
+    "director": "Sameer Vidwans",
+    "leadActors": ["Kartik Aaryan", "Kiara Advani"],
+    "genres": ["Romance", "Drama"],
+    "emojiPlot": [
+      ["🧑", "a kind, jobless young man"],
+      ["💍", "marries a rich girl"],
+      ["😔", "she hides a painful secret"],
+      ["❤️", "he stands by her"]
+    ],
+    "song": "Naseeb Se",
+    "funFact": "Kartik Aaryan and Kiara Advani reunite after Bhool Bhulaiyaa 2."
+  },
+  {
     "id": "tiger-3",
     "title": "Tiger 3",
     "altTitles": [],
@@ -2164,6 +3082,40 @@
     ],
     "song": "Leke Prabhu Ka Naam",
     "funFact": "It is the third Tiger film and part of the YRF Spy Universe."
+  },
+  {
+    "id": "zara-hatke-zara-bachke",
+    "title": "Zara Hatke Zara Bachke",
+    "altTitles": ["ZHZB"],
+    "year": 2023,
+    "director": "Laxman Utekar",
+    "leadActors": ["Vicky Kaushal", "Sara Ali Khan"],
+    "genres": ["Comedy", "Romance"],
+    "emojiPlot": [
+      ["💑", "a married couple in Indore"],
+      ["🏠", "want their own home"],
+      ["🎭", "they fake a divorce"],
+      ["💸", "to get a cheap government flat"]
+    ],
+    "song": "Tere Vaaste",
+    "funFact": "The couple fake a divorce to qualify for a government housing scheme."
+  },
+  {
+    "id": "bad-newz",
+    "title": "Bad Newz",
+    "altTitles": ["Bad News"],
+    "year": 2024,
+    "director": "Anand Tiwari",
+    "leadActors": ["Vicky Kaushal", "Triptii Dimri", "Ammy Virk"],
+    "genres": ["Comedy"],
+    "emojiPlot": [
+      ["👩‍🍳", "a top chef"],
+      ["🤰", "is expecting twins"],
+      ["👨👨", "with two different fathers"],
+      ["😂", "both men fight to be the best dad"]
+    ],
+    "song": "Tauba Tauba",
+    "funFact": "It is built around a rare real-life case where twins have different fathers."
   },
   {
     "id": "bhool-bhulaiyaa-3",
@@ -2267,6 +3219,23 @@
     ],
     "song": "Aaj Ki Raat",
     "funFact": "Part of a shared horror-comedy universe, it became one of the highest-grossing Hindi films ever."
+  },
+  {
+    "id": "teri-baaton-mein-aisa-uljha-jiya",
+    "title": "Teri Baaton Mein Aisa Uljha Jiya",
+    "altTitles": ["TBMAUJ"],
+    "year": 2024,
+    "director": "Amit Joshi & Aradhana Sah",
+    "leadActors": ["Shahid Kapoor", "Kriti Sanon"],
+    "genres": ["Romance", "Comedy", "Sci-Fi"],
+    "emojiPlot": [
+      ["🤖", "a robotics engineer"],
+      ["🇺🇸", "meets a perfect woman in America"],
+      ["❤️", "falls in love"],
+      ["🔋", "she turns out to be a robot"]
+    ],
+    "song": "Akhiyaan Gulaab",
+    "funFact": "Kriti Sanon plays a humanoid robot who falls for her engineer."
   },
   {
     "id": "chhaava",
