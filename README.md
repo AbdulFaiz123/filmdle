@@ -6,6 +6,9 @@ one after another from emoji and clues.
 - **Game types:** 🎬 Quick game (5 movies), 🏆 Full game (10), ❤️ Survival (until you
   miss 3) and 👥 Party (2–4 friends take turns on one screen, with a scoreboard).
 - **Era filter:** all movies, or only the 2000s, 2010s or 2020s.
+- **⏱ Time per clue** (optional): each clue stays for the time you pick (Off, 0:30, 1:00,
+  2:00, 3:00, or any time in 10-second steps up to 10:00), then the next clue appears by
+  itself. When the last clue's time runs out, the movie is a miss. There's a ⏸ Pause button.
 - 6 guesses per movie. Each wrong guess unlocks a new clue and shows comparison tiles.
 - **Points:** 100 for the first guess, then 80, 60, 40, 25, 10, plus a 🔥 bonus for
   solving movies in a row. Best score per game type is saved.

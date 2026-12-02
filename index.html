@@ -372,6 +372,15 @@
     .points-earned.zero { color: var(--muted); }
     .lives { letter-spacing: 2px; }
 
+    /* Clue timer: text + pause button, then a bar that shrinks as time runs out */
+    .clue-timer { margin: -2px 0 12px; }
+    .timer-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 800; color: var(--purple); }
+    .timer-track { height: 10px; border-radius: 999px; background: var(--border); overflow: hidden; margin-top: 6px; }
+    .timer-fill { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--saffron), var(--pink)); transition: width .25s linear; }
+    .timer-fill.urgent { background: #e11d48; animation: blink .6s steps(2) infinite; }
+    .stepper { margin-top: -4px; }
+    .stepper strong { min-width: 3.5em; text-align: center; font-size: 1.2rem; color: var(--pink); }
+
     /* Game over */
     .final-score { font-size: 3rem; font-weight: 800; color: var(--purple); line-height: 1; margin: 6px 0; }
     .new-best { color: var(--pink); font-weight: 800; }
@@ -456,6 +465,14 @@
       </div>
 
       <div class="option-row era-row"><span data-i18n="moviesFrom"></span><div id="eraRow" class="chip-row"></div></div>
+
+      <!-- Clue timer: quick choices, plus -10s / +10s for an exact time like 2:50 -->
+      <div class="option-row"><span data-i18n="clueTimer"></span><div id="timerRow" class="chip-row"></div></div>
+      <div class="option-row stepper">
+        <button id="timerMinus" class="chip" aria-label="10 seconds less">−10s</button>
+        <strong id="timerValue"></strong>
+        <button id="timerPlus" class="chip" aria-label="10 seconds more">+10s</button>
+      </div>
       <p id="libraryNote" class="muted"></p>
     </section>
 
@@ -473,6 +490,14 @@
     <!-- The six clues. They are filled in by JavaScript. -->
     <section class="card" aria-live="polite">
       <h2 data-i18n="clues"></h2>
+      <!-- Clue timer (only when "Time per clue" is switched on) -->
+      <div id="clueTimer" class="clue-timer" hidden>
+        <div class="timer-row">
+          <span id="timerText" aria-live="off"></span>
+          <button id="pauseBtn" class="btn ghost small-btn"></button>
+        </div>
+        <div class="timer-track"><div id="timerFill" class="timer-fill"></div></div>
+      </div>
       <ol id="clueList" class="clue-list"></ol>
     </section>
     </div>
@@ -569,6 +594,9 @@ const TEXT = {
     bestScore: "Best: {n}",
     players: "Players:", moviesEach: "Movies each:", startParty: "▶ Start party",
     moviesFrom: "Movies from:",
+    clueTimer: "⏱ Time per clue:", timerOff: "Off",
+    nextClueIn: "Next clue in {t}", timeLeft: "Last clue! Time left {t}", timesUp: "⏰ Time's up!",
+    pause: "⏸ Pause", resume: "▶ Resume",
     eraNames: { all: "All", "2000s": "2000s", "2010s": "2010s", "2020s": "2020s" },
     library: "{n} movies to guess",
     quit: "🏠 Menu",
@@ -634,6 +662,7 @@ const TEXT = {
         <li><b>Points:</b> 100 on the first guess, then 80, 60, 40, 25, 10. Solve movies in a row for a 🔥 bonus.</li>
         <li><b>Survival:</b> keep going until you miss 3 movies. <b>Party:</b> friends take turns on one screen.</li>
         <li>You won't see the same movie again until you've played them all.</li>
+        <li><b>⏱ Time per clue</b> (start screen): each clue stays for that long, then the next one appears by itself. When the last clue's time runs out, the movie is a miss. Waiting for clues costs points, just like wrong guesses.</li>
         <li>Type a title and pick it from the list. Press <b>Enter</b> to guess (arrow keys move through the list).</li>
         <li>Each wrong guess shows how close you were:</li>
       </ul>
@@ -654,6 +683,9 @@ const TEXT = {
     bestScore: "सबसे अच्छा: {n}",
     players: "खिलाड़ी:", moviesEach: "हर किसी की फ़िल्में:", startParty: "▶ पार्टी शुरू करें",
     moviesFrom: "फ़िल्में:",
+    clueTimer: "⏱ हर सुराग का समय:", timerOff: "बंद",
+    nextClueIn: "अगला सुराग {t} में", timeLeft: "आख़िरी सुराग! बचा समय {t}", timesUp: "⏰ समय ख़त्म!",
+    pause: "⏸ रोकें", resume: "▶ जारी रखें",
     eraNames: { all: "सभी", "2000s": "2000 का दशक", "2010s": "2010 का दशक", "2020s": "2020 का दशक" },
     library: "पहचानने के लिए {n} फ़िल्में",
     quit: "🏠 मेन्यू",
@@ -719,6 +751,7 @@ const TEXT = {
         <li><b>अंक:</b> पहले अंदाज़े पर 100, फिर 80, 60, 40, 25, 10। लगातार फ़िल्में पहचानने पर 🔥 बोनस।</li>
         <li><b>सर्वाइवल:</b> 3 फ़िल्में चूकने तक खेलते रहें। <b>पार्टी:</b> दोस्त एक ही स्क्रीन पर बारी-बारी से खेलें।</li>
         <li>सारी फ़िल्में खेलने से पहले कोई फ़िल्म दोबारा नहीं आएगी।</li>
+        <li><b>⏱ हर सुराग का समय</b> (शुरुआती स्क्रीन): हर सुराग उतनी देर रहता है, फिर अगला अपने आप खुलता है। आख़िरी सुराग का समय ख़त्म होने पर फ़िल्म चूक मानी जाती है। सुराग का इंतज़ार करने से भी अंक कम होते हैं।</li>
         <li>फ़िल्म का नाम लिखें और सूची से चुनें। अंदाज़ा लगाने के लिए <b>Enter</b> दबाएँ (तीर वाली कुंजियों से सूची में चलें)।</li>
         <li>हर ग़लत अंदाज़ा बताता है कि आप कितने क़रीब थे:</li>
       </ul>
@@ -841,6 +874,8 @@ let cluesShownBefore = 0; // used to animate a clue the moment it unlocks
 let chosenEra = ERAS[store.get("filmdle-era", "all")] ? store.get("filmdle-era", "all") : "all";
 let partyPlayers = store.get("filmdle-party-players", 2);
 let partyRounds = store.get("filmdle-party-rounds", 3);
+// Seconds each clue stays before the next one is revealed automatically (0 = no timer)
+let clueSeconds = store.get("filmdle-clue-seconds", 0);
 
 // Matches shown in the autocomplete list, and which one is highlighted
 let matches = [];
@@ -853,6 +888,7 @@ function startSession(mode) {
   session = {
     mode,
     era: chosenEra,
+    clueSeconds,    // the clue timer chosen on the start screen (0 = off)
     // Party: every player plays `partyRounds` movies. Other modes: one player.
     totalMovies: mode === "party" ? playerCount * partyRounds : MODES[mode].movies,
     lives: MODES[mode].lives || null,
@@ -870,10 +906,16 @@ function startSession(mode) {
 
 // Load the next movie of the current game
 function nextMovie() {
-  game = { answer: drawMovie(session.era), guesses: [], status: "playing", points: 0, bonus: 0 };
+  game = {
+    answer: drawMovie(session.era), guesses: [], status: "playing", points: 0, bonus: 0,
+    revealed: 1,  // how many clues are showing (a wrong guess or the timer adds one)
+    deadline: 0,  // when the clue timer runs out (milliseconds, like Date.now())
+    pausedLeft: 0 // time left while paused (0 = not paused)
+  };
   cluesShownBefore = 1;
   picked = null;
   screen = "play";
+  restartClueTimer();
   renderAll();
   window.scrollTo(0, 0);
   playSound("start");
@@ -900,10 +942,17 @@ function showHome() {
   if (IS_TV) document.querySelector(".mode-card")?.focus();
 }
 
-// One clue at the start, one more per wrong guess, all of them once the movie is over
+// One clue at the start, one more per wrong guess (or when the clue timer runs out),
+// all of them once the movie is over
 function cluesShown() {
   if (game.status !== "playing") return 6;
-  return Math.min(6, 1 + game.guesses.length);
+  return game.revealed;
+}
+
+// Show one more clue (after a wrong guess or when the timer runs out) and restart the clock
+function revealNextClue() {
+  game.revealed = Math.min(6, game.revealed + 1);
+  restartClueTimer();
 }
 
 /* =====================================================================
@@ -928,6 +977,7 @@ function submitGuess() {
   if (movie === game.answer) finishMovie(true);
   else if (game.guesses.length >= MAX_GUESSES) finishMovie(false);
   else {
+    revealNextClue();
     renderAll();
     playSound("wrong");
     if (fromList) focusActiveLetter(); // back to the letters, ready for the next pick
@@ -939,6 +989,84 @@ function giveUp() {
   if (game && game.status === "playing") finishMovie(false);
 }
 
+/* ---------------------------------------------------------------------
+   Clue timer: each clue stays for `session.clueSeconds`, then the next
+   one is revealed by itself. When the 6th clue's time runs out, it's
+   "time's up" and the movie counts as a miss. Checked 4 times a second.
+   --------------------------------------------------------------------- */
+let lastTickSecond = null; // so the countdown tick plays once per second
+let autoPaused = false;    // paused because the page was hidden (e.g. the TV app was closed)
+
+function timerOn() {
+  return Boolean(session && session.clueSeconds > 0 && screen === "play" && game && game.status === "playing");
+}
+
+function restartClueTimer() {
+  if (!session || !session.clueSeconds) return;
+  game.deadline = Date.now() + session.clueSeconds * 1000;
+  game.pausedLeft = 0;
+  lastTickSecond = null;
+}
+
+// Milliseconds left on the current clue
+function msLeft() {
+  return game.pausedLeft || Math.max(0, game.deadline - Date.now());
+}
+
+function togglePause() {
+  if (!timerOn()) return;
+  if (game.pausedLeft) {
+    game.deadline = Date.now() + game.pausedLeft; // carry on where we stopped
+    game.pausedLeft = 0;
+  } else {
+    game.pausedLeft = Math.max(1, game.deadline - Date.now());
+  }
+  updateClueTimer();
+}
+
+function clueTimerTick() {
+  if (!timerOn()) return;
+  if (!game.pausedLeft && Date.now() >= game.deadline) {
+    if (game.revealed < 6) {
+      revealNextClue();
+      renderAll();
+      playSound("reveal");
+    } else {
+      toast(t("timesUp"));
+      finishMovie(false);
+      return;
+    }
+  }
+  // "Tick" once a second during the last 5 seconds
+  const seconds = Math.ceil(msLeft() / 1000);
+  if (!game.pausedLeft && seconds <= 5 && seconds !== lastTickSecond) {
+    lastTickSecond = seconds;
+    playSound("tick");
+  }
+  updateClueTimer();
+}
+
+// 170000 ms -> "2:50"
+function formatTime(ms) {
+  const s = Math.ceil(ms / 1000);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+// The countdown text and the shrinking bar above the clues
+function updateClueTimer() {
+  const on = timerOn();
+  document.getElementById("clueTimer").hidden = !on;
+  if (!on) return;
+  const left = msLeft();
+  const lastClue = game.revealed >= 6;
+  document.getElementById("timerText").textContent =
+    (game.pausedLeft ? "⏸ " : "⏱ ") + t(lastClue ? "timeLeft" : "nextClueIn", { t: formatTime(left) });
+  const fill = document.getElementById("timerFill");
+  fill.style.width = (left / (session.clueSeconds * 1000)) * 100 + "%";
+  fill.classList.toggle("urgent", left <= 10000);
+  document.getElementById("pauseBtn").textContent = game.pausedLeft ? t("resume") : t("pause");
+}
+
 // The movie is over: work out the points, update the player, show the answer
 function finishMovie(solved) {
   const player = session.players[session.turn];
@@ -946,7 +1074,8 @@ function finishMovie(solved) {
   if (solved) {
     player.streak += 1;
     player.bestRun = Math.max(player.bestRun, player.streak);
-    game.points = POINTS[game.guesses.length - 1];
+    // Fewer clues showing = more points (wrong guesses and the timer both reveal clues)
+    game.points = POINTS[game.revealed - 1];
     game.bonus = STREAK_BONUS(player.streak);
     player.score += game.points + game.bonus;
     player.solved += 1;
@@ -1025,6 +1154,7 @@ function renderAll() {
   if (screen === "home") renderHome();
   if (playing) {
     renderScoreBar();
+    updateClueTimer();
     renderClues();
     renderGuessArea();
     renderBrowse();
@@ -1084,6 +1214,9 @@ function renderHome() {
   chips("playerCountRow", [2, 3, 4], partyPlayers, String, v => store.set("filmdle-party-players", (partyPlayers = v)));
   chips("roundsRow", [3, 5], partyRounds, String, v => store.set("filmdle-party-rounds", (partyRounds = v)));
   chips("eraRow", Object.keys(ERAS), chosenEra, era => t("eraNames")[era], v => store.set("filmdle-era", (chosenEra = v)));
+  chips("timerRow", [0, 30, 60, 120, 180], clueSeconds, s => (s ? formatTime(s * 1000) : t("timerOff")),
+    v => store.set("filmdle-clue-seconds", (clueSeconds = v)));
+  document.getElementById("timerValue").textContent = clueSeconds ? formatTime(clueSeconds * 1000) : t("timerOff");
   document.getElementById("libraryNote").textContent = t("library", { n: moviesInEra(chosenEra).length });
 }
 
@@ -1653,6 +1786,12 @@ const SOUNDS = {
       .forEach((f, i) => note(f, 0.9 + i * 0.11, 0.18, { type: "square", volume: 0.08 }));
     [523, 659, 784, 1047].forEach(f => note(f, 1.6, 0.9, { type: "triangle", volume: 0.1 }));
   },
+  // Clock "tick" during the last 5 seconds of a clue
+  tick() { note(1200, 0, 0.05, { type: "square", volume: 0.05 }); },
+  // Magic sparkle when the timer reveals the next clue
+  reveal() {
+    [988, 1319, 1568, 1976].forEach((f, i) => note(f, i * 0.07, 0.22, { type: "sine", volume: 0.08 }));
+  },
   // Quick rising "ta-da-DUM" when a new movie starts
   start() {
     drum(0, false); drum(0.12, false);
@@ -1774,6 +1913,23 @@ function setUpEvents() {
   });
 
   document.getElementById("homeBtn").addEventListener("click", showHome);
+
+  // Clue timer: fine-tune in 10-second steps (0 = off, at most 10 minutes)
+  const stepTimer = delta => {
+    clueSeconds = Math.min(600, Math.max(0, clueSeconds + delta));
+    store.set("filmdle-clue-seconds", clueSeconds);
+    renderHome();
+  };
+  document.getElementById("timerMinus").addEventListener("click", () => stepTimer(-10));
+  document.getElementById("timerPlus").addEventListener("click", () => stepTimer(10));
+  document.getElementById("pauseBtn").addEventListener("click", togglePause);
+  setInterval(clueTimerTick, 250);
+  // Pause the clock while the page is hidden (phone locked, TV app closed), carry on when it's back
+  document.addEventListener("visibilitychange", () => {
+    if (!timerOn()) return;
+    if (document.hidden && !game.pausedLeft) { togglePause(); autoPaused = true; }
+    else if (!document.hidden && autoPaused) { togglePause(); autoPaused = false; }
+  });
   document.getElementById("giveUpBtn").addEventListener("click", giveUp);
   document.getElementById("startPartyBtn").addEventListener("click", () => startSession("party"));
 
