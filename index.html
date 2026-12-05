@@ -140,6 +140,12 @@
       box-shadow: var(--shadow);
     }
     .card h2 { margin: 0 0 10px; font-size: 1.15rem; color: var(--pink); }
+    .clues-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .cinema-badge {
+      padding: 3px 12px; border-radius: 999px; font-weight: 800; font-size: .85rem;
+      background: var(--purple); color: #fff; margin-bottom: 10px;
+    }
+    .cinema-badge.bollywood { background: var(--saffron); }
 
     .btn {
       border: none; border-radius: 14px;
@@ -490,7 +496,11 @@
     <div class="col-left" id="cluesCol" hidden>
     <!-- The six clues. They are filled in by JavaScript. -->
     <section class="card" aria-live="polite">
-      <h2 data-i18n="clues"></h2>
+      <div class="clues-head">
+        <h2 data-i18n="clues"></h2>
+        <!-- Only in "Both" games: says whether this movie is English (Hollywood) or Hindi (Bollywood) -->
+        <span id="cinemaBadge" class="cinema-badge" hidden></span>
+      </div>
       <!-- Clue timer (only when "Time per clue" is switched on) -->
       <div id="clueTimer" class="clue-timer" hidden>
         <div class="timer-row">
@@ -646,6 +656,7 @@ const TEXT = {
     answerWas: "The movie was",
     cast: "Cast", song: "Song", character: "Character", funFact: "Fun fact",
     characterClue: "Famous character",
+    englishMovie: "🌎 English movie (Hollywood)", hindiMovie: "🇮🇳 Hindi movie (Bollywood)",
     share: "📋 Copy score",
     whatsapp: "💬 WhatsApp",
     copied: "Copied! Paste it in WhatsApp 🎬",
@@ -738,6 +749,7 @@ const TEXT = {
     answerWas: "फ़िल्म थी",
     cast: "कलाकार", song: "गाना", character: "किरदार", funFact: "मज़ेदार तथ्य",
     characterClue: "मशहूर किरदार",
+    englishMovie: "🌎 अंग्रेज़ी फ़िल्म (हॉलीवुड)", hindiMovie: "🇮🇳 हिंदी फ़िल्म (बॉलीवुड)",
     share: "📋 स्कोर कॉपी करें",
     whatsapp: "💬 WhatsApp",
     copied: "कॉपी हो गया! WhatsApp में पेस्ट करें 🎬",
@@ -1282,6 +1294,12 @@ function clueValues(m) {
 }
 
 function renderClues() {
+  // "Both" games: tell players which language the movie is in, from the first clue on
+  const badge = document.getElementById("cinemaBadge");
+  badge.hidden = session.cinema !== "both";
+  badge.className = "cinema-badge " + game.answer.industry;
+  badge.textContent = t(game.answer.industry === "hollywood" ? "englishMovie" : "hindiMovie");
+
   const list = document.getElementById("clueList");
   list.innerHTML = "";
   const shown = cluesShown();
