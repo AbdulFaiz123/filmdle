@@ -1,0 +1,1832 @@
+[
+  {
+    "id": "home-alone",
+    "title": "Home Alone",
+    "altTitles": [],
+    "year": 1990,
+    "director": "Chris Columbus",
+    "leadActors": ["Macaulay Culkin", "Joe Pesci", "Daniel Stern"],
+    "genres": ["Comedy", "Family"],
+    "emojiPlot": [
+      ["✈️", "a big family flies off for Christmas"],
+      ["👦", "and forgets their youngest son"],
+      ["🏠", "he has the house to himself"],
+      ["🦹", "two burglars try to break in"],
+      ["🪤", "so he fills the house with traps"]
+    ],
+    "character": "Kevin McCallister",
+    "funFact": "For years it was the highest-grossing live-action comedy ever made."
+  },
+  {
+    "id": "terminator-2",
+    "title": "Terminator 2: Judgment Day",
+    "altTitles": ["Terminator 2", "T2"],
+    "year": 1991,
+    "director": "James Cameron",
+    "leadActors": ["Arnold Schwarzenegger", "Linda Hamilton", "Edward Furlong"],
+    "genres": ["Action", "Sci-Fi"],
+    "emojiPlot": [
+      ["🤖", "a robot from the future"],
+      ["👦", "is sent back to protect a boy"],
+      ["💧", "a liquid-metal killer hunts them"],
+      ["🏍️", "chases on bikes and trucks"],
+      ["🔥", "to stop a war against the machines"]
+    ],
+    "character": "Sarah Connor",
+    "funFact": "Its shape-shifting liquid-metal villain was a landmark for computer-generated effects."
+  },
+  {
+    "id": "the-silence-of-the-lambs",
+    "title": "The Silence of the Lambs",
+    "altTitles": ["Silence of the Lambs"],
+    "year": 1991,
+    "director": "Jonathan Demme",
+    "leadActors": ["Jodie Foster", "Anthony Hopkins"],
+    "genres": ["Thriller", "Crime"],
+    "emojiPlot": [
+      ["👩‍🎓", "a young FBI trainee"],
+      ["🔒", "visits a brilliant, dangerous prisoner"],
+      ["🧠", "he helps her think like a killer"],
+      ["🦋", "clues lead to a serial killer"]
+    ],
+    "character": "Hannibal Lecter",
+    "funFact": "It won all five top Oscars: Best Picture, Director, Actor, Actress and Screenplay."
+  },
+  {
+    "id": "aladdin-1992",
+    "title": "Aladdin",
+    "altTitles": ["Aladdin 1992"],
+    "year": 1992,
+    "director": "Ron Clements & John Musker",
+    "leadActors": ["Robin Williams", "Scott Weinger"],
+    "genres": ["Animation", "Musical", "Family"],
+    "emojiPlot": [
+      ["🧒", "a street boy in a desert city"],
+      ["🪔", "finds a magic lamp"],
+      ["🧞", "a funny genie grants him wishes"],
+      ["🧕", "he falls for a princess"],
+      ["🐍", "an evil adviser wants the lamp"]
+    ],
+    "song": "A Whole New World",
+    "funFact": "Robin Williams improvised many of the Genie's lines in the recording booth."
+  },
+  {
+    "id": "jurassic-park",
+    "title": "Jurassic Park",
+    "altTitles": [],
+    "year": 1993,
+    "director": "Steven Spielberg",
+    "leadActors": ["Sam Neill", "Laura Dern", "Jeff Goldblum"],
+    "genres": ["Sci-Fi", "Adventure"],
+    "emojiPlot": [
+      ["🧬", "scientists clone extinct animals"],
+      ["🏝️", "for a theme park on an island"],
+      ["🦖", "the power fails"],
+      ["🏃", "and the dinosaurs break loose"]
+    ],
+    "character": "Dr. Alan Grant",
+    "funFact": "Its dinosaurs mixed life-size animatronic models with computer animation."
+  },
+  {
+    "id": "schindlers-list",
+    "title": "Schindler's List",
+    "altTitles": ["Schindlers List"],
+    "year": 1993,
+    "director": "Steven Spielberg",
+    "leadActors": ["Liam Neeson", "Ben Kingsley", "Ralph Fiennes"],
+    "genres": ["Historical", "Drama", "Biography"],
+    "emojiPlot": [
+      ["🏭", "a German businessman opens a factory"],
+      ["📋", "he makes a list of workers"],
+      ["🛡️", "to save them from the Nazis"],
+      ["🕯️", "over a thousand lives are spared"]
+    ],
+    "character": "Itzhak Stern",
+    "funFact": "It was filmed almost entirely in black and white and won Best Picture."
+  },
+  {
+    "id": "forrest-gump",
+    "title": "Forrest Gump",
+    "altTitles": [],
+    "year": 1994,
+    "director": "Robert Zemeckis",
+    "leadActors": ["Tom Hanks", "Robin Wright", "Gary Sinise"],
+    "genres": ["Drama", "Romance", "Comedy"],
+    "emojiPlot": [
+      ["🪑", "a kind man on a bench"],
+      ["🏃", "tells his life story"],
+      ["🏓", "he wins at sports and war"],
+      ["🦐", "starts a shrimp business"],
+      ["💌", "and never stops loving his childhood friend"]
+    ],
+    "character": "Lieutenant Dan",
+    "funFact": "Tom Hanks won Best Actor for it, his second Oscar in two years."
+  },
+  {
+    "id": "pulp-fiction",
+    "title": "Pulp Fiction",
+    "altTitles": [],
+    "year": 1994,
+    "director": "Quentin Tarantino",
+    "leadActors": ["John Travolta", "Samuel L. Jackson", "Uma Thurman", "Bruce Willis"],
+    "genres": ["Crime"],
+    "emojiPlot": [
+      ["🔫", "two hitmen on a job"],
+      ["💼", "a mysterious glowing briefcase"],
+      ["💃", "a dance contest"],
+      ["🥊", "a boxer who won't lose on purpose"],
+      ["🔀", "stories told out of order"]
+    ],
+    "character": "Vincent Vega",
+    "funFact": "It won the Palme d'Or, the top prize at the Cannes Film Festival."
+  },
+  {
+    "id": "the-lion-king-1994",
+    "title": "The Lion King",
+    "altTitles": ["Lion King"],
+    "year": 1994,
+    "director": "Roger Allers & Rob Minkoff",
+    "leadActors": ["Matthew Broderick", "Jeremy Irons", "James Earl Jones"],
+    "genres": ["Animation", "Musical", "Family"],
+    "emojiPlot": [
+      ["🦁", "a lion cub prince"],
+      ["😈", "his uncle plots against the king"],
+      ["🏃", "the cub runs away in shame"],
+      ["🐗", "grows up with carefree friends"],
+      ["👑", "and returns to claim his place"]
+    ],
+    "song": "Circle of Life",
+    "funFact": "Its songs were written by Elton John and Tim Rice."
+  },
+  {
+    "id": "the-shawshank-redemption",
+    "title": "The Shawshank Redemption",
+    "altTitles": ["Shawshank Redemption", "Shawshank"],
+    "year": 1994,
+    "director": "Frank Darabont",
+    "leadActors": ["Tim Robbins", "Morgan Freeman"],
+    "genres": ["Drama", "Crime"],
+    "emojiPlot": [
+      ["⚖️", "a banker is wrongly jailed for life"],
+      ["🤝", "he befriends an old prisoner"],
+      ["📚", "builds a prison library"],
+      ["🔨", "and slowly works on a secret plan"]
+    ],
+    "character": "Ellis 'Red' Redding",
+    "funFact": "It did poorly in cinemas but became one of the most loved films ever through video and TV."
+  },
+  {
+    "id": "jumanji",
+    "title": "Jumanji",
+    "altTitles": ["Jumanji 1995"],
+    "year": 1995,
+    "director": "Joe Johnston",
+    "leadActors": ["Robin Williams", "Kirsten Dunst", "Bonnie Hunt"],
+    "genres": ["Fantasy", "Adventure", "Family"],
+    "emojiPlot": [
+      ["🎲", "two kids find an old board game"],
+      ["👨", "a man trapped inside it for years comes out"],
+      ["🦏", "every roll brings the jungle to town"],
+      ["🐒", "stampedes, monkeys and a hunter"]
+    ],
+    "character": "Alan Parrish",
+    "funFact": "A sequel set inside a video-game version of the board game came out in 2017."
+  },
+  {
+    "id": "toy-story",
+    "title": "Toy Story",
+    "altTitles": ["Toy Story 1"],
+    "year": 1995,
+    "director": "John Lasseter",
+    "leadActors": ["Tom Hanks", "Tim Allen"],
+    "genres": ["Animation", "Comedy", "Family"],
+    "emojiPlot": [
+      ["🤠", "a boy's favourite toy"],
+      ["🚀", "gets jealous of a new space toy"],
+      ["🏠", "they get lost from home"],
+      ["😈", "and must escape a toy-wrecking neighbour"]
+    ],
+    "character": "Buzz Lightyear",
+    "funFact": "It was the first feature film made entirely with computer animation."
+  },
+  {
+    "id": "independence-day",
+    "title": "Independence Day",
+    "altTitles": ["ID4"],
+    "year": 1996,
+    "director": "Roland Emmerich",
+    "leadActors": ["Will Smith", "Bill Pullman", "Jeff Goldblum"],
+    "genres": ["Sci-Fi", "Action"],
+    "emojiPlot": [
+      ["🛸", "giant alien ships arrive"],
+      ["💥", "they destroy major cities"],
+      ["🎖️", "a pilot and a computer expert"],
+      ["🇺🇸", "fight back on the Fourth of July"]
+    ],
+    "character": "Captain Steven Hiller",
+    "funFact": "Its shot of the White House being blown up became one of the most famous images of 90s cinema."
+  },
+  {
+    "id": "mission-impossible",
+    "title": "Mission: Impossible",
+    "altTitles": ["Mission Impossible"],
+    "year": 1996,
+    "director": "Brian De Palma",
+    "leadActors": ["Tom Cruise", "Jon Voight", "Emmanuelle Béart"],
+    "genres": ["Spy", "Action"],
+    "emojiPlot": [
+      ["🕵️", "a spy team's mission goes wrong"],
+      ["🎭", "the survivor is framed as a traitor"],
+      ["🧗", "he breaks into a secure vault"],
+      ["🚄", "for a showdown on a fast train"]
+    ],
+    "character": "Ethan Hunt",
+    "funFact": "Its scene of Tom Cruise lowered on wires into a silent vault room has been copied countless times."
+  },
+  {
+    "id": "men-in-black",
+    "title": "Men in Black",
+    "altTitles": ["MIB"],
+    "year": 1997,
+    "director": "Barry Sonnenfeld",
+    "leadActors": ["Tommy Lee Jones", "Will Smith"],
+    "genres": ["Sci-Fi", "Comedy", "Action"],
+    "emojiPlot": [
+      ["🕶️", "a secret agency in black suits"],
+      ["👽", "keeps watch on aliens living on Earth"],
+      ["👮", "a New York cop joins them"],
+      ["🌌", "to stop a bug from stealing a galaxy"]
+    ],
+    "character": "Agent K",
+    "funFact": "The agents wipe people's memories with a flashing gadget called a neuralyzer."
+  },
+  {
+    "id": "titanic",
+    "title": "Titanic",
+    "altTitles": [],
+    "year": 1997,
+    "director": "James Cameron",
+    "leadActors": ["Leonardo DiCaprio", "Kate Winslet"],
+    "genres": ["Romance", "Drama"],
+    "emojiPlot": [
+      ["🚢", "a huge ship's first voyage"],
+      ["🎨", "a poor artist"],
+      ["💎", "falls for a rich engaged woman"],
+      ["🧊", "the ship hits an iceberg"]
+    ],
+    "song": "My Heart Will Go On",
+    "funFact": "It won 11 Oscars, a record it shares with only two other films."
+  },
+  {
+    "id": "saving-private-ryan",
+    "title": "Saving Private Ryan",
+    "altTitles": [],
+    "year": 1998,
+    "director": "Steven Spielberg",
+    "leadActors": ["Tom Hanks", "Matt Damon", "Tom Sizemore"],
+    "genres": ["War", "Drama"],
+    "emojiPlot": [
+      ["🌊", "soldiers land on a beach in 1944"],
+      ["✉️", "a mother has lost three sons"],
+      ["🪖", "a captain leads a small squad"],
+      ["🔍", "to find and send home the fourth"]
+    ],
+    "character": "Captain John Miller",
+    "funFact": "Its opening battle on Omaha Beach lasts about 25 minutes."
+  },
+  {
+    "id": "fight-club",
+    "title": "Fight Club",
+    "altTitles": [],
+    "year": 1999,
+    "director": "David Fincher",
+    "leadActors": ["Brad Pitt", "Edward Norton", "Helena Bonham Carter"],
+    "genres": ["Drama", "Thriller"],
+    "emojiPlot": [
+      ["😴", "an office worker who can't sleep"],
+      ["🧼", "meets a soap salesman"],
+      ["👊", "they start a secret fighting club"],
+      ["💣", "it grows into something dangerous"]
+    ],
+    "character": "Tyler Durden",
+    "funFact": "It is based on Chuck Palahniuk's novel and became a cult film after release."
+  },
+  {
+    "id": "the-matrix",
+    "title": "The Matrix",
+    "altTitles": ["Matrix"],
+    "year": 1999,
+    "director": "The Wachowskis",
+    "leadActors": ["Keanu Reeves", "Laurence Fishburne", "Carrie-Anne Moss"],
+    "genres": ["Sci-Fi", "Action"],
+    "emojiPlot": [
+      ["💻", "a hacker learns his world is fake"],
+      ["💊", "he chooses a pill"],
+      ["🔋", "humans are farmed by machines"],
+      ["🥋", "he learns kung fu in seconds"],
+      ["🐇", "and follows the white rabbit"]
+    ],
+    "character": "Morpheus",
+    "funFact": "It made 'bullet time', the frozen slow-motion camera spin, famous."
+  },
+  {
+    "id": "the-sixth-sense",
+    "title": "The Sixth Sense",
+    "altTitles": ["Sixth Sense"],
+    "year": 1999,
+    "director": "M. Night Shyamalan",
+    "leadActors": ["Bruce Willis", "Haley Joel Osment", "Toni Collette"],
+    "genres": ["Thriller", "Horror", "Mystery"],
+    "emojiPlot": [
+      ["🧒", "a frightened young boy"],
+      ["👻", "says he can see ghosts"],
+      ["👨‍⚕️", "a child psychologist tries to help him"],
+      ["🤯", "one of the most famous twist endings"]
+    ],
+    "character": "Cole Sear",
+    "funFact": "Its director, M. Night Shyamalan, was born in Puducherry, India."
+  },
+  {
+    "id": "cast-away",
+    "title": "Cast Away",
+    "altTitles": ["Castaway"],
+    "year": 2000,
+    "director": "Robert Zemeckis",
+    "leadActors": ["Tom Hanks", "Helen Hunt"],
+    "genres": ["Drama", "Adventure"],
+    "emojiPlot": [
+      ["📦", "a busy delivery company manager"],
+      ["✈️", "survives a plane crash"],
+      ["🏝️", "stranded alone on an island"],
+      ["🏐", "a volleyball becomes his only friend"]
+    ],
+    "character": "Wilson",
+    "funFact": "Filming paused for about a year so Tom Hanks could lose weight for the island scenes."
+  },
+  {
+    "id": "gladiator",
+    "title": "Gladiator",
+    "altTitles": ["Gladiator 2000"],
+    "year": 2000,
+    "director": "Ridley Scott",
+    "leadActors": ["Russell Crowe", "Joaquin Phoenix", "Connie Nielsen"],
+    "genres": ["Historical", "Action", "Drama"],
+    "emojiPlot": [
+      ["⚔️", "a loyal Roman general"],
+      ["👑", "is betrayed by the emperor's son"],
+      ["⛓️", "sold as a slave"],
+      ["🏟️", "he fights his way to the arena in Rome"]
+    ],
+    "character": "Maximus",
+    "funFact": "It won the Oscar for Best Picture and Russell Crowe won Best Actor."
+  },
+  {
+    "id": "harry-potter-1",
+    "title": "Harry Potter and the Philosopher's Stone",
+    "altTitles": ["Harry Potter and the Sorcerer's Stone", "Harry Potter", "Philosopher's Stone", "Sorcerer's Stone"],
+    "year": 2001,
+    "director": "Chris Columbus",
+    "leadActors": ["Daniel Radcliffe", "Rupert Grint", "Emma Watson"],
+    "genres": ["Fantasy", "Family", "Adventure"],
+    "emojiPlot": [
+      ["👦", "an unloved orphan boy"],
+      ["🦉", "gets a letter by owl"],
+      ["🧙", "he's a wizard"],
+      ["🏰", "goes to a school of magic"],
+      ["💎", "and guards a magical stone"]
+    ],
+    "character": "Rubeus Hagrid",
+    "funFact": "In the United States it was released as 'Harry Potter and the Sorcerer's Stone'."
+  },
+  {
+    "id": "shrek",
+    "title": "Shrek",
+    "altTitles": [],
+    "year": 2001,
+    "director": "Andrew Adamson & Vicky Jenson",
+    "leadActors": ["Mike Myers", "Eddie Murphy", "Cameron Diaz"],
+    "genres": ["Animation", "Comedy", "Fantasy"],
+    "emojiPlot": [
+      ["👹", "a grumpy green ogre"],
+      ["🫏", "and a talkative donkey"],
+      ["🐉", "rescue a princess from a dragon"],
+      ["👸", "she hides a secret"]
+    ],
+    "character": "Lord Farquaad",
+    "funFact": "It won the first ever Oscar for Best Animated Feature."
+  },
+  {
+    "id": "lord-of-the-rings-fellowship",
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "altTitles": ["Lord of the Rings", "The Fellowship of the Ring", "LOTR"],
+    "year": 2001,
+    "director": "Peter Jackson",
+    "leadActors": ["Elijah Wood", "Ian McKellen", "Viggo Mortensen"],
+    "genres": ["Fantasy", "Adventure"],
+    "emojiPlot": [
+      ["💍", "a small hobbit inherits a dangerous ring"],
+      ["🧙", "a wizard warns him"],
+      ["🗺️", "nine companions set out"],
+      ["🌋", "to destroy it in a far-off volcano"]
+    ],
+    "character": "Gandalf",
+    "funFact": "All three films were shot back to back in New Zealand."
+  },
+  {
+    "id": "catch-me-if-you-can",
+    "title": "Catch Me If You Can",
+    "altTitles": [],
+    "year": 2002,
+    "director": "Steven Spielberg",
+    "leadActors": ["Leonardo DiCaprio", "Tom Hanks"],
+    "genres": ["Biography", "Crime", "Comedy"],
+    "emojiPlot": [
+      ["✈️", "a teenager poses as a pilot"],
+      ["🩺", "a doctor"],
+      ["⚖️", "and a lawyer"],
+      ["💸", "forges millions in cheques"],
+      ["🕵️", "while an FBI agent chases him"]
+    ],
+    "character": "Frank Abagnale Jr.",
+    "funFact": "It is based on the real life of con man Frank Abagnale Jr."
+  },
+  {
+    "id": "ice-age",
+    "title": "Ice Age",
+    "altTitles": [],
+    "year": 2002,
+    "director": "Chris Wedge",
+    "leadActors": ["Ray Romano", "John Leguizamo", "Denis Leary"],
+    "genres": ["Animation", "Comedy", "Family"],
+    "emojiPlot": [
+      ["🦣", "a grumpy mammoth"],
+      ["🦥", "a clumsy sloth"],
+      ["🐯", "and a sly sabre-tooth cat"],
+      ["👶", "return a human baby to its tribe"]
+    ],
+    "character": "Scrat",
+    "funFact": "A squirrel chasing a single acorn became the series' unofficial mascot."
+  },
+  {
+    "id": "spider-man-2002",
+    "title": "Spider-Man",
+    "altTitles": ["Spiderman", "Spider-Man 2002"],
+    "year": 2002,
+    "director": "Sam Raimi",
+    "leadActors": ["Tobey Maguire", "Kirsten Dunst", "Willem Dafoe"],
+    "genres": ["Action", "Sci-Fi"],
+    "emojiPlot": [
+      ["🕷️", "a shy student is bitten by a spider"],
+      ["🕸️", "he gains strange powers"],
+      ["💔", "loses his uncle"],
+      ["🎃", "a masked villain on a glider attacks the city"]
+    ],
+    "character": "Green Goblin",
+    "funFact": "Its upside-down kiss in the rain became one of the most famous superhero scenes."
+  },
+  {
+    "id": "the-bourne-identity",
+    "title": "The Bourne Identity",
+    "altTitles": ["Bourne Identity", "Bourne"],
+    "year": 2002,
+    "director": "Doug Liman",
+    "leadActors": ["Matt Damon", "Franka Potente", "Chris Cooper"],
+    "genres": ["Spy", "Action", "Thriller"],
+    "emojiPlot": [
+      ["🌊", "a man pulled from the sea"],
+      ["🧠", "remembers nothing"],
+      ["🏦", "finds clues in a Swiss bank"],
+      ["🎯", "and discovers he was a trained assassin"]
+    ],
+    "character": "Marie Kreutz",
+    "funFact": "Its gritty, hand-held fight scenes changed how spy action films were shot."
+  },
+  {
+    "id": "finding-nemo",
+    "title": "Finding Nemo",
+    "altTitles": [],
+    "year": 2003,
+    "director": "Andrew Stanton",
+    "leadActors": ["Albert Brooks", "Ellen DeGeneres", "Alexander Gould"],
+    "genres": ["Animation", "Adventure", "Family"],
+    "emojiPlot": [
+      ["🐠", "a nervous clownfish dad"],
+      ["🤿", "his son is taken by a diver"],
+      ["🐟", "he crosses the ocean with a forgetful friend"],
+      ["🦈", "past sharks and turtles"],
+      ["🦷", "to a dentist's fish tank"]
+    ],
+    "character": "Dory",
+    "funFact": "It won the Oscar for Best Animated Feature."
+  },
+  {
+    "id": "pirates-of-the-caribbean",
+    "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+    "altTitles": ["Pirates of the Caribbean", "Curse of the Black Pearl"],
+    "year": 2003,
+    "director": "Gore Verbinski",
+    "leadActors": ["Johnny Depp", "Geoffrey Rush", "Orlando Bloom", "Keira Knightley"],
+    "genres": ["Adventure", "Fantasy", "Action"],
+    "emojiPlot": [
+      ["🏴‍☠️", "a wobbly, charming pirate"],
+      ["⚓", "wants his stolen ship back"],
+      ["💀", "its crew is cursed"],
+      ["🌕", "they turn to skeletons in moonlight"]
+    ],
+    "character": "Captain Jack Sparrow",
+    "funFact": "It was based on a ride at Disney's theme parks."
+  },
+  {
+    "id": "mean-girls",
+    "title": "Mean Girls",
+    "altTitles": [],
+    "year": 2004,
+    "director": "Mark Waters",
+    "leadActors": ["Lindsay Lohan", "Rachel McAdams", "Tina Fey"],
+    "genres": ["Comedy"],
+    "emojiPlot": [
+      ["🦁", "a teen raised in Africa"],
+      ["🏫", "starts at an American high school"],
+      ["👑", "joins the popular girls' group"],
+      ["😈", "to secretly bring them down"]
+    ],
+    "character": "Regina George",
+    "funFact": "Tina Fey wrote the script and also plays a maths teacher."
+  },
+  {
+    "id": "the-incredibles",
+    "title": "The Incredibles",
+    "altTitles": ["Incredibles"],
+    "year": 2004,
+    "director": "Brad Bird",
+    "leadActors": ["Craig T. Nelson", "Holly Hunter", "Samuel L. Jackson"],
+    "genres": ["Animation", "Action", "Family"],
+    "emojiPlot": [
+      ["🦸", "a retired superhero"],
+      ["😴", "is bored with office life"],
+      ["🏝️", "takes a secret job on an island"],
+      ["👨‍👩‍👧‍👦", "his whole super family comes to help"]
+    ],
+    "character": "Edna Mode",
+    "funFact": "Director Brad Bird voiced the tiny superhero costume designer himself."
+  },
+  {
+    "id": "the-notebook",
+    "title": "The Notebook",
+    "altTitles": ["Notebook"],
+    "year": 2004,
+    "director": "Nick Cassavetes",
+    "leadActors": ["Ryan Gosling", "Rachel McAdams"],
+    "genres": ["Romance", "Drama"],
+    "emojiPlot": [
+      ["👴", "an old man reads to a woman"],
+      ["📓", "a love story from a notebook"],
+      ["🏡", "a poor boy and a rich girl"],
+      ["💌", "kept apart by her family"]
+    ],
+    "character": "Noah Calhoun",
+    "funFact": "It is based on the novel by Nicholas Sparks."
+  },
+  {
+    "id": "madagascar",
+    "title": "Madagascar",
+    "altTitles": [],
+    "year": 2005,
+    "director": "Eric Darnell & Tom McGrath",
+    "leadActors": ["Ben Stiller", "Chris Rock", "David Schwimmer", "Jada Pinkett Smith"],
+    "genres": ["Animation", "Comedy", "Family"],
+    "emojiPlot": [
+      ["🦁", "four zoo animals in New York"],
+      ["🦓", "a zebra escapes to see the wild"],
+      ["📦", "they're shipped off by mistake"],
+      ["🏝️", "and wash up on a wild island"]
+    ],
+    "character": "King Julien",
+    "funFact": "A group of scheming penguins from it later got their own TV show and film."
+  },
+  {
+    "id": "300",
+    "title": "300",
+    "altTitles": ["Three Hundred"],
+    "year": 2006,
+    "director": "Zack Snyder",
+    "leadActors": ["Gerard Butler", "Lena Headey", "David Wenham"],
+    "genres": ["Historical", "Action", "War"],
+    "emojiPlot": [
+      ["🛡️", "a Spartan king"],
+      ["⚔️", "leads 300 warriors"],
+      ["⛰️", "to hold a narrow pass"],
+      ["👑", "against a huge Persian army"]
+    ],
+    "character": "King Leonidas",
+    "funFact": "It was shot almost entirely in front of blue screens, based on Frank Miller's graphic novel."
+  },
+  {
+    "id": "casino-royale",
+    "title": "Casino Royale",
+    "altTitles": ["Casino Royale 2006"],
+    "year": 2006,
+    "director": "Martin Campbell",
+    "leadActors": ["Daniel Craig", "Eva Green", "Mads Mikkelsen"],
+    "genres": ["Spy", "Action"],
+    "emojiPlot": [
+      ["🔫", "a new secret agent"],
+      ["🃏", "plays a high-stakes poker game"],
+      ["💸", "against a banker for terrorists"],
+      ["❤️", "and falls in love with a treasury agent"]
+    ],
+    "character": "Le Chiffre",
+    "funFact": "It was Daniel Craig's first film as James Bond."
+  },
+  {
+    "id": "night-at-the-museum",
+    "title": "Night at the Museum",
+    "altTitles": [],
+    "year": 2006,
+    "director": "Shawn Levy",
+    "leadActors": ["Ben Stiller", "Robin Williams", "Owen Wilson"],
+    "genres": ["Comedy", "Fantasy", "Family"],
+    "emojiPlot": [
+      ["🔦", "a new night guard"],
+      ["🏛️", "at a natural history museum"],
+      ["🦖", "finds the exhibits come alive at night"],
+      ["🗿", "dinosaurs, cowboys and a president"]
+    ],
+    "character": "Teddy Roosevelt",
+    "funFact": "The exhibits are brought to life by a magical Egyptian tablet."
+  },
+  {
+    "id": "the-departed",
+    "title": "The Departed",
+    "altTitles": ["Departed"],
+    "year": 2006,
+    "director": "Martin Scorsese",
+    "leadActors": ["Leonardo DiCaprio", "Matt Damon", "Jack Nicholson"],
+    "genres": ["Crime", "Thriller"],
+    "emojiPlot": [
+      ["👮", "an undercover cop inside a gang"],
+      ["🐀", "a gang mole inside the police"],
+      ["🔍", "each tries to find the other"],
+      ["💥", "in Boston"]
+    ],
+    "character": "Frank Costello",
+    "funFact": "It is a remake of the Hong Kong thriller 'Infernal Affairs' and won Martin Scorsese his first Oscar."
+  },
+  {
+    "id": "the-pursuit-of-happyness",
+    "title": "The Pursuit of Happyness",
+    "altTitles": ["Pursuit of Happiness", "The Pursuit of Happiness"],
+    "year": 2006,
+    "director": "Gabriele Muccino",
+    "leadActors": ["Will Smith", "Jaden Smith", "Thandiwe Newton"],
+    "genres": ["Biography", "Drama"],
+    "emojiPlot": [
+      ["💼", "a struggling salesman"],
+      ["🧒", "raises his young son alone"],
+      ["🏚️", "they become homeless"],
+      ["📈", "he fights for an unpaid trainee job at a stock firm"]
+    ],
+    "character": "Chris Gardner",
+    "funFact": "Will Smith's real son Jaden plays his son in the film."
+  },
+  {
+    "id": "ratatouille",
+    "title": "Ratatouille",
+    "altTitles": [],
+    "year": 2007,
+    "director": "Brad Bird",
+    "leadActors": ["Patton Oswalt", "Lou Romano", "Ian Holm"],
+    "genres": ["Animation", "Comedy", "Family"],
+    "emojiPlot": [
+      ["🐀", "a rat who loves cooking"],
+      ["🗼", "in Paris"],
+      ["👨‍🍳", "hides under a clumsy cook's hat"],
+      ["🍲", "and controls him to make great dishes"]
+    ],
+    "character": "Remy",
+    "funFact": "It won the Oscar for Best Animated Feature."
+  },
+  {
+    "id": "transformers",
+    "title": "Transformers",
+    "altTitles": ["Transformers 2007"],
+    "year": 2007,
+    "director": "Michael Bay",
+    "leadActors": ["Shia LaBeouf", "Megan Fox", "Josh Duhamel"],
+    "genres": ["Action", "Sci-Fi"],
+    "emojiPlot": [
+      ["🚗", "a teenager buys his first car"],
+      ["🤖", "it turns into a giant robot"],
+      ["⚔️", "good and evil robots from space"],
+      ["🧊", "fight over a powerful cube"]
+    ],
+    "character": "Optimus Prime",
+    "funFact": "It is based on the 1980s toy line of robots that turn into vehicles."
+  },
+  {
+    "id": "iron-man",
+    "title": "Iron Man",
+    "altTitles": ["Ironman"],
+    "year": 2008,
+    "director": "Jon Favreau",
+    "leadActors": ["Robert Downey Jr.", "Gwyneth Paltrow", "Jeff Bridges"],
+    "genres": ["Action", "Sci-Fi"],
+    "emojiPlot": [
+      ["💰", "a rich weapons maker"],
+      ["⛓️", "is captured in a cave"],
+      ["🔧", "builds a metal suit to escape"],
+      ["🦸", "and becomes a superhero"]
+    ],
+    "character": "Pepper Potts",
+    "funFact": "It kicked off the Marvel Cinematic Universe."
+  },
+  {
+    "id": "kung-fu-panda",
+    "title": "Kung Fu Panda",
+    "altTitles": [],
+    "year": 2008,
+    "director": "Mark Osborne & John Stevenson",
+    "leadActors": ["Jack Black", "Dustin Hoffman", "Angelina Jolie"],
+    "genres": ["Animation", "Comedy", "Action"],
+    "emojiPlot": [
+      ["🐼", "a clumsy noodle-shop panda"],
+      ["🥋", "dreams of kung fu"],
+      ["🏆", "is chosen as a legendary warrior"],
+      ["🐆", "to face a fierce snow leopard"]
+    ],
+    "character": "Master Shifu",
+    "funFact": "The panda hero is raised by a goose who runs a noodle shop."
+  },
+  {
+    "id": "mamma-mia",
+    "title": "Mamma Mia!",
+    "altTitles": ["Mamma Mia"],
+    "year": 2008,
+    "director": "Phyllida Lloyd",
+    "leadActors": ["Meryl Streep", "Amanda Seyfried", "Pierce Brosnan"],
+    "genres": ["Musical", "Comedy", "Romance"],
+    "emojiPlot": [
+      ["🏝️", "a Greek island hotel"],
+      ["👰", "a bride wants to know who her father is"],
+      ["💌", "she invites three possible dads"],
+      ["🎤", "without telling her mother"]
+    ],
+    "song": "Dancing Queen",
+    "funFact": "The whole story is built around songs by the Swedish band ABBA."
+  },
+  {
+    "id": "slumdog-millionaire",
+    "title": "Slumdog Millionaire",
+    "altTitles": [],
+    "year": 2008,
+    "director": "Danny Boyle",
+    "leadActors": ["Dev Patel", "Freida Pinto", "Anil Kapoor"],
+    "genres": ["Drama", "Romance"],
+    "emojiPlot": [
+      ["📺", "a boy from Mumbai's slums"],
+      ["💰", "on a TV quiz show"],
+      ["❓", "knows every answer"],
+      ["❤️", "because of his life story and his lost love"]
+    ],
+    "song": "Jai Ho",
+    "funFact": "It won eight Oscars, including two for A.R. Rahman."
+  },
+  {
+    "id": "taken",
+    "title": "Taken",
+    "altTitles": ["Taken 2008"],
+    "year": 2008,
+    "director": "Pierre Morel",
+    "leadActors": ["Liam Neeson", "Maggie Grace", "Famke Janssen"],
+    "genres": ["Action", "Thriller"],
+    "emojiPlot": [
+      ["👨‍👧", "a retired spy and his daughter"],
+      ["🗼", "she goes to Paris"],
+      ["📞", "she's kidnapped while on the phone"],
+      ["🔎", "he has 96 hours to find her"]
+    ],
+    "character": "Bryan Mills",
+    "funFact": "It turned Liam Neeson into an action star in his late fifties."
+  },
+  {
+    "id": "the-dark-knight",
+    "title": "The Dark Knight",
+    "altTitles": ["Dark Knight", "Batman The Dark Knight"],
+    "year": 2008,
+    "director": "Christopher Nolan",
+    "leadActors": ["Christian Bale", "Heath Ledger", "Aaron Eckhart"],
+    "genres": ["Action", "Crime", "Thriller"],
+    "emojiPlot": [
+      ["🦇", "a masked hero protects his city"],
+      ["🃏", "a chaotic criminal wants to watch it burn"],
+      ["⚖️", "a brave district attorney"],
+      ["🪙", "is changed forever"]
+    ],
+    "character": "The Joker",
+    "funFact": "Heath Ledger won an Oscar for his performance, awarded after his death."
+  },
+  {
+    "id": "twilight",
+    "title": "Twilight",
+    "altTitles": ["Twilight 2008"],
+    "year": 2008,
+    "director": "Catherine Hardwicke",
+    "leadActors": ["Kristen Stewart", "Robert Pattinson", "Taylor Lautner"],
+    "genres": ["Romance", "Fantasy"],
+    "emojiPlot": [
+      ["🌧️", "a girl moves to a rainy town"],
+      ["🧛", "falls for a mysterious classmate"],
+      ["✨", "he sparkles in the sun"],
+      ["🐺", "and has dangerous enemies"]
+    ],
+    "character": "Edward Cullen",
+    "funFact": "It is based on Stephenie Meyer's best-selling novel."
+  },
+  {
+    "id": "wall-e",
+    "title": "WALL-E",
+    "altTitles": ["Wall E", "Walle"],
+    "year": 2008,
+    "director": "Andrew Stanton",
+    "leadActors": ["Ben Burtt", "Elissa Knight", "Jeff Garlin"],
+    "genres": ["Animation", "Sci-Fi", "Family"],
+    "emojiPlot": [
+      ["🤖", "a lonely cleaning robot"],
+      ["🗑️", "on an empty, rubbish-covered Earth"],
+      ["🌱", "finds a small plant"],
+      ["🚀", "and follows a sleek robot into space"]
+    ],
+    "character": "EVE",
+    "funFact": "Its first part has almost no dialogue."
+  },
+  {
+    "id": "avatar",
+    "title": "Avatar",
+    "altTitles": ["Avatar 2009"],
+    "year": 2009,
+    "director": "James Cameron",
+    "leadActors": ["Sam Worthington", "Zoe Saldaña", "Sigourney Weaver"],
+    "genres": ["Sci-Fi", "Adventure"],
+    "emojiPlot": [
+      ["♿", "a paralysed former marine"],
+      ["🧬", "controls a tall blue alien body"],
+      ["🌳", "on a forest moon"],
+      ["⛏️", "and takes the side of the locals against miners"]
+    ],
+    "character": "Neytiri",
+    "funFact": "It is the highest-grossing film of all time."
+  },
+  {
+    "id": "inglourious-basterds",
+    "title": "Inglourious Basterds",
+    "altTitles": ["Inglorious Bastards"],
+    "year": 2009,
+    "director": "Quentin Tarantino",
+    "leadActors": ["Brad Pitt", "Christoph Waltz", "Mélanie Laurent"],
+    "genres": ["War", "Drama"],
+    "emojiPlot": [
+      ["🪖", "a team of soldiers behind enemy lines"],
+      ["🎬", "a cinema owner with a secret"],
+      ["🔥", "both plan to end the war"],
+      ["🎞️", "at a film premiere"]
+    ],
+    "character": "Hans Landa",
+    "funFact": "Christoph Waltz won an Oscar for playing the polite but chilling villain."
+  },
+  {
+    "id": "the-hangover",
+    "title": "The Hangover",
+    "altTitles": ["Hangover"],
+    "year": 2009,
+    "director": "Todd Phillips",
+    "leadActors": ["Bradley Cooper", "Ed Helms", "Zach Galifianakis"],
+    "genres": ["Comedy"],
+    "emojiPlot": [
+      ["🎰", "a bachelor party in Las Vegas"],
+      ["🤕", "three friends wake up remembering nothing"],
+      ["🐯", "a tiger in the bathroom"],
+      ["🔍", "and the groom is missing"]
+    ],
+    "character": "Alan Garner",
+    "funFact": "The tiger in the bathroom is said to belong to boxer Mike Tyson, who appears as himself."
+  },
+  {
+    "id": "up",
+    "title": "Up",
+    "altTitles": [],
+    "year": 2009,
+    "director": "Pete Docter",
+    "leadActors": ["Ed Asner", "Jordan Nagai", "Christopher Plummer"],
+    "genres": ["Animation", "Adventure", "Family"],
+    "emojiPlot": [
+      ["👴", "a lonely old widower"],
+      ["🎈", "ties thousands of balloons to his house"],
+      ["🧒", "a scout tags along by accident"],
+      ["🏞️", "they fly to South America"]
+    ],
+    "character": "Carl Fredricksen",
+    "funFact": "It was the first animated film to open the Cannes Film Festival."
+  },
+  {
+    "id": "despicable-me",
+    "title": "Despicable Me",
+    "altTitles": [],
+    "year": 2010,
+    "director": "Pierre Coffin & Chris Renaud",
+    "leadActors": ["Steve Carell", "Jason Segel", "Russell Brand"],
+    "genres": ["Animation", "Comedy", "Family"],
+    "emojiPlot": [
+      ["🦹", "a supervillain plans to steal the Moon"],
+      ["👧", "adopts three orphan girls for his plan"],
+      ["💛", "little yellow helpers"],
+      ["❤️", "and becomes a dad"]
+    ],
+    "character": "Gru",
+    "funFact": "His small yellow helpers, the Minions, later got films of their own."
+  },
+  {
+    "id": "inception",
+    "title": "Inception",
+    "altTitles": [],
+    "year": 2010,
+    "director": "Christopher Nolan",
+    "leadActors": ["Leonardo DiCaprio", "Joseph Gordon-Levitt", "Elliot Page"],
+    "genres": ["Sci-Fi", "Thriller", "Action"],
+    "emojiPlot": [
+      ["😴", "thieves who enter people's dreams"],
+      ["💡", "must plant an idea"],
+      ["🏙️", "dreams inside dreams"],
+      ["🌀", "a spinning top tells what's real"]
+    ],
+    "character": "Dom Cobb",
+    "funFact": "Its rotating hallway fight was filmed on a real spinning set, not with computer effects."
+  },
+  {
+    "id": "the-social-network",
+    "title": "The Social Network",
+    "altTitles": ["Social Network"],
+    "year": 2010,
+    "director": "David Fincher",
+    "leadActors": ["Jesse Eisenberg", "Andrew Garfield", "Justin Timberlake"],
+    "genres": ["Drama", "Biography"],
+    "emojiPlot": [
+      ["🎓", "a Harvard student"],
+      ["💻", "builds a website in his dorm"],
+      ["🌍", "it becomes a global giant"],
+      ["⚖️", "and his friends take him to court"]
+    ],
+    "character": "Mark Zuckerberg",
+    "funFact": "Aaron Sorkin won the Oscar for its fast-talking screenplay."
+  },
+  {
+    "id": "fast-five",
+    "title": "Fast Five",
+    "altTitles": ["Fast & Furious 5", "Fast and Furious 5"],
+    "year": 2011,
+    "director": "Justin Lin",
+    "leadActors": ["Vin Diesel", "Paul Walker", "Dwayne Johnson"],
+    "genres": ["Action", "Crime"],
+    "emojiPlot": [
+      ["🚗", "a crew of street racers on the run"],
+      ["🇧🇷", "in Rio de Janeiro"],
+      ["💰", "plan to rob a crime boss"],
+      ["🏦", "by dragging his vault through the streets"]
+    ],
+    "character": "Dominic Toretto",
+    "funFact": "Its finale drags a huge bank vault through the streets of Rio with two cars."
+  },
+  {
+    "id": "django-unchained",
+    "title": "Django Unchained",
+    "altTitles": ["Django"],
+    "year": 2012,
+    "director": "Quentin Tarantino",
+    "leadActors": ["Jamie Foxx", "Christoph Waltz", "Leonardo DiCaprio"],
+    "genres": ["Action", "Drama"],
+    "emojiPlot": [
+      ["⛓️", "a freed slave"],
+      ["🤠", "teams up with a bounty hunter"],
+      ["💍", "to rescue his wife"],
+      ["🏚️", "from a cruel plantation owner"]
+    ],
+    "character": "Dr. King Schultz",
+    "funFact": "Christoph Waltz won his second Oscar for it."
+  },
+  {
+    "id": "life-of-pi",
+    "title": "Life of Pi",
+    "altTitles": [],
+    "year": 2012,
+    "director": "Ang Lee",
+    "leadActors": ["Suraj Sharma", "Irrfan Khan"],
+    "genres": ["Adventure", "Drama", "Fantasy"],
+    "emojiPlot": [
+      ["🇮🇳", "a boy from Puducherry"],
+      ["🚢", "his family's ship sinks"],
+      ["🛶", "he's stuck on a lifeboat"],
+      ["🐯", "with a Bengal tiger"]
+    ],
+    "character": "Richard Parker",
+    "funFact": "Ang Lee won Best Director, and Irrfan Khan plays the grown-up hero."
+  },
+  {
+    "id": "skyfall",
+    "title": "Skyfall",
+    "altTitles": [],
+    "year": 2012,
+    "director": "Sam Mendes",
+    "leadActors": ["Daniel Craig", "Javier Bardem", "Judi Dench"],
+    "genres": ["Spy", "Action"],
+    "emojiPlot": [
+      ["🕵️", "a secret agent presumed dead"],
+      ["💻", "a former agent attacks his old bosses"],
+      ["👵", "the spy chief is the target"],
+      ["🏴󠁧󠁢󠁳󠁣󠁴󠁿", "a last stand at a lonely Scottish house"]
+    ],
+    "song": "Skyfall",
+    "funFact": "Adele's title song won the Oscar for Best Original Song."
+  },
+  {
+    "id": "the-avengers",
+    "title": "The Avengers",
+    "altTitles": ["Avengers", "Avengers Assemble", "Marvel's The Avengers"],
+    "year": 2012,
+    "director": "Joss Whedon",
+    "leadActors": ["Robert Downey Jr.", "Chris Evans", "Scarlett Johansson", "Chris Hemsworth"],
+    "genres": ["Action", "Sci-Fi"],
+    "emojiPlot": [
+      ["🧊", "a powerful glowing cube"],
+      ["😈", "a trickster god steals it"],
+      ["🦸", "six heroes must work together"],
+      ["🌆", "to stop an alien invasion of New York"]
+    ],
+    "character": "Loki",
+    "funFact": "It was the first film to bring several Marvel heroes together."
+  },
+  {
+    "id": "the-hunger-games",
+    "title": "The Hunger Games",
+    "altTitles": ["Hunger Games"],
+    "year": 2012,
+    "director": "Gary Ross",
+    "leadActors": ["Jennifer Lawrence", "Josh Hutcherson", "Liam Hemsworth"],
+    "genres": ["Sci-Fi", "Adventure"],
+    "emojiPlot": [
+      ["🏹", "a teenage archer"],
+      ["🙋", "volunteers to save her sister"],
+      ["📺", "in a televised fight to the death"],
+      ["🌲", "in a giant arena"]
+    ],
+    "character": "Katniss Everdeen",
+    "funFact": "It is based on Suzanne Collins's best-selling novel."
+  },
+  {
+    "id": "frozen",
+    "title": "Frozen",
+    "altTitles": ["Frozen 2013"],
+    "year": 2013,
+    "director": "Chris Buck & Jennifer Lee",
+    "leadActors": ["Kristen Bell", "Idina Menzel", "Jonathan Groff"],
+    "genres": ["Animation", "Musical", "Family"],
+    "emojiPlot": [
+      ["👭", "two royal sisters"],
+      ["❄️", "one has icy powers"],
+      ["🏔️", "she runs away and freezes the kingdom"],
+      ["⛄", "her sister and a snowman go after her"]
+    ],
+    "song": "Let It Go",
+    "funFact": "'Let It Go' won the Oscar for Best Original Song."
+  },
+  {
+    "id": "gravity",
+    "title": "Gravity",
+    "altTitles": [],
+    "year": 2013,
+    "director": "Alfonso Cuarón",
+    "leadActors": ["Sandra Bullock", "George Clooney"],
+    "genres": ["Sci-Fi", "Thriller"],
+    "emojiPlot": [
+      ["🧑‍🚀", "two astronauts on a spacewalk"],
+      ["💥", "debris destroys their shuttle"],
+      ["🌍", "stranded above Earth"],
+      ["🪂", "she must find a way home"]
+    ],
+    "character": "Dr. Ryan Stone",
+    "funFact": "Alfonso Cuarón won Best Director for it."
+  },
+  {
+    "id": "the-wolf-of-wall-street",
+    "title": "The Wolf of Wall Street",
+    "altTitles": ["Wolf of Wall Street"],
+    "year": 2013,
+    "director": "Martin Scorsese",
+    "leadActors": ["Leonardo DiCaprio", "Jonah Hill", "Margot Robbie"],
+    "genres": ["Biography", "Comedy", "Crime"],
+    "emojiPlot": [
+      ["📞", "a young stockbroker"],
+      ["💸", "gets rich selling cheap shares"],
+      ["🛥️", "wild parties and a yacht"],
+      ["👮", "until the FBI comes knocking"]
+    ],
+    "character": "Jordan Belfort",
+    "funFact": "It is based on the memoir of former stockbroker Jordan Belfort."
+  },
+  {
+    "id": "gone-girl",
+    "title": "Gone Girl",
+    "altTitles": [],
+    "year": 2014,
+    "director": "David Fincher",
+    "leadActors": ["Ben Affleck", "Rosamund Pike"],
+    "genres": ["Thriller", "Mystery"],
+    "emojiPlot": [
+      ["💍", "on their anniversary"],
+      ["🚪", "a wife disappears"],
+      ["📺", "the media blames her husband"],
+      ["📔", "her diary tells a different story"]
+    ],
+    "character": "Amy Dunne",
+    "funFact": "Gillian Flynn adapted her own best-selling novel."
+  },
+  {
+    "id": "guardians-of-the-galaxy",
+    "title": "Guardians of the Galaxy",
+    "altTitles": ["Guardians of the Galaxy Vol. 1"],
+    "year": 2014,
+    "director": "James Gunn",
+    "leadActors": ["Chris Pratt", "Zoe Saldaña", "Bradley Cooper", "Dave Bautista"],
+    "genres": ["Action", "Sci-Fi", "Comedy"],
+    "emojiPlot": [
+      ["📼", "a space outlaw with an old music tape"],
+      ["🔮", "steals a powerful orb"],
+      ["🦝", "teams up with a raccoon"],
+      ["🌳", "and a talking tree"]
+    ],
+    "character": "Groot",
+    "funFact": "The hero's 1970s mixtape soundtrack became a best-selling album."
+  },
+  {
+    "id": "interstellar",
+    "title": "Interstellar",
+    "altTitles": [],
+    "year": 2014,
+    "director": "Christopher Nolan",
+    "leadActors": ["Matthew McConaughey", "Anne Hathaway", "Jessica Chastain"],
+    "genres": ["Sci-Fi", "Adventure", "Drama"],
+    "emojiPlot": [
+      ["🌽", "crops are dying on Earth"],
+      ["🚀", "a pilot leaves his daughter"],
+      ["🕳️", "to travel through a wormhole"],
+      ["⏳", "time passes differently out there"],
+      ["📚", "messages through a bookshelf"]
+    ],
+    "character": "TARS",
+    "funFact": "Its black-hole visuals were built with help from physicist Kip Thorne."
+  },
+  {
+    "id": "john-wick",
+    "title": "John Wick",
+    "altTitles": [],
+    "year": 2014,
+    "director": "Chad Stahelski",
+    "leadActors": ["Keanu Reeves", "Michael Nyqvist", "Willem Dafoe"],
+    "genres": ["Action", "Thriller"],
+    "emojiPlot": [
+      ["🐶", "a grieving man and his puppy"],
+      ["🚗", "thugs steal his car"],
+      ["😠", "they had no idea who he was"],
+      ["🏨", "a hotel for assassins"]
+    ],
+    "character": "Winston",
+    "funFact": "Director Chad Stahelski was a stunt double for Keanu Reeves in The Matrix."
+  },
+  {
+    "id": "inside-out",
+    "title": "Inside Out",
+    "altTitles": ["Inside Out 1"],
+    "year": 2015,
+    "director": "Pete Docter",
+    "leadActors": ["Amy Poehler", "Phyllis Smith", "Bill Hader"],
+    "genres": ["Animation", "Comedy", "Family"],
+    "emojiPlot": [
+      ["🧠", "inside an 11-year-old girl's mind"],
+      ["😊", "five feelings run the controls"],
+      ["🚚", "her family moves to a new city"],
+      ["😢", "Joy and Sadness get lost"]
+    ],
+    "character": "Bing Bong",
+    "funFact": "It won the Oscar for Best Animated Feature."
+  },
+  {
+    "id": "jurassic-world",
+    "title": "Jurassic World",
+    "altTitles": [],
+    "year": 2015,
+    "director": "Colin Trevorrow",
+    "leadActors": ["Chris Pratt", "Bryce Dallas Howard"],
+    "genres": ["Sci-Fi", "Action"],
+    "emojiPlot": [
+      ["🎢", "a dinosaur theme park is finally open"],
+      ["🧪", "scientists create a new hybrid dinosaur"],
+      ["🦖", "it escapes"],
+      ["🦕", "a raptor trainer helps save the visitors"]
+    ],
+    "character": "Owen Grady",
+    "funFact": "It brought the Jurassic Park series back after 14 years."
+  },
+  {
+    "id": "mad-max-fury-road",
+    "title": "Mad Max: Fury Road",
+    "altTitles": ["Mad Max", "Fury Road"],
+    "year": 2015,
+    "director": "George Miller",
+    "leadActors": ["Tom Hardy", "Charlize Theron", "Nicholas Hoult"],
+    "genres": ["Action", "Adventure", "Sci-Fi"],
+    "emojiPlot": [
+      ["🏜️", "a desert wasteland"],
+      ["🚛", "a warrior steals a war rig"],
+      ["👩‍👩‍👧", "to free a tyrant's wives"],
+      ["🔥", "one long chase"]
+    ],
+    "character": "Imperator Furiosa",
+    "funFact": "Most of its stunts were done for real in the Namibian desert, and it won six Oscars."
+  },
+  {
+    "id": "the-martian",
+    "title": "The Martian",
+    "altTitles": ["Martian"],
+    "year": 2015,
+    "director": "Ridley Scott",
+    "leadActors": ["Matt Damon", "Jessica Chastain", "Chiwetel Ejiofor"],
+    "genres": ["Sci-Fi", "Adventure"],
+    "emojiPlot": [
+      ["🌪️", "a storm on Mars"],
+      ["🧑‍🚀", "an astronaut is left behind"],
+      ["🥔", "he grows potatoes to survive"],
+      ["📡", "and signals Earth for help"]
+    ],
+    "character": "Mark Watney",
+    "funFact": "It is based on Andy Weir's novel, first published chapter by chapter on his website."
+  },
+  {
+    "id": "the-revenant",
+    "title": "The Revenant",
+    "altTitles": ["Revenant"],
+    "year": 2015,
+    "director": "Alejandro G. Iñárritu",
+    "leadActors": ["Leonardo DiCaprio", "Tom Hardy"],
+    "genres": ["Adventure", "Drama"],
+    "emojiPlot": [
+      ["🐻", "a fur trapper is mauled by a bear"],
+      ["🪦", "his companions leave him for dead"],
+      ["❄️", "he crawls across frozen wilderness"],
+      ["⚔️", "for revenge"]
+    ],
+    "character": "Hugh Glass",
+    "funFact": "It won Leonardo DiCaprio his first Oscar."
+  },
+  {
+    "id": "deadpool",
+    "title": "Deadpool",
+    "altTitles": [],
+    "year": 2016,
+    "director": "Tim Miller",
+    "leadActors": ["Ryan Reynolds", "Morena Baccarin"],
+    "genres": ["Action", "Comedy"],
+    "emojiPlot": [
+      ["🩺", "a mercenary gets a cancer diagnosis"],
+      ["🧪", "an experiment makes him unkillable"],
+      ["😂", "he jokes non-stop"],
+      ["🔍", "and hunts the man who scarred him"]
+    ],
+    "character": "Wade Wilson",
+    "funFact": "Ryan Reynolds pushed for years to get this foul-mouthed superhero film made."
+  },
+  {
+    "id": "la-la-land",
+    "title": "La La Land",
+    "altTitles": ["Lala Land"],
+    "year": 2016,
+    "director": "Damien Chazelle",
+    "leadActors": ["Ryan Gosling", "Emma Stone"],
+    "genres": ["Musical", "Romance"],
+    "emojiPlot": [
+      ["🎹", "a jazz pianist"],
+      ["🎭", "and an aspiring actress"],
+      ["🌇", "fall in love in Los Angeles"],
+      ["⭐", "their dreams pull them apart"]
+    ],
+    "song": "City of Stars",
+    "funFact": "At the Oscars it was wrongly announced as Best Picture before the mistake was corrected on stage."
+  },
+  {
+    "id": "moana",
+    "title": "Moana",
+    "altTitles": ["Vaiana"],
+    "year": 2016,
+    "director": "Ron Clements & John Musker",
+    "leadActors": ["Auliʻi Cravalho", "Dwayne Johnson"],
+    "genres": ["Animation", "Musical", "Adventure"],
+    "emojiPlot": [
+      ["🏝️", "a chief's daughter on a Pacific island"],
+      ["🌊", "the ocean chooses her"],
+      ["⛵", "she sails out to find a demigod"],
+      ["💚", "to return a stolen heart"]
+    ],
+    "song": "How Far I'll Go",
+    "funFact": "Dwayne Johnson voices the shape-shifting demigod and sings in it."
+  },
+  {
+    "id": "the-jungle-book-2016",
+    "title": "The Jungle Book",
+    "altTitles": ["Jungle Book"],
+    "year": 2016,
+    "director": "Jon Favreau",
+    "leadActors": ["Neel Sethi", "Bill Murray", "Ben Kingsley"],
+    "genres": ["Adventure", "Family", "Fantasy"],
+    "emojiPlot": [
+      ["👦", "a boy raised by wolves"],
+      ["🌴", "in an Indian jungle"],
+      ["🐯", "a tiger wants him gone"],
+      ["🐻", "a lazy bear becomes his friend"]
+    ],
+    "character": "Baloo",
+    "funFact": "Young Neel Sethi was the only real actor in most scenes; the jungle and animals were computer-made."
+  },
+  {
+    "id": "zootopia",
+    "title": "Zootopia",
+    "altTitles": ["Zootropolis"],
+    "year": 2016,
+    "director": "Byron Howard & Rich Moore",
+    "leadActors": ["Ginnifer Goodwin", "Jason Bateman"],
+    "genres": ["Animation", "Comedy", "Mystery"],
+    "emojiPlot": [
+      ["🐰", "a bunny becomes a police officer"],
+      ["🦊", "teams up with a sly fox"],
+      ["🏙️", "in a city of animals"],
+      ["🔍", "to solve a missing-animals case"]
+    ],
+    "character": "Judy Hopps",
+    "funFact": "It was released as 'Zootropolis' in the UK and several other countries."
+  },
+  {
+    "id": "coco",
+    "title": "Coco",
+    "altTitles": [],
+    "year": 2017,
+    "director": "Lee Unkrich",
+    "leadActors": ["Anthony Gonzalez", "Gael García Bernal", "Benjamin Bratt"],
+    "genres": ["Animation", "Musical", "Family"],
+    "emojiPlot": [
+      ["🎸", "a Mexican boy who loves music"],
+      ["💀", "enters the Land of the Dead"],
+      ["🌼", "on the Day of the Dead"],
+      ["👵", "to learn his family's secret"]
+    ],
+    "song": "Remember Me",
+    "funFact": "It won the Oscars for Best Animated Feature and Best Original Song."
+  },
+  {
+    "id": "dunkirk",
+    "title": "Dunkirk",
+    "altTitles": [],
+    "year": 2017,
+    "director": "Christopher Nolan",
+    "leadActors": ["Fionn Whitehead", "Tom Hardy", "Kenneth Branagh"],
+    "genres": ["War", "Historical"],
+    "emojiPlot": [
+      ["🏖️", "trapped soldiers on a French beach"],
+      ["⛵", "small boats sail to rescue them"],
+      ["✈️", "a pilot defends from the sky"],
+      ["⏱️", "three stories, three timelines"]
+    ],
+    "character": "Tommy",
+    "funFact": "It tells the rescue from land, sea and air, each over a different length of time."
+  },
+  {
+    "id": "get-out",
+    "title": "Get Out",
+    "altTitles": [],
+    "year": 2017,
+    "director": "Jordan Peele",
+    "leadActors": ["Daniel Kaluuya", "Allison Williams"],
+    "genres": ["Horror", "Thriller"],
+    "emojiPlot": [
+      ["📸", "a young photographer"],
+      ["🏡", "visits his girlfriend's family"],
+      ["☕", "the hypnotist mother stirs her tea"],
+      ["😱", "something is very wrong"]
+    ],
+    "character": "Chris Washington",
+    "funFact": "It was Jordan Peele's first film as director and won him the Oscar for Best Original Screenplay."
+  },
+  {
+    "id": "wonder-woman",
+    "title": "Wonder Woman",
+    "altTitles": ["Wonder Woman 2017"],
+    "year": 2017,
+    "director": "Patty Jenkins",
+    "leadActors": ["Gal Gadot", "Chris Pine"],
+    "genres": ["Action", "Fantasy"],
+    "emojiPlot": [
+      ["🏝️", "an island of warrior women"],
+      ["✈️", "a pilot crashes nearby"],
+      ["⚔️", "a princess leaves to stop a war"],
+      ["🪢", "with a magic lasso"]
+    ],
+    "character": "Steve Trevor",
+    "funFact": "It was one of the first big superhero films both led and directed by a woman."
+  },
+  {
+    "id": "a-quiet-place",
+    "title": "A Quiet Place",
+    "altTitles": ["Quiet Place"],
+    "year": 2018,
+    "director": "John Krasinski",
+    "leadActors": ["Emily Blunt", "John Krasinski", "Millicent Simmonds"],
+    "genres": ["Horror", "Sci-Fi"],
+    "emojiPlot": [
+      ["🤫", "a family lives in total silence"],
+      ["👂", "creatures hunt by sound"],
+      ["👣", "they walk barefoot on sand paths"],
+      ["🤰", "and a baby is on the way"]
+    ],
+    "character": "Evelyn Abbott",
+    "funFact": "Its lead couple, Emily Blunt and John Krasinski, are married in real life."
+  },
+  {
+    "id": "black-panther",
+    "title": "Black Panther",
+    "altTitles": [],
+    "year": 2018,
+    "director": "Ryan Coogler",
+    "leadActors": ["Chadwick Boseman", "Michael B. Jordan", "Lupita Nyong'o"],
+    "genres": ["Action", "Sci-Fi"],
+    "emojiPlot": [
+      ["👑", "a new king of a hidden African nation"],
+      ["💎", "with a super metal"],
+      ["😠", "a challenger claims the throne"],
+      ["🐆", "the king fights back"]
+    ],
+    "character": "Killmonger",
+    "funFact": "It was the first superhero film nominated for the Oscar for Best Picture."
+  },
+  {
+    "id": "bohemian-rhapsody",
+    "title": "Bohemian Rhapsody",
+    "altTitles": [],
+    "year": 2018,
+    "director": "Bryan Singer",
+    "leadActors": ["Rami Malek", "Lucy Boynton", "Gwilym Lee"],
+    "genres": ["Biography", "Musical", "Drama"],
+    "emojiPlot": [
+      ["🎤", "a young singer joins a band"],
+      ["🎸", "they become rock legends"],
+      ["💔", "fame splits them up"],
+      ["🏟️", "a huge charity concert reunites them"]
+    ],
+    "song": "Bohemian Rhapsody",
+    "funFact": "Rami Malek won the Oscar for playing Queen's lead singer, Freddie Mercury."
+  },
+  {
+    "id": "mission-impossible-fallout",
+    "title": "Mission: Impossible – Fallout",
+    "altTitles": ["Mission Impossible Fallout", "MI Fallout"],
+    "year": 2018,
+    "director": "Christopher McQuarrie",
+    "leadActors": ["Tom Cruise", "Henry Cavill", "Rebecca Ferguson"],
+    "genres": ["Spy", "Action"],
+    "emojiPlot": [
+      ["☢️", "stolen nuclear material"],
+      ["🪂", "a skydive at night"],
+      ["🚁", "a helicopter chase"],
+      ["⛰️", "a cliff-top fight in Kashmir"]
+    ],
+    "character": "August Walker",
+    "funFact": "Tom Cruise broke his ankle doing a rooftop jump, and the take stayed in the film."
+  },
+  {
+    "id": "spider-man-into-the-spider-verse",
+    "title": "Spider-Man: Into the Spider-Verse",
+    "altTitles": ["Into the Spider-Verse", "Spider-Verse"],
+    "year": 2018,
+    "director": "Bob Persichetti, Peter Ramsey & Rodney Rothman",
+    "leadActors": ["Shameik Moore", "Hailee Steinfeld", "Jake Johnson"],
+    "genres": ["Animation", "Action", "Sci-Fi"],
+    "emojiPlot": [
+      ["🎨", "a teenager in Brooklyn"],
+      ["🕷️", "gets bitten by a spider"],
+      ["🌌", "other spider-heroes arrive from other worlds"],
+      ["🏙️", "to stop a machine that tears reality"]
+    ],
+    "character": "Miles Morales",
+    "funFact": "Its comic-book animation style won the Oscar for Best Animated Feature."
+  },
+  {
+    "id": "1917",
+    "title": "1917",
+    "altTitles": ["Nineteen Seventeen"],
+    "year": 2019,
+    "director": "Sam Mendes",
+    "leadActors": ["George MacKay", "Dean-Charles Chapman"],
+    "genres": ["War", "Drama"],
+    "emojiPlot": [
+      ["🪖", "two young soldiers"],
+      ["✉️", "must deliver an urgent message"],
+      ["🏚️", "across enemy ground"],
+      ["⏱️", "before a trap kills 1,600 men"]
+    ],
+    "character": "Lance Corporal Schofield",
+    "funFact": "It was filmed to look like one long, continuous shot."
+  },
+  {
+    "id": "avengers-endgame",
+    "title": "Avengers: Endgame",
+    "altTitles": ["Endgame", "Avengers Endgame"],
+    "year": 2019,
+    "director": "Anthony & Joe Russo",
+    "leadActors": ["Robert Downey Jr.", "Chris Evans", "Mark Ruffalo", "Chris Hemsworth", "Scarlett Johansson"],
+    "genres": ["Action", "Sci-Fi"],
+    "emojiPlot": [
+      ["🫰", "half of all life has vanished"],
+      ["😔", "the surviving heroes"],
+      ["⏳", "travel through time"],
+      ["💎", "to collect six powerful stones"]
+    ],
+    "character": "Thanos",
+    "funFact": "For a while it was the highest-grossing film of all time."
+  },
+  {
+    "id": "joker",
+    "title": "Joker",
+    "altTitles": ["Joker 2019"],
+    "year": 2019,
+    "director": "Todd Phillips",
+    "leadActors": ["Joaquin Phoenix", "Robert De Niro", "Zazie Beetz"],
+    "genres": ["Crime", "Drama", "Thriller"],
+    "emojiPlot": [
+      ["🤡", "a lonely party clown"],
+      ["😂", "with a condition that makes him laugh"],
+      ["🏙️", "pushed around by a harsh city"],
+      ["🔥", "turns to violence"]
+    ],
+    "character": "Arthur Fleck",
+    "funFact": "Joaquin Phoenix won the Oscar for Best Actor for it."
+  },
+  {
+    "id": "knives-out",
+    "title": "Knives Out",
+    "altTitles": [],
+    "year": 2019,
+    "director": "Rian Johnson",
+    "leadActors": ["Daniel Craig", "Ana de Armas", "Chris Evans"],
+    "genres": ["Mystery", "Comedy"],
+    "emojiPlot": [
+      ["✍️", "a rich crime novelist"],
+      ["🎂", "is found dead after his birthday"],
+      ["🕵️", "a detective with a southern drawl investigates"],
+      ["👨‍👩‍👧‍👦", "every relative has a motive"]
+    ],
+    "character": "Benoit Blanc",
+    "funFact": "Its detective went on to lead more mysteries in sequels."
+  },
+  {
+    "id": "tenet",
+    "title": "Tenet",
+    "altTitles": [],
+    "year": 2020,
+    "director": "Christopher Nolan",
+    "leadActors": ["John David Washington", "Robert Pattinson", "Elizabeth Debicki"],
+    "genres": ["Sci-Fi", "Action", "Spy"],
+    "emojiPlot": [
+      ["🕵️", "a secret agent"],
+      ["⏪", "objects that move backwards in time"],
+      ["🚗", "a car chase in two directions"],
+      ["🌍", "to prevent the end of the world"]
+    ],
+    "character": "Sator",
+    "funFact": "Its title reads the same forwards and backwards."
+  },
+  {
+    "id": "dune",
+    "title": "Dune",
+    "altTitles": ["Dune: Part One", "Dune 2021"],
+    "year": 2021,
+    "director": "Denis Villeneuve",
+    "leadActors": ["Timothée Chalamet", "Rebecca Ferguson", "Zendaya"],
+    "genres": ["Sci-Fi", "Adventure"],
+    "emojiPlot": [
+      ["🏜️", "a noble family takes over a desert planet"],
+      ["🧂", "rich in a precious spice"],
+      ["🐛", "giant sandworms"],
+      ["🗡️", "betrayal forces the son to flee"]
+    ],
+    "character": "Paul Atreides",
+    "funFact": "It is based on Frank Herbert's 1965 novel and won six Oscars."
+  },
+  {
+    "id": "encanto",
+    "title": "Encanto",
+    "altTitles": [],
+    "year": 2021,
+    "director": "Byron Howard & Jared Bush",
+    "leadActors": ["Stephanie Beatriz", "María Cecilia Botero", "John Leguizamo"],
+    "genres": ["Animation", "Musical", "Family"],
+    "emojiPlot": [
+      ["🏠", "a magical house in Colombia"],
+      ["✨", "every family member has a gift"],
+      ["😔", "except one girl"],
+      ["🧱", "the magic starts to crack"]
+    ],
+    "song": "We Don't Talk About Bruno",
+    "funFact": "'We Don't Talk About Bruno' topped the US singles chart, a first for a Disney song in decades."
+  },
+  {
+    "id": "spider-man-no-way-home",
+    "title": "Spider-Man: No Way Home",
+    "altTitles": ["No Way Home", "Spiderman No Way Home"],
+    "year": 2021,
+    "director": "Jon Watts",
+    "leadActors": ["Tom Holland", "Zendaya", "Benedict Cumberbatch"],
+    "genres": ["Action", "Sci-Fi"],
+    "emojiPlot": [
+      ["😱", "a hero's secret identity is revealed"],
+      ["🪄", "he asks a wizard to make the world forget"],
+      ["🌀", "the spell goes wrong"],
+      ["😈", "villains from other worlds arrive"]
+    ],
+    "character": "Doctor Strange",
+    "funFact": "It brought back villains from earlier Spider-Man film series."
+  },
+  {
+    "id": "everything-everywhere-all-at-once",
+    "title": "Everything Everywhere All at Once",
+    "altTitles": ["EEAAO", "Everything Everywhere"],
+    "year": 2022,
+    "director": "Daniel Kwan & Daniel Scheinert",
+    "leadActors": ["Michelle Yeoh", "Ke Huy Quan", "Jamie Lee Curtis"],
+    "genres": ["Sci-Fi", "Comedy", "Action"],
+    "emojiPlot": [
+      ["🧺", "a tired laundromat owner"],
+      ["🧾", "struggles with her taxes"],
+      ["🌌", "discovers other versions of herself"],
+      ["🥯", "to fight a multiverse threat"]
+    ],
+    "character": "Evelyn Wang",
+    "funFact": "It won seven Oscars, including Best Picture and Best Actress for Michelle Yeoh."
+  },
+  {
+    "id": "the-batman",
+    "title": "The Batman",
+    "altTitles": ["Batman 2022"],
+    "year": 2022,
+    "director": "Matt Reeves",
+    "leadActors": ["Robert Pattinson", "Zoë Kravitz", "Paul Dano"],
+    "genres": ["Crime", "Action", "Mystery"],
+    "emojiPlot": [
+      ["🦇", "a young masked vigilante"],
+      ["❓", "a killer leaves riddles"],
+      ["🐈", "a cat burglar helps him"],
+      ["🌧️", "in a corrupt, rainy city"]
+    ],
+    "character": "The Riddler",
+    "funFact": "It plays more like a detective story than a typical superhero film."
+  },
+  {
+    "id": "top-gun-maverick",
+    "title": "Top Gun: Maverick",
+    "altTitles": ["Top Gun Maverick", "Top Gun 2"],
+    "year": 2022,
+    "director": "Joseph Kosinski",
+    "leadActors": ["Tom Cruise", "Miles Teller", "Jennifer Connelly"],
+    "genres": ["Action", "Drama"],
+    "emojiPlot": [
+      ["🛩️", "a veteran test pilot"],
+      ["👨‍🏫", "trains young navy pilots"],
+      ["🎯", "for a nearly impossible mission"],
+      ["👦", "one is his late friend's son"]
+    ],
+    "character": "Rooster",
+    "funFact": "The actors flew in real fighter jets, and it came out 36 years after the original Top Gun."
+  },
+  {
+    "id": "barbie",
+    "title": "Barbie",
+    "altTitles": ["Barbie 2023"],
+    "year": 2023,
+    "director": "Greta Gerwig",
+    "leadActors": ["Margot Robbie", "Ryan Gosling", "America Ferrera"],
+    "genres": ["Comedy", "Fantasy"],
+    "emojiPlot": [
+      ["💖", "a perfect doll in a pink world"],
+      ["😟", "starts having strange thoughts"],
+      ["🌍", "travels to the real world"],
+      ["🏖️", "and her friend brings back new ideas"]
+    ],
+    "song": "I'm Just Ken",
+    "funFact": "It was the biggest box-office hit of 2023 worldwide."
+  },
+  {
+    "id": "oppenheimer",
+    "title": "Oppenheimer",
+    "altTitles": [],
+    "year": 2023,
+    "director": "Christopher Nolan",
+    "leadActors": ["Cillian Murphy", "Emily Blunt", "Robert Downey Jr."],
+    "genres": ["Biography", "Historical", "Drama"],
+    "emojiPlot": [
+      ["🔬", "a brilliant physicist"],
+      ["🏜️", "leads a secret project in the desert"],
+      ["💥", "builds the first atomic bomb"],
+      ["⚖️", "and later faces a hearing over his loyalty"]
+    ],
+    "character": "General Leslie Groves",
+    "funFact": "It won seven Oscars, including Best Picture."
+  },
+  {
+    "id": "the-super-mario-bros-movie",
+    "title": "The Super Mario Bros. Movie",
+    "altTitles": ["Super Mario Bros", "Mario Movie", "Super Mario"],
+    "year": 2023,
+    "director": "Aaron Horvath & Michael Jelenic",
+    "leadActors": ["Chris Pratt", "Anya Taylor-Joy", "Jack Black"],
+    "genres": ["Animation", "Adventure", "Comedy"],
+    "emojiPlot": [
+      ["🔧", "two plumber brothers from Brooklyn"],
+      ["🟢", "fall through a green pipe"],
+      ["🍄", "into a mushroom kingdom"],
+      ["🐢", "a turtle king wants to marry a princess"]
+    ],
+    "character": "Bowser",
+    "funFact": "It is based on Nintendo's famous video games."
+  },
+  {
+    "id": "deadpool-and-wolverine",
+    "title": "Deadpool & Wolverine",
+    "altTitles": ["Deadpool and Wolverine", "Deadpool 3"],
+    "year": 2024,
+    "director": "Shawn Levy",
+    "leadActors": ["Ryan Reynolds", "Hugh Jackman", "Emma Corrin"],
+    "genres": ["Action", "Comedy"],
+    "emojiPlot": [
+      ["😂", "a joking mercenary"],
+      ["🦸", "recruits a grumpy clawed hero"],
+      ["🌀", "from another universe"],
+      ["🏜️", "to save his own world"]
+    ],
+    "character": "Cassandra Nova",
+    "funFact": "Hugh Jackman returned as his famous clawed hero after saying goodbye to the role in 2017."
+  },
+  {
+    "id": "inside-out-2",
+    "title": "Inside Out 2",
+    "altTitles": [],
+    "year": 2024,
+    "director": "Kelsey Mann",
+    "leadActors": ["Amy Poehler", "Maya Hawke", "Phyllis Smith"],
+    "genres": ["Animation", "Comedy", "Family"],
+    "emojiPlot": [
+      ["🧠", "inside a teenager's mind"],
+      ["🚨", "new feelings arrive"],
+      ["🏒", "at a hockey camp"],
+      ["😬", "one feeling tries to take over"]
+    ],
+    "character": "Anxiety",
+    "funFact": "It became the highest-grossing animated film of its time."
+  },
+  {
+    "id": "wicked",
+    "title": "Wicked",
+    "altTitles": ["Wicked Part One", "Wicked 2024"],
+    "year": 2024,
+    "director": "Jon M. Chu",
+    "leadActors": ["Cynthia Erivo", "Ariana Grande", "Jonathan Bailey"],
+    "genres": ["Musical", "Fantasy"],
+    "emojiPlot": [
+      ["💚", "a green-skinned girl"],
+      ["🏫", "goes to a school of magic"],
+      ["🩷", "rooms with a popular girl"],
+      ["🧙", "before they become famous witches"]
+    ],
+    "song": "Defying Gravity",
+    "funFact": "It is based on the hit stage musical, which retells the story of The Wizard of Oz."
+  },
+  {
+    "id": "a-minecraft-movie",
+    "title": "A Minecraft Movie",
+    "altTitles": ["Minecraft Movie", "Minecraft"],
+    "year": 2025,
+    "director": "Jared Hess",
+    "leadActors": ["Jason Momoa", "Jack Black", "Emma Myers"],
+    "genres": ["Fantasy", "Comedy", "Adventure"],
+    "emojiPlot": [
+      ["🧊", "four misfits find a glowing cube"],
+      ["🌀", "pulled through a portal"],
+      ["⛏️", "into a blocky world"],
+      ["🐷", "they must build their way home"]
+    ],
+    "character": "Steve",
+    "funFact": "It is based on the best-selling video game, and cinema audiences made a habit of shouting along."
+  }
+]

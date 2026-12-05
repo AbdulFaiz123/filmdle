@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Filmdle – Bollywood Movie Guessing Game</title>
-  <meta name="description" content="Guess Bollywood movies from emoji and clues. Quick games, Survival and Party mode for friends.">
+  <title>Filmdle – Bollywood & Hollywood Movie Guessing Game</title>
+  <meta name="description" content="Guess Bollywood and Hollywood movies from emoji and clues. Quick games, Survival and Party mode for friends.">
   <meta name="theme-color" content="#e6007e">
   <!-- The favicon is just an emoji drawn inside an SVG, so we need no image file -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
@@ -464,6 +464,7 @@
         <button id="startPartyBtn" class="btn primary big-btn" data-i18n="startParty"></button>
       </div>
 
+      <div class="option-row"><span data-i18n="cinema"></span><div id="cinemaRow" class="chip-row"></div></div>
       <div class="option-row era-row"><span data-i18n="moviesFrom"></span><div id="eraRow" class="chip-row"></div></div>
 
       <!-- Clue timer: quick choices, plus -10s / +10s for an exact time like 2:50 -->
@@ -577,7 +578,9 @@ const MODES = {
   survival: { icon: "❤️", movies: null, lives: 3 },
   party:    { icon: "👥" }
 };
-const ERAS = { all: [2000, 2099], "2000s": [2000, 2009], "2010s": [2010, 2019], "2020s": [2020, 2099] };
+const ERAS = { all: [1990, 2099], "1990s": [1990, 1999], "2000s": [2000, 2009], "2010s": [2010, 2019], "2020s": [2020, 2099] };
+// Which films to play: Bollywood (movies.json), Hollywood (hollywood.json) or both
+const CINEMAS = ["bollywood", "hollywood", "both"];
 const PLAYER_ICONS = ["🦁", "🐯", "🐼", "🦊"];
 
 /* =====================================================================
@@ -587,17 +590,19 @@ const PLAYER_ICONS = ["🦁", "🐯", "🐼", "🦊"];
    ===================================================================== */
 const TEXT = {
   en: {
-    tagline: "Guess Bollywood movies from emoji and clues",
+    tagline: "Guess Bollywood & Hollywood movies from emoji and clues",
     chooseGame: "Choose a game",
     modeNames: { quick: "Quick game", full: "Full game", survival: "Survival", party: "Party" },
     modeDescs: { quick: "5 movies", full: "10 movies", survival: "Until you miss 3", party: "2–4 friends take turns" },
     bestScore: "Best: {n}",
     players: "Players:", moviesEach: "Movies each:", startParty: "▶ Start party",
     moviesFrom: "Movies from:",
+    cinema: "🎬 Cinema:",
+    cinemaNames: { bollywood: "Bollywood", hollywood: "Hollywood", both: "Both" },
     clueTimer: "⏱ Time per clue:", timerOff: "Off",
     nextClueIn: "Next clue in {t}", timeLeft: "Last clue! Time left {t}", timesUp: "⏰ Time's up!",
     pause: "⏸ Pause", resume: "▶ Resume",
-    eraNames: { all: "All", "2000s": "2000s", "2010s": "2010s", "2020s": "2020s" },
+    eraNames: { all: "All", "1990s": "1990s", "2000s": "2000s", "2010s": "2010s", "2020s": "2020s" },
     library: "{n} movies to guess",
     quit: "🏠 Menu",
     movieOf: "Movie {n} of {total}",
@@ -639,7 +644,8 @@ const TEXT = {
     winIn: "Solved in {n}/{max}",
     lose: "So close! 🎭",
     answerWas: "The movie was",
-    cast: "Cast", song: "Song", funFact: "Fun fact",
+    cast: "Cast", song: "Song", character: "Character", funFact: "Fun fact",
+    characterClue: "Famous character",
     share: "📋 Copy score",
     whatsapp: "💬 WhatsApp",
     copied: "Copied! Paste it in WhatsApp 🎬",
@@ -656,7 +662,7 @@ const TEXT = {
     statsNote: "Party games count towards movies played, not best scores.",
     footer: "A fan-made game. All clues and facts are written by us – no posters, stills, dialogue or lyrics.",
     help: `
-      <p>Pick a game on the start screen and guess Bollywood movies one after another.</p>
+      <p>Pick a game on the start screen and guess movies one after another: Bollywood, Hollywood or both.</p>
       <ul>
         <li>Each movie gives you <b>6 tries</b>. You start with <b>one clue</b>; every wrong guess unlocks another.</li>
         <li><b>Points:</b> 100 on the first guess, then 80, 60, 40, 25, 10. Solve movies in a row for a 🔥 bonus.</li>
@@ -676,17 +682,19 @@ const TEXT = {
       <p>📺 <b>On a TV:</b> no need to type. Use <b>Choose from a list</b>: pick a letter, then press a movie <b>twice</b> to guess it. 🔊 turns the sounds on or off.</p>`
   },
   hi: {
-    tagline: "इमोजी और सुरागों से बॉलीवुड फ़िल्में पहचानिए",
+    tagline: "इमोजी और सुरागों से बॉलीवुड और हॉलीवुड फ़िल्में पहचानिए",
     chooseGame: "खेल चुनें",
     modeNames: { quick: "छोटा खेल", full: "पूरा खेल", survival: "सर्वाइवल", party: "पार्टी" },
     modeDescs: { quick: "5 फ़िल्में", full: "10 फ़िल्में", survival: "3 चूक तक", party: "2–4 दोस्त बारी-बारी से" },
     bestScore: "सबसे अच्छा: {n}",
     players: "खिलाड़ी:", moviesEach: "हर किसी की फ़िल्में:", startParty: "▶ पार्टी शुरू करें",
     moviesFrom: "फ़िल्में:",
+    cinema: "🎬 सिनेमा:",
+    cinemaNames: { bollywood: "बॉलीवुड", hollywood: "हॉलीवुड", both: "दोनों" },
     clueTimer: "⏱ हर सुराग का समय:", timerOff: "बंद",
     nextClueIn: "अगला सुराग {t} में", timeLeft: "आख़िरी सुराग! बचा समय {t}", timesUp: "⏰ समय ख़त्म!",
     pause: "⏸ रोकें", resume: "▶ जारी रखें",
-    eraNames: { all: "सभी", "2000s": "2000 का दशक", "2010s": "2010 का दशक", "2020s": "2020 का दशक" },
+    eraNames: { all: "सभी", "1990s": "1990 का दशक", "2000s": "2000 का दशक", "2010s": "2010 का दशक", "2020s": "2020 का दशक" },
     library: "पहचानने के लिए {n} फ़िल्में",
     quit: "🏠 मेन्यू",
     movieOf: "फ़िल्म {n} / {total}",
@@ -728,7 +736,8 @@ const TEXT = {
     winIn: "{n}/{max} में हल किया",
     lose: "बस थोड़ा सा चूक गए! 🎭",
     answerWas: "फ़िल्म थी",
-    cast: "कलाकार", song: "गाना", funFact: "मज़ेदार तथ्य",
+    cast: "कलाकार", song: "गाना", character: "किरदार", funFact: "मज़ेदार तथ्य",
+    characterClue: "मशहूर किरदार",
     share: "📋 स्कोर कॉपी करें",
     whatsapp: "💬 WhatsApp",
     copied: "कॉपी हो गया! WhatsApp में पेस्ट करें 🎬",
@@ -745,7 +754,7 @@ const TEXT = {
     statsNote: "पार्टी वाले खेल खेली गई फ़िल्मों में गिने जाते हैं, सबसे अच्छे स्कोर में नहीं।",
     footer: "प्रशंसकों का बनाया खेल। सारे सुराग और तथ्य हमने ख़ुद लिखे हैं – कोई पोस्टर, तस्वीर, डायलॉग या गीत के बोल नहीं।",
     help: `
-      <p>शुरुआती स्क्रीन पर एक खेल चुनें और एक के बाद एक बॉलीवुड फ़िल्में पहचानें।</p>
+      <p>शुरुआती स्क्रीन पर एक खेल चुनें और एक के बाद एक फ़िल्में पहचानें: बॉलीवुड, हॉलीवुड या दोनों।</p>
       <ul>
         <li>हर फ़िल्म के लिए <b>6 कोशिशें</b>। शुरुआत में <b>एक सुराग</b>; हर ग़लत अंदाज़े पर एक नया सुराग खुलता है।</li>
         <li><b>अंक:</b> पहले अंदाज़े पर 100, फिर 80, 60, 40, 25, 10। लगातार फ़िल्में पहचानने पर 🔥 बोनस।</li>
@@ -772,7 +781,8 @@ const GENRE_HI = {
   Crime: "क्राइम", Drama: "ड्रामा", Family: "पारिवारिक", Fantasy: "फ़ैंटेसी",
   Historical: "ऐतिहासिक", Horror: "हॉरर",
   Musical: "म्यूज़िकल", Mystery: "रहस्य", Romance: "रोमांस", Satire: "व्यंग्य",
-  "Sci-Fi": "साइंस-फ़िक्शन", Sports: "खेल", Spy: "जासूसी", Thriller: "थ्रिलर", War: "युद्ध"
+  "Sci-Fi": "साइंस-फ़िक्शन", Sports: "खेल", Spy: "जासूसी", Thriller: "थ्रिलर", War: "युद्ध",
+  Animation: "एनिमेशन"
 };
 
 /* =====================================================================
@@ -836,16 +846,27 @@ function toast(message) {
    4. PICKING THE NEXT MOVIE (never repeat until all are played)
    ===================================================================== */
 
-// Movies in the chosen era ("all", "2000s", ...)
-function moviesInEra(era) {
+// Movies from the chosen cinema ("bollywood", "hollywood" or "both")
+function moviesOf(cinema) {
+  return cinema === "both" ? movies : movies.filter(m => m.industry === cinema);
+}
+
+// Movies from the chosen cinema and era ("all", "1990s", "2000s", ...)
+function moviesFor(cinema, era) {
   const [from, to] = ERAS[era] || ERAS.all;
-  return movies.filter(m => m.year >= from && m.year <= to);
+  return moviesOf(cinema).filter(m => m.year >= from && m.year <= to);
+}
+
+// The titles you can guess in the current game (only the chosen cinema, so a
+// Hollywood game doesn't fill the list with Bollywood films)
+function guessPool() {
+  return session ? moviesOf(session.cinema) : movies;
 }
 
 // Like pulling names from a bag: the ids you've already had are remembered on this device,
-// so a movie only comes back after you've played every movie in that era.
-function drawMovie(era) {
-  const pool = moviesInEra(era);
+// so a movie only comes back after you've played every movie in that cinema and era.
+function drawMovie(cinema, era) {
+  const pool = moviesFor(cinema, era);
   let seen = store.get("filmdle-seen", []);
   let fresh = pool.filter(m => !seen.includes(m.id));
   if (fresh.length === 0) {
@@ -872,6 +893,7 @@ let cluesShownBefore = 0; // used to animate a clue the moment it unlocks
 
 // Choices on the start screen (remembered for next time)
 let chosenEra = ERAS[store.get("filmdle-era", "all")] ? store.get("filmdle-era", "all") : "all";
+let chosenCinema = CINEMAS.includes(store.get("filmdle-cinema")) ? store.get("filmdle-cinema") : "bollywood";
 let partyPlayers = store.get("filmdle-party-players", 2);
 let partyRounds = store.get("filmdle-party-rounds", 3);
 // Seconds each clue stays before the next one is revealed automatically (0 = no timer)
@@ -887,6 +909,7 @@ function startSession(mode) {
   const playerCount = mode === "party" ? partyPlayers : 1;
   session = {
     mode,
+    cinema: chosenCinema,
     era: chosenEra,
     clueSeconds,    // the clue timer chosen on the start screen (0 = off)
     // Party: every player plays `partyRounds` movies. Other modes: one player.
@@ -907,7 +930,7 @@ function startSession(mode) {
 // Load the next movie of the current game
 function nextMovie() {
   game = {
-    answer: drawMovie(session.era), guesses: [], status: "playing", points: 0, bonus: 0,
+    answer: drawMovie(session.cinema, session.era), guesses: [], status: "playing", points: 0, bonus: 0,
     revealed: 1,  // how many clues are showing (a wrong guess or the timer adds one)
     deadline: 0,  // when the clue timer runs out (milliseconds, like Date.now())
     pausedLeft: 0 // time left while paused (0 = not paused)
@@ -1100,7 +1123,7 @@ function findTypedMovie(text) {
   if (picked && text === picked.title) return picked;
   const q = normalize(text);
   if (!q) return null;
-  return movies.find(m => [m.title, ...m.altTitles].some(name => normalize(name) === q)) || null;
+  return guessPool().find(m => [m.title, ...m.altTitles].some(name => normalize(name) === q)) || null;
 }
 
 // Compare a wrong guess with the answer and build the four tiles
@@ -1213,11 +1236,15 @@ function renderHome() {
   };
   chips("playerCountRow", [2, 3, 4], partyPlayers, String, v => store.set("filmdle-party-players", (partyPlayers = v)));
   chips("roundsRow", [3, 5], partyRounds, String, v => store.set("filmdle-party-rounds", (partyRounds = v)));
-  chips("eraRow", Object.keys(ERAS), chosenEra, era => t("eraNames")[era], v => store.set("filmdle-era", (chosenEra = v)));
+  chips("cinemaRow", CINEMAS, chosenCinema, c => t("cinemaNames")[c], v => store.set("filmdle-cinema", (chosenCinema = v)));
+  // Only offer eras that have movies in the chosen cinema (Bollywood has no 1990s films here)
+  const eras = Object.keys(ERAS).filter(era => moviesFor(chosenCinema, era).length > 0);
+  if (!eras.includes(chosenEra)) chosenEra = "all";
+  chips("eraRow", eras, chosenEra, era => t("eraNames")[era], v => store.set("filmdle-era", (chosenEra = v)));
   chips("timerRow", [0, 30, 60, 120, 180], clueSeconds, s => (s ? formatTime(s * 1000) : t("timerOff")),
     v => store.set("filmdle-clue-seconds", (clueSeconds = v)));
   document.getElementById("timerValue").textContent = clueSeconds ? formatTime(clueSeconds * 1000) : t("timerOff");
-  document.getElementById("libraryNote").textContent = t("library", { n: moviesInEra(chosenEra).length });
+  document.getElementById("libraryNote").textContent = t("library", { n: moviesFor(chosenCinema, chosenEra).length });
 }
 
 // Top of the play screen: which movie, the score, lives or whose turn
@@ -1249,7 +1276,8 @@ function clueValues(m) {
     String(m.year),
     m.director,
     m.leadActors.slice(0, 2).map(initials).join(" & "),
-    `🎵 ${m.song}`
+    // Last clue: a famous song title, or (for films without one, most Hollywood films) a famous character
+    m.song ? `🎵 ${m.song}` : `🎭 ${m.character}`
   ];
 }
 
@@ -1265,7 +1293,8 @@ function renderClues() {
     const li = el("li", "clue" + (unlocked ? "" : " locked") + (unlocked && i >= cluesShownBefore ? " fresh" : ""));
     li.append(el("span", "num", unlocked ? String(i + 1) : "🔒"));
     const body = el("div");
-    body.append(el("span", "label", names[i]));
+    const label = i === 5 && !game.answer.song ? t("characterClue") : names[i];
+    body.append(el("span", "label", label));
     body.append(el("span", "value" + (i === 0 ? " emoji" : ""), unlocked ? value : t("locked")));
     li.append(body);
     list.append(li);
@@ -1331,7 +1360,8 @@ function renderResult() {
   box.append(next);
 
   const facts = el("div", "facts");
-  [[t("year"), m.year], [t("director"), m.director], [t("cast"), m.leadActors.join(", ")], [t("song"), "🎵 " + m.song]]
+  [[t("year"), m.year], [t("director"), m.director], [t("cast"), m.leadActors.join(", ")],
+    m.song ? [t("song"), "🎵 " + m.song] : [t("character"), "🎭 " + m.character]]
     .forEach(([label, value]) => {
       const row = el("div");
       row.append(el("b", "", label + ": "), document.createTextNode(value));
@@ -1427,7 +1457,7 @@ function findMatches(text) {
   const q = normalize(text);
   if (!q) return [];
   const results = [];
-  for (const m of movies) {
+  for (const m of guessPool()) {
     if (game.guesses.includes(m)) continue; // don't suggest something already tried
     let best = null; // lower score = better match
     let matchedAlt = null;
@@ -1549,7 +1579,7 @@ function renderBrowse() {
   if (!browseOpen) return;
 
   // Only letters that still have movies you haven't guessed
-  const available = movies.filter(m => !game.guesses.includes(m));
+  const available = guessPool().filter(m => !game.guesses.includes(m));
   const letters = [...new Set(available.map(firstLetter))].sort();
   if (!letters.includes(browseLetter)) browseLetter = letters[0] || null;
 
@@ -1579,7 +1609,7 @@ function showLetter(letter) {
 function renderMovieGrid() {
   const grid = document.getElementById("movieGrid");
   grid.innerHTML = "";
-  movies
+  guessPool()
     .filter(m => !game.guesses.includes(m) && firstLetter(m) === browseLetter)
     .sort((a, b) => a.title.localeCompare(b.title))
     .forEach(m => {
@@ -1979,8 +2009,14 @@ async function init() {
   setUpEvents();
   renderStaticText();
   try {
-    const response = await fetch("movies.json");
-    movies = await response.json();
+    // Both lists load at the same time; each movie is tagged with where it comes from
+    const [bollywood, hollywood] = await Promise.all(
+      ["movies.json", "hollywood.json"].map(file => fetch(file).then(r => r.json()))
+    );
+    movies = [
+      ...bollywood.map(m => ({ ...m, industry: "bollywood" })),
+      ...hollywood.map(m => ({ ...m, industry: "hollywood" }))
+    ];
   } catch (e) {
     const box = document.getElementById("loadError");
     box.textContent = t("loadError");

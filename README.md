@@ -1,28 +1,30 @@
 # 🎬 Filmdle
 
-A Bollywood movie guessing game. Start a game whenever you like and guess movies
-one after another from emoji and clues.
+A Bollywood and Hollywood movie guessing game. Start a game whenever you like and guess
+movies one after another from emoji and clues.
 
 - **Game types:** 🎬 Quick game (5 movies), 🏆 Full game (10), ❤️ Survival (until you
   miss 3) and 👥 Party (2–4 friends take turns on one screen, with a scoreboard).
-- **Era filter:** all movies, or only the 2000s, 2010s or 2020s.
+- **Cinema:** Bollywood, Hollywood or both. The guess list only shows films from your choice.
+- **Era filter:** all movies, or only the 1990s (Hollywood), 2000s, 2010s or 2020s.
 - **⏱ Time per clue** (optional): each clue stays for the time you pick (Off, 0:30, 1:00,
   2:00, 3:00, or any time in 10-second steps up to 10:00), then the next clue appears by
   itself. When the last clue's time runs out, the movie is a miss. There's a ⏸ Pause button.
 - 6 guesses per movie. Each wrong guess unlocks a new clue and shows comparison tiles.
 - **Points:** 100 for the first guess, then 80, 60, 40, 25, 10, plus a 🔥 bonus for
   solving movies in a row. Best score per game type is saved.
-- 190 well-known Hindi films from 2000 to 2025. A movie never comes back until you
-  have played every movie in that era.
+- 190 well-known Hindi films (2000–2025) and 107 Hollywood films (1990–2025). A movie
+  never comes back until you have played every movie in that cinema and era.
 - Stats, a share button for WhatsApp, and English / हिंदी.
 - Funny filmi sound effects (made in code, with a mute button) and TV-remote controls.
 
-It is just two files, with no build step and no server code:
+It is just a few files, with no build step and no server code:
 
 | File          | What it is                                         |
 | ------------- | -------------------------------------------------- |
 | `index.html`  | The whole game: page layout, styles and JavaScript |
-| `movies.json` | The list of movies and all their clues             |
+| `movies.json` | The Bollywood movies and all their clues            |
+| `hollywood.json` | The Hollywood movies, in the same format          |
 
 ## Play it on your computer
 
@@ -38,8 +40,8 @@ Then open <http://localhost:8000> in your browser.
 
 ## Add a new movie
 
-Open `movies.json` and add a new entry inside the `[ ... ]` list. Put a comma
-after the entry before it. Every field is required:
+Open `movies.json` (Bollywood) or `hollywood.json` (Hollywood) and add a new entry
+inside the `[ ... ]` list. Put a comma after the entry before it. Every field is required:
 
 ```json
 {
@@ -69,9 +71,10 @@ after the entry before it. Every field is required:
 | `year`       | Release year as a number, no quotes.                                                      |
 | `director`   | Spell it **exactly** like other movies by the same director, or the ✅ tile won't match.  |
 | `leadActors` | Most important actor first (the first two become the initials clue). Same spelling rule. |
-| `genres`     | One or more of: Action, Adventure, Biography, Comedy, Crime, Drama, Family, Fantasy, Historical, Horror, Musical, Mystery, Romance, Satire, Sci-Fi, Sports, Spy, Thriller, War. |
+| `genres`     | One or more of: Action, Adventure, Animation, Biography, Comedy, Crime, Drama, Family, Fantasy, Historical, Horror, Musical, Mystery, Romance, Satire, Sci-Fi, Sports, Spy, Thriller, War. |
 | `emojiPlot`  | 3–5 `["emoji", "what it means"]` pairs that tell the story in order. Players see only the emoji; the meanings are shown after the game. |
 | `song`       | The **title** of one famous song. Never lyrics.                                           |
+| `character`  | Use this **instead of** `song` for a film without a famous song (most Hollywood films): a famous character's name that doesn't give away the title. |
 | `funFact`    | One sentence, written in your own words.                                                  |
 
 To use a new genre, also add its Hindi name to `GENRE_HI` in `index.html`.
