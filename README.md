@@ -13,6 +13,11 @@ movies one after another from emoji and clues.
 - 6 guesses per movie. Each wrong guess unlocks a new clue and shows comparison tiles.
 - **Points:** 100 for the first guess, then 80, 60, 40, 25, 10, plus a 🔥 bonus for
   solving movies in a row. Best score per game type is saved.
+- **💡 Hint shop:** spend points you've earned: 15 for the next clue (a bought clue doesn't
+  lower the movie's points) or 25 to remove half the letters from the picker (once per movie).
+- **⚡ Steal rule (Party, on by default):** if a player misses their movie, the next player
+  gets one guess with every clue showing. Right = +50 points. Prices and points are set
+  by `HINT_PRICES` and `STEAL_POINTS` near the top of the script.
 - 190 well-known Hindi films (2000–2025) and 107 Hollywood films (1990–2025). A movie
   never comes back until you have played every movie in that cinema and era.
 - Stats, a share button for WhatsApp, and English / हिंदी.

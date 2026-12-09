@@ -385,6 +385,17 @@
     .timer-fill { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--saffron), var(--pink)); transition: width .25s linear; }
     .timer-fill.urgent { background: #e11d48; animation: blink .6s steps(2) infinite; }
     .stepper { margin-top: -4px; }
+
+    /* Hint shop and Party steal */
+    .hint-shop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+    .hint-title { font-weight: 800; color: var(--purple); font-size: .85rem; }
+    button:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+    .steal-banner {
+      margin: 0 0 12px; padding: 10px 14px; border-radius: 14px; text-align: center;
+      background: linear-gradient(90deg, var(--purple), var(--pink)); color: #fff; font-weight: 800;
+      animation: pop .45s ease-out;
+    }
+    .player-chip.steal { border-color: var(--purple); background: color-mix(in srgb, var(--purple) 25%, var(--card)); }
     .stepper strong { min-width: 3.5em; text-align: center; font-size: 1.2rem; color: var(--pink); }
 
     /* Game over */
@@ -467,6 +478,7 @@
       <div id="partySetup" class="card party-setup" hidden>
         <div class="option-row"><span data-i18n="players"></span><div id="playerCountRow" class="chip-row"></div></div>
         <div class="option-row"><span data-i18n="moviesEach"></span><div id="roundsRow" class="chip-row"></div></div>
+        <div class="option-row"><span data-i18n="stealRule"></span><div id="stealRow" class="chip-row"></div></div>
         <button id="startPartyBtn" class="btn primary big-btn" data-i18n="startParty"></button>
       </div>
 
@@ -519,6 +531,8 @@
 
     <!-- The search box with autocomplete -->
     <section id="guessArea" class="card">
+      <!-- Party steal: whose one-guess chance this is -->
+      <p id="stealBanner" class="steal-banner" hidden></p>
       <div class="guess-row-input">
         <div class="combo">
           <input id="guessInput" type="text" autocomplete="off" spellcheck="false"
@@ -530,7 +544,14 @@
       </div>
       <div class="guess-meta">
         <p id="guessCount" class="muted"></p>
-        <button id="giveUpBtn" class="btn ghost small-btn" data-i18n="giveUp"></button>
+        <button id="giveUpBtn" class="btn ghost small-btn"></button>
+      </div>
+
+      <!-- Hint shop: spend points you already have -->
+      <div id="hintShop" class="hint-shop">
+        <span class="hint-title" data-i18n="hints"></span>
+        <button id="hintClueBtn" class="btn gold small-btn"></button>
+        <button id="hintLettersBtn" class="btn gold small-btn"></button>
       </div>
 
       <!-- No-typing picker for TV remotes: pick a letter, then a movie -->
@@ -580,6 +601,10 @@ const MAX_GUESSES = 6;
 const POINTS = [100, 80, 60, 40, 25, 10];
 // Bonus for solving several movies in a row: +10 for the 2nd, +20 for the 3rd ... up to +50
 const STREAK_BONUS = streak => Math.min(50, 10 * (streak - 1));
+// Party "steal" rule: when a player misses, the next player's single guess is worth this much
+const STEAL_POINTS = 50;
+// Hint shop: what each hint costs, paid from the player's points
+const HINT_PRICES = { clue: 15, letters: 25 };
 
 // The game types on the start screen. "movies" = how many movies one game has (null = until you're out of lives).
 const MODES = {
@@ -657,6 +682,20 @@ const TEXT = {
     cast: "Cast", song: "Song", character: "Character", funFact: "Fun fact",
     characterClue: "Famous character",
     englishMovie: "🌎 English movie (Hollywood)", hindiMovie: "🇮🇳 Hindi movie (Bollywood)",
+    stealRule: "⚡ Steal rule:", on: "On", off: "Off",
+    stealTurn: "⚡ {name}: steal! One guess for {n} points",
+    stealOf: "⚡ {name} is stealing",
+    oneGuess: "One guess only",
+    pass: "⏭️ Pass",
+    stoleIt: "⚡ {name} stole it! +{n} points",
+    noSteal: "Nobody got it",
+    stolenTitle: "⚡ Stolen!",
+    hints: "💡 Hints:",
+    buyClue: "💡 Next clue −{n}",
+    buyLetters: "✂️ Half the letters −{n}",
+    lettersRemoved: "✂️ {n} letters removed",
+    cantAfford: "Not enough points",
+    hintsSpent: "💡 Spent on hints: −{n}",
     share: "📋 Copy score",
     whatsapp: "💬 WhatsApp",
     copied: "Copied! Paste it in WhatsApp 🎬",
@@ -679,6 +718,8 @@ const TEXT = {
         <li><b>Points:</b> 100 on the first guess, then 80, 60, 40, 25, 10. Solve movies in a row for a 🔥 bonus.</li>
         <li><b>Survival:</b> keep going until you miss 3 movies. <b>Party:</b> friends take turns on one screen.</li>
         <li>You won't see the same movie again until you've played them all.</li>
+        <li><b>💡 Hints:</b> spend points you've earned. 15 for the next clue (a bought clue doesn't lower the movie's points) or 25 to remove half the letters from the list.</li>
+        <li><b>⚡ Steal (Party):</b> if a player misses, the next player gets one guess, with every clue showing, for 50 points.</li>
         <li><b>⏱ Time per clue</b> (start screen): each clue stays for that long, then the next one appears by itself. When the last clue's time runs out, the movie is a miss. Waiting for clues costs points, just like wrong guesses.</li>
         <li>Type a title and pick it from the list. Press <b>Enter</b> to guess (arrow keys move through the list).</li>
         <li>Each wrong guess shows how close you were:</li>
@@ -750,6 +791,20 @@ const TEXT = {
     cast: "कलाकार", song: "गाना", character: "किरदार", funFact: "मज़ेदार तथ्य",
     characterClue: "मशहूर किरदार",
     englishMovie: "🌎 अंग्रेज़ी फ़िल्म (हॉलीवुड)", hindiMovie: "🇮🇳 हिंदी फ़िल्म (बॉलीवुड)",
+    stealRule: "⚡ चोरी नियम:", on: "चालू", off: "बंद",
+    stealTurn: "⚡ {name}: चोरी का मौक़ा! {n} अंकों के लिए एक अंदाज़ा",
+    stealOf: "⚡ {name} की चोरी",
+    oneGuess: "सिर्फ़ एक अंदाज़ा",
+    pass: "⏭️ छोड़ें",
+    stoleIt: "⚡ {name} ने चुरा लिया! +{n} अंक",
+    noSteal: "कोई नहीं पहचान पाया",
+    stolenTitle: "⚡ चोरी हो गई!",
+    hints: "💡 संकेत:",
+    buyClue: "💡 अगला सुराग −{n}",
+    buyLetters: "✂️ आधे अक्षर हटाएँ −{n}",
+    lettersRemoved: "✂️ {n} अक्षर हटाए गए",
+    cantAfford: "अंक काफ़ी नहीं हैं",
+    hintsSpent: "💡 संकेतों पर ख़र्च: −{n}",
     share: "📋 स्कोर कॉपी करें",
     whatsapp: "💬 WhatsApp",
     copied: "कॉपी हो गया! WhatsApp में पेस्ट करें 🎬",
@@ -772,6 +827,8 @@ const TEXT = {
         <li><b>अंक:</b> पहले अंदाज़े पर 100, फिर 80, 60, 40, 25, 10। लगातार फ़िल्में पहचानने पर 🔥 बोनस।</li>
         <li><b>सर्वाइवल:</b> 3 फ़िल्में चूकने तक खेलते रहें। <b>पार्टी:</b> दोस्त एक ही स्क्रीन पर बारी-बारी से खेलें।</li>
         <li>सारी फ़िल्में खेलने से पहले कोई फ़िल्म दोबारा नहीं आएगी।</li>
+        <li><b>💡 संकेत:</b> कमाए हुए अंक ख़र्च करें। अगले सुराग के लिए 15 (ख़रीदा हुआ सुराग फ़िल्म के अंक कम नहीं करता) या सूची से आधे अक्षर हटाने के लिए 25।</li>
+        <li><b>⚡ चोरी (पार्टी):</b> अगर कोई खिलाड़ी चूक जाए, तो अगले खिलाड़ी को सारे सुरागों के साथ 50 अंकों के लिए एक अंदाज़ा मिलता है।</li>
         <li><b>⏱ हर सुराग का समय</b> (शुरुआती स्क्रीन): हर सुराग उतनी देर रहता है, फिर अगला अपने आप खुलता है। आख़िरी सुराग का समय ख़त्म होने पर फ़िल्म चूक मानी जाती है। सुराग का इंतज़ार करने से भी अंक कम होते हैं।</li>
         <li>फ़िल्म का नाम लिखें और सूची से चुनें। अंदाज़ा लगाने के लिए <b>Enter</b> दबाएँ (तीर वाली कुंजियों से सूची में चलें)।</li>
         <li>हर ग़लत अंदाज़ा बताता है कि आप कितने क़रीब थे:</li>
@@ -872,7 +929,11 @@ function moviesFor(cinema, era) {
 // The titles you can guess in the current game (only the chosen cinema, so a
 // Hollywood game doesn't fill the list with Bollywood films)
 function guessPool() {
-  return session ? moviesOf(session.cinema) : movies;
+  if (!session) return movies;
+  const pool = moviesOf(session.cinema);
+  // "Half the letters" hint: movies under the removed letters disappear from the list
+  if (game && game.hiddenLetters) return pool.filter(m => !game.hiddenLetters.includes(firstLetter(m)));
+  return pool;
 }
 
 // Like pulling names from a bag: the ids you've already had are remembered on this device,
@@ -908,6 +969,7 @@ let chosenEra = ERAS[store.get("filmdle-era", "all")] ? store.get("filmdle-era",
 let chosenCinema = CINEMAS.includes(store.get("filmdle-cinema")) ? store.get("filmdle-cinema") : "bollywood";
 let partyPlayers = store.get("filmdle-party-players", 2);
 let partyRounds = store.get("filmdle-party-rounds", 3);
+let partySteal = store.get("filmdle-party-steal", true);
 // Seconds each clue stays before the next one is revealed automatically (0 = no timer)
 let clueSeconds = store.get("filmdle-clue-seconds", 0);
 
@@ -924,6 +986,7 @@ function startSession(mode) {
     cinema: chosenCinema,
     era: chosenEra,
     clueSeconds,    // the clue timer chosen on the start screen (0 = off)
+    steal: mode === "party" && partySteal, // missed movies go to the next player for one guess
     // Party: every player plays `partyRounds` movies. Other modes: one player.
     totalMovies: mode === "party" ? playerCount * partyRounds : MODES[mode].movies,
     lives: MODES[mode].lives || null,
@@ -945,7 +1008,13 @@ function nextMovie() {
     answer: drawMovie(session.cinema, session.era), guesses: [], status: "playing", points: 0, bonus: 0,
     revealed: 1,  // how many clues are showing (a wrong guess or the timer adds one)
     deadline: 0,  // when the clue timer runs out (milliseconds, like Date.now())
-    pausedLeft: 0 // time left while paused (0 = not paused)
+    pausedLeft: 0, // time left while paused (0 = not paused)
+    bought: 0,          // clues bought in the hint shop (they don't lower the movie's points)
+    spent: 0,           // points spent on hints for this movie
+    hiddenLetters: null, // letters removed by the "half the letters" hint
+    stealing: false,    // Party: the next player is trying to steal this missed movie
+    stealer: null,      // ...which player that is
+    stolen: false       // ...and whether they got it
   };
   cluesShownBefore = 1;
   picked = null;
@@ -1009,6 +1078,14 @@ function submitGuess() {
   picked = null;
   closeSuggestions();
 
+  // Steal attempt: exactly one guess, right or wrong the movie ends
+  if (game.stealing) {
+    game.stolen = movie === game.answer;
+    if (game.stolen) session.players[game.stealer].score += STEAL_POINTS;
+    finishMovie(false);
+    return;
+  }
+
   if (movie === game.answer) finishMovie(true);
   else if (game.guesses.length >= MAX_GUESSES) finishMovie(false);
   else {
@@ -1019,9 +1096,69 @@ function submitGuess() {
   }
 }
 
-// "Give up" button: reveal the answer, no points (in Survival it costs a life)
+// "Give up" button: reveal the answer, no points (in Survival it costs a life).
+// During a steal the same button is "Pass".
 function giveUp() {
   if (game && game.status === "playing") finishMovie(false);
+}
+
+/* ---------------------------------------------------------------------
+   Party steal rule: a missed movie goes to the next player, who gets
+   one guess with every clue showing. Right = STEAL_POINTS for them.
+   --------------------------------------------------------------------- */
+function canSteal() {
+  return session.steal && session.players.length > 1 && !game.stealing;
+}
+
+function startSteal() {
+  game.stealing = true;
+  game.stealer = (session.turn + 1) % session.players.length;
+  game.revealed = 6; // the stealer sees every clue
+  picked = null;
+  renderAll();
+  playSound("steal");
+  document.getElementById("guessArea").scrollIntoView({ behavior: "smooth", block: "center" });
+  if (IS_TV && browseOpen) focusActiveLetter();
+}
+
+/* ---------------------------------------------------------------------
+   Hint shop: spend points you already have.
+   - Next clue: shows one more clue; a bought clue doesn't lower this movie's points
+   - Half the letters: hides half of the picker's letters (never the answer's letter)
+   --------------------------------------------------------------------- */
+function currentPlayer() {
+  return session.players[session.turn];
+}
+
+function buyClue() {
+  const p = currentPlayer();
+  if (game.stealing || game.status !== "playing" || game.revealed >= 6 || p.score < HINT_PRICES.clue) return;
+  p.score -= HINT_PRICES.clue;
+  game.spent += HINT_PRICES.clue;
+  game.bought += 1;
+  revealNextClue();
+  renderAll();
+  playSound("reveal");
+  document.getElementById("hintClueBtn")?.focus();
+}
+
+function buyLetters() {
+  const p = currentPlayer();
+  if (game.stealing || game.status !== "playing" || game.hiddenLetters || p.score < HINT_PRICES.letters) return;
+  const keep = firstLetter(game.answer);
+  const others = [...new Set(guessPool().filter(m => !game.guesses.includes(m)).map(firstLetter))].filter(l => l !== keep);
+  // Shuffle the other letters and hide half of all the letters
+  for (let i = others.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [others[i], others[j]] = [others[j], others[i]];
+  }
+  game.hiddenLetters = others.slice(0, Math.floor((others.length + 1) / 2));
+  p.score -= HINT_PRICES.letters;
+  game.spent += HINT_PRICES.letters;
+  renderAll();
+  playSound("pick");
+  toast(t("lettersRemoved", { n: game.hiddenLetters.length }));
+  if (browseOpen) focusActiveLetter();
 }
 
 /* ---------------------------------------------------------------------
@@ -1033,7 +1170,8 @@ let lastTickSecond = null; // so the countdown tick plays once per second
 let autoPaused = false;    // paused because the page was hidden (e.g. the TV app was closed)
 
 function timerOn() {
-  return Boolean(session && session.clueSeconds > 0 && screen === "play" && game && game.status === "playing");
+  // No clock during a steal: the stealer gets one calm guess
+  return Boolean(session && session.clueSeconds > 0 && screen === "play" && game && game.status === "playing" && !game.stealing);
 }
 
 function restartClueTimer() {
@@ -1104,13 +1242,17 @@ function updateClueTimer() {
 
 // The movie is over: work out the points, update the player, show the answer
 function finishMovie(solved) {
+  // Party with the steal rule: a miss first goes to the next player
+  if (!solved && canSteal()) { startSteal(); return; }
+
   const player = session.players[session.turn];
   game.status = solved ? "won" : "lost";
   if (solved) {
     player.streak += 1;
     player.bestRun = Math.max(player.bestRun, player.streak);
-    // Fewer clues showing = more points (wrong guesses and the timer both reveal clues)
-    game.points = POINTS[game.revealed - 1];
+    // Fewer clues showing = more points (wrong guesses and the timer both reveal clues;
+    // clues bought in the hint shop don't count, they were already paid for)
+    game.points = POINTS[game.revealed - 1 - game.bought];
     game.bonus = STREAK_BONUS(player.streak);
     player.score += game.points + game.bonus;
     player.solved += 1;
@@ -1123,7 +1265,7 @@ function finishMovie(solved) {
   recordMovieStats(solved, game.guesses.length);
 
   renderAll();
-  if (solved) { confetti(); playSound("win"); } else playSound("lose");
+  if (solved || game.stolen) { confetti(); playSound("win"); } else playSound("lose");
   const result = document.getElementById("result");
   result.scrollIntoView({ behavior: "smooth", block: "start" });
   document.getElementById("nextBtn")?.focus(); // the remote's OK goes straight to the next movie
@@ -1248,6 +1390,7 @@ function renderHome() {
   };
   chips("playerCountRow", [2, 3, 4], partyPlayers, String, v => store.set("filmdle-party-players", (partyPlayers = v)));
   chips("roundsRow", [3, 5], partyRounds, String, v => store.set("filmdle-party-rounds", (partyRounds = v)));
+  chips("stealRow", [true, false], partySteal, on => t(on ? "on" : "off"), v => store.set("filmdle-party-steal", (partySteal = v)));
   chips("cinemaRow", CINEMAS, chosenCinema, c => t("cinemaNames")[c], v => store.set("filmdle-cinema", (chosenCinema = v)));
   // Only offer eras that have movies in the chosen cinema (Bollywood has no 1990s films here)
   const eras = Object.keys(ERAS).filter(era => moviesFor(chosenCinema, era).length > 0);
@@ -1268,15 +1411,19 @@ function renderScoreBar() {
     : t("movieN", { n: round });
   if (session.lives !== null) label += "  " + "❤️".repeat(Math.max(0, session.lives)) + "🖤".repeat(MODES.survival.lives - Math.max(0, session.lives));
   document.getElementById("roundLabel").textContent = label;
+  const stealing = game.stealing && game.status === "playing";
   document.getElementById("scoreLabel").textContent =
-    session.players.length > 1 ? t("turnOf", { name: player.name }) : t("points", { n: player.score });
+    session.players.length === 1 ? t("points", { n: player.score })
+    : stealing ? t("stealOf", { name: session.players[game.stealer].name })
+    : t("turnOf", { name: player.name });
 
-  // Party: everyone's score, the current player highlighted
+  // Party: everyone's score, the player on turn (or stealing) highlighted
   const board = document.getElementById("partyBoard");
   board.innerHTML = "";
   if (session.players.length > 1) {
     session.players.forEach((p, i) => {
-      board.append(el("span", "player-chip" + (i === session.turn ? " turn" : ""), `${p.name}: ${p.score}`));
+      const cls = stealing && i === game.stealer ? " steal" : !stealing && i === session.turn ? " turn" : "";
+      board.append(el("span", "player-chip" + cls, `${p.name}: ${p.score}`));
     });
   }
 }
@@ -1322,9 +1469,29 @@ function renderClues() {
 
 function renderGuessArea() {
   const playing = game.status === "playing";
+  const stealing = game.stealing && playing;
   document.getElementById("guessArea").hidden = !playing;
-  document.getElementById("guessCount").textContent =
-    t("guessCount", { n: game.guesses.length + 1, max: MAX_GUESSES });
+
+  // Steal: a banner, "one guess only", and "Give up" becomes "Pass"
+  const banner = document.getElementById("stealBanner");
+  banner.hidden = !stealing;
+  if (stealing) banner.textContent = t("stealTurn", { name: session.players[game.stealer].name, n: STEAL_POINTS });
+  document.getElementById("guessCount").textContent = stealing
+    ? t("oneGuess")
+    : t("guessCount", { n: game.guesses.length + 1, max: MAX_GUESSES });
+  document.getElementById("giveUpBtn").textContent = stealing ? t("pass") : t("giveUp");
+
+  // Hint shop: buttons show their price and are greyed out when you can't use them
+  document.getElementById("hintShop").hidden = stealing;
+  const score = currentPlayer().score;
+  const clueBtn = document.getElementById("hintClueBtn");
+  clueBtn.textContent = t("buyClue", { n: HINT_PRICES.clue });
+  clueBtn.disabled = game.revealed >= 6 || score < HINT_PRICES.clue;
+  clueBtn.title = score < HINT_PRICES.clue ? t("cantAfford") : "";
+  const lettersBtn = document.getElementById("hintLettersBtn");
+  lettersBtn.textContent = t("buyLetters", { n: HINT_PRICES.letters });
+  lettersBtn.disabled = Boolean(game.hiddenLetters) || score < HINT_PRICES.letters;
+  lettersBtn.title = score < HINT_PRICES.letters ? t("cantAfford") : "";
 }
 
 function renderHistory() {
@@ -1356,7 +1523,7 @@ function renderResult() {
   const m = game.answer;
   const won = game.status === "won";
 
-  box.append(el("h2", "", won ? t("win") : t("lose")));
+  box.append(el("h2", "", won ? t("win") : game.stolen ? t("stolenTitle") : t("lose")));
   if (won) box.append(el("p", "muted", t("winIn", { n: game.guesses.length, max: MAX_GUESSES })));
   else box.append(el("p", "muted", t("answerWas")));
   box.append(el("p", "answer-title", m.title));
@@ -1364,6 +1531,13 @@ function renderResult() {
   // Points for this movie (+ streak bonus), or lives left in Survival
   box.append(el("p", "points-earned" + (won ? "" : " zero"), won ? t("pointsEarned", { n: game.points }) : t("noPoints")));
   if (game.bonus) box.append(el("p", "points-earned", t("streakBonus", { n: session.players[session.turn].streak, b: game.bonus })));
+  // Steal result (Party), and what was spent in the hint shop
+  if (game.stealing) {
+    const stealer = session.players[game.stealer].name;
+    box.append(el("p", "points-earned" + (game.stolen ? "" : " zero"),
+      game.stolen ? t("stoleIt", { name: stealer, n: STEAL_POINTS }) : t("noSteal")));
+  }
+  if (game.spent) box.append(el("p", "muted", t("hintsSpent", { n: game.spent })));
   if (session.lives !== null && !won) {
     box.append(el("p", "lives", t("livesLeft", { hearts: "❤️".repeat(session.lives) || "0" })));
   }
@@ -1834,6 +2008,11 @@ const SOUNDS = {
       .forEach((f, i) => note(f, 0.9 + i * 0.11, 0.18, { type: "square", volume: 0.08 }));
     [523, 659, 784, 1047].forEach(f => note(f, 1.6, 0.9, { type: "triangle", volume: 0.1 }));
   },
+  // "Whoosh" + drum when a steal starts
+  steal() {
+    note(220, 0, 0.35, { type: "sawtooth", volume: 0.08, slideTo: 880 });
+    drum(0.35); drum(0.5, false);
+  },
   // Clock "tick" during the last 5 seconds of a clue
   tick() { note(1200, 0, 0.05, { type: "square", volume: 0.05 }); },
   // Magic sparkle when the timer reveals the next clue
@@ -1971,6 +2150,8 @@ function setUpEvents() {
   document.getElementById("timerMinus").addEventListener("click", () => stepTimer(-10));
   document.getElementById("timerPlus").addEventListener("click", () => stepTimer(10));
   document.getElementById("pauseBtn").addEventListener("click", togglePause);
+  document.getElementById("hintClueBtn").addEventListener("click", buyClue);
+  document.getElementById("hintLettersBtn").addEventListener("click", buyLetters);
   setInterval(clueTimerTick, 250);
   // Pause the clock while the page is hidden (phone locked, TV app closed), carry on when it's back
   document.addEventListener("visibilitychange", () => {
